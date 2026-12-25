@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" class="no-js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Jihyun Kim, product designer</title>
+<meta name="description" content="Jihyun Kim is a product designer with 10 years of experience across search, feeds, maps, design systems and e-commerce at LINE and Karrot.">
+<script>document.documentElement.className='js'</script>
+<style>
+/* Hallmark · shape: Viewing room · genre: modern-minimal · theme: custom · job: hire · idea: "A dark room with one work on the wall at a time, and the visitor picks which" · vibe: "quiet, dark, exact, work first"
+ * paper: oklch(15% 0 0) · accent: oklch(97% 0 0) · display: Instrument Sans · body: Instrument Sans · hero: a list of six project titles beside one large lit work · nav: a clear blurred capsule with the name, three links and one email pill · footer: the email address and LinkedIn on one line · imagery: the product · signature: the list that changes the work on the wall
+ * axes: dark/grotesk/neutral · posture: Neutral, so the only colour on the page comes from the work · contrast: pass · fold: pass · copy: verbatim · redesign: full · v2.0.0 */
+/* Hallmark · waive 26b · the six list buttons are always available, none can be disabled · every project in the list can always be opened */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, the decisions table carries what only this designer can say */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}
+:root{
+--color-paper:oklch(15% 0 0);--color-paper-2:oklch(20% 0 0);--color-ink:oklch(97% 0 0);--color-ink-2:oklch(75% 0 0);--color-dim:oklch(58% 0 0);--color-rule:oklch(30% 0 0);--color-lit:oklch(100% 0 0);--color-lit-2:oklch(97% .002 290);--color-focus:oklch(97% 0 0);--color-shade:oklch(13% 0 0 / .07);
+--font-display:'Instrument Sans',system-ui,sans-serif;--font-body:'Instrument Sans',system-ui,sans-serif;
+--container:1440px;--gutter:clamp(20px,3.4vw,48px);--gap:clamp(20px,2.4vw,32px);
+--fs-h1:clamp(20px,1.7vw,26px);--fs-res:clamp(24px,2.2vw,34px);--fs-item:clamp(28px,3.3vw,52px);--fs-h2:clamp(34px,4.4vw,68px);--fs-lead:clamp(18px,1.4vw,21px);
+--ease:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:500;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+p,ul,ol,dl,dd,figure{margin:0;padding:0}
+p{text-wrap:pretty}
+ul,ol{list-style:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit}
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+
+html{scroll-behavior:smooth;color-scheme:dark}
+:root{--nav-bg:rgba(20,20,20,.6);--nav-line:rgba(255,255,255,.14);--nav-ink:#f5f5f5;--nav-on:#0b0b0b;--nav-hover:rgba(255,255,255,.1)}
+.topbar,.topbar.dark{position:sticky;top:16px;z-index:60;margin:16px 0 0;padding:0 var(--nav-side);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none}
+.topbar header.cap{pointer-events:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px !important;max-width:var(--nav-max);height:56px;margin:0 auto;padding:0 8px 0 24px;border:1px solid var(--nav-line);border-radius:999px;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);font-size:15px !important;line-height:1.4}
+.topbar .cap a,.topbar.dark .cap a{color:var(--nav-ink);text-decoration:none;white-space:nowrap}
+.topbar .cap>a:first-child{justify-self:start;font-weight:600;letter-spacing:-.01em;padding:8px 0}
+.topbar .cap nav{display:flex;gap:0 !important}
+.topbar .cap nav a{padding:8px 16px;border-radius:999px;font-weight:500}
+.topbar .cap nav a:hover,.topbar .cap nav a[aria-current]{background:var(--nav-hover)}
+.topbar .cap>.mail,.topbar.dark .cap>.mail{justify-self:end;display:flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--nav-ink);color:var(--nav-on);font-weight:500}
+.topbar .cap a:active{opacity:.7}.topbar .cap a:focus-visible{outline:2px solid var(--nav-ink);outline-offset:2px}
+@media (max-width:860px){
+.topbar,.topbar.dark{top:12px;margin-top:12px;padding:0 12px}
+.topbar header.cap{height:52px;padding:0 4px 0 16px;gap:4px !important;font-size:14px !important;grid-template-columns:auto minmax(0,1fr) auto}
+.topbar .cap nav{justify-content:center;gap:0 !important}.topbar .cap nav a{padding:8px clamp(4px,1.9vw,12px)}
+.topbar .cap>.mail{padding:0 16px}
+}
+@media (max-width:480px){.topbar .cap nav a{padding:8px 6px}.topbar .cap>.mail{padding:0 12px}.topbar header.cap{gap:6px !important}}
+@media (max-width:359px){.topbar header.cap{font-size:13px !important;gap:0 !important;padding-left:12px}.topbar .cap nav a{padding:8px 3px}.topbar .cap>.mail{padding:0 8px}}
+
+.topbar{--nav-side:var(--gutter);--nav-max:calc(var(--container) - 2*var(--gutter))}
+.foot a{text-decoration:none;white-space:nowrap;padding-block:8px}.foot a:hover{text-decoration:underline}.foot a:active{opacity:.6}
+.room{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);min-height:max(620px,calc(100svh - 72px));padding-left:max(var(--gutter),calc((100vw - var(--container))/2 + var(--gutter)))}
+.pick{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding-block:clamp(24px,2.8vw,48px) clamp(28px,3vw,48px)}
+.intro{display:grid;gap:8px;max-width:30em}.intro h1{font-size:var(--fs-h1);line-height:1.35;letter-spacing:-.015em}.intro p{font-size:var(--fs-lead);line-height:1.35;letter-spacing:-.015em;color:var(--color-ink-2)}
+.list{display:grid;justify-items:start}
+.list button{appearance:none;background:none;border:0;margin:0;padding:clamp(4px,.55vw,8px) 0;font-size:var(--fs-item);line-height:1.1;letter-spacing:-.035em;font-weight:500;text-align:left;color:var(--color-dim);cursor:pointer;transition:color .2s var(--ease);white-space:nowrap}
+.list button:hover{color:var(--color-ink-2)}.list button:active{color:var(--color-ink)}.list button[aria-selected=true]{color:var(--color-ink)}
+.info{min-height:132px;display:grid;align-content:end}.info>div{display:grid;gap:4px;justify-items:start;font-size:var(--fs-lead);line-height:1.4}.info strong{font-size:var(--fs-res);font-weight:500;letter-spacing:-.03em;line-height:1.15}.info span{color:var(--color-ink-2)}.js .info>div[hidden]{display:none}
+.no-js .info>div[hidden]{display:grid}
+.open{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;margin-top:16px;border-radius:999px;background:var(--color-ink);color:var(--color-paper);text-decoration:none;font-size:17px;font-weight:500;white-space:nowrap;transition:transform .2s var(--ease)}.open:hover{transform:translateY(-2px)}.open:active{transform:none;opacity:.8}
+.wall{position:relative;overflow:hidden;min-height:0}
+.w{position:absolute;inset:0}.no-js .w:not(.on){display:none}.js .w{opacity:0;visibility:hidden;transform:scale(1.015);transition:opacity .35s var(--ease),transform .5s var(--ease),visibility 0s .35s}
+.js .w.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s var(--ease),transform .5s var(--ease)}
+.duo{display:flex;gap:clamp(16px,2vw,32px);justify-content:flex-end;align-items:flex-start;padding-right:max(var(--gutter),calc((100vw - var(--container))/2 + var(--gutter)))}
+.ph{position:relative;flex:none;width:47%;aspect-ratio:450/920}.ph:nth-child(1){margin-top:clamp(24px,2.4vw,40px)}.ph:nth-child(2){margin-top:clamp(72px,8vw,132px)}
+.ph img{position:absolute;left:5.33%;top:2.5%;width:89.34%;height:95%;object-fit:cover;object-position:50% 0;border-radius:14.4%/6.6%}
+.ph::after{content:"";position:absolute;inset:0;background:url(../assets/m/2faf747ad0fb.png) 0 0/100% 100% no-repeat}
+.sd{position:absolute;left:5.33%;top:2.5%;width:89.34%;height:95%;overflow:hidden;border-radius:14.4%/6.6%;background:var(--color-lit-2);display:block;padding-top:15%}.sd i{display:block;margin:0 3% 3%;aspect-ratio:307/297;border-radius:7%;background:url(../assets/img/ds2-hero.webp) no-repeat;background-size:358.31% auto}
+.sec{padding-block:clamp(88px,10vw,168px)}
+.sec h2{font-size:var(--fs-h2);line-height:1.02;letter-spacing:-.04em;max-width:15em}
+.lead{font-size:var(--fs-lead);line-height:1.45;color:var(--color-ink-2);margin-top:20px;max-width:34em}
+.dec{margin-top:clamp(40px,5vw,80px);display:grid}
+.dec li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--gap);padding-block:clamp(24px,2.6vw,40px);border-top:1px solid var(--color-rule);align-items:baseline}
+.dec span{color:var(--color-ink-2);font-size:var(--fs-lead)}.dec strong{font-size:clamp(24px,2.5vw,38px);font-weight:500;letter-spacing:-.03em;line-height:1.15;text-wrap:balance}
+.yrs{margin-top:clamp(40px,5vw,80px)}
+.yrs li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gap);align-items:center;padding-block:16px;border-top:1px solid var(--color-rule)}
+.yrs strong{display:block;font-size:clamp(20px,1.8vw,26px);font-weight:500;letter-spacing:-.02em;line-height:1.25}.yrs span{color:var(--color-ink-2)}
+.bar{display:grid;grid-template-columns:repeat(11,minmax(0,1fr))}.bar i{display:block;height:44px;border-radius:8px;background:var(--color-dim)}.yrs li:first-child i{background:var(--color-ink)}
+.y1 i{grid-column:11/12}.y2 i{grid-column:10/11}.y3 i{grid-column:8/10}.y4 i{grid-column:7/9}.y5 i{grid-column:3/8}.y6 i{grid-column:1/4}
+.axis span{font-size:15px;font-variant-numeric:tabular-nums}
+.ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px var(--gap)}.ab .t{display:grid;gap:20px;font-size:19px;line-height:1.55;max-width:34em}
+.ab dl{display:grid;gap:16px;margin-top:20px;font-size:17px}.ab dt{color:var(--color-ink-2)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px 32px;padding-block:40px 56px;border-top:1px solid var(--color-rule);font-size:clamp(20px,2.2vw,32px);letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .w,.js .w.on,.open,.list button{transition:none;transform:none}}
+@media (max-width:860px){
+.room{grid-template-columns:minmax(0,1fr);padding-left:0;gap:0;min-height:0}
+.pick{display:contents}.intro{padding:28px 20px 24px;order:0}.wall{order:1;height:min(46svh,400px)}.list{order:2;padding:20px 20px 0}.info{order:3;padding:20px 20px 0;min-height:176px;align-content:start}
+.list button{font-size:27px;padding:4px 0}
+.duo{justify-content:center;padding-right:0}.ph{width:46%}.ph:nth-child(1){margin-top:0}.ph:nth-child(2){margin-top:40px}
+.dec li,.ab{grid-template-columns:minmax(0,1fr)}
+.yrs li{grid-template-columns:minmax(0,1fr);gap:12px}.bar i{height:16px;border-radius:4px}.axis span:nth-child(even){visibility:hidden}
+}
+</style><meta property="og:title" content="Jihyun Kim, product designer">
+<meta property="og:description" content="Product designer at Karrot. Case studies on Buy now, Karrot Map, LINE Search, the SEED design system, the home feed and more.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
+</head><body>
+<div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="#work">Work</a><a href="how-i-work.html">How I work</a><a href="#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+<main>
+<section class="room" id="work">
+<div class="pick">
+<div class="intro"><h1>I turn ambiguous problems into clear product direction and thoughtful experiences.</h1><p>Product designer for 10 years. Now the sole designer at Karrot North America.</p></div>
+<div class="list" role="tablist" aria-label="Work" aria-orientation="vertical">
+<button role="tab" id="t0" aria-controls="i0" aria-selected="true">Selling Nationwide</button>
+<button role="tab" id="t1" aria-controls="i1" aria-selected="false" tabindex="-1">Karrot Map</button>
+<button role="tab" id="t2" aria-controls="i2" aria-selected="false" tabindex="-1">LINE Search</button>
+<button role="tab" id="t3" aria-controls="i3" aria-selected="false" tabindex="-1">Beyond the Marketplace</button>
+<button role="tab" id="t4" aria-controls="i4" aria-selected="false" tabindex="-1">SEED Design System</button>
+<button role="tab" id="t5" aria-controls="i5" aria-selected="false" tabindex="-1">Feed Card System</button>
+</div>
+<div class="info">
+<div role="tabpanel" id="i0" aria-labelledby="t0"><strong>Launched in 6 weeks</strong><span>Payments and shipping across Canada</span><a class="open" href="buy-now.html">Open Buy now</a></div>
+<div role="tabpanel" id="i1" aria-labelledby="t1" hidden><strong>61K → 218K daily users</strong><span>Making neighbourhood discovery worth returning for</span><a class="open" href="karrot-map.html">Open Karrot Map</a></div>
+<div role="tabpanel" id="i2" aria-labelledby="t2" hidden><strong>200 → 15.33M searches a day</strong><span>Built from 0 to 1. Red Dot Award 2022</span><a class="open" href="line-search.html">Open LINE Search</a></div>
+<div role="tabpanel" id="i3" aria-labelledby="t3" hidden><strong>85% → 24% used Karrot only to trade</strong><span>Helping turn Karrot into a local super app</span><a class="open" href="beyond-second-hand.html">Open Beyond the Marketplace</a></div>
+<div role="tabpanel" id="i4" aria-labelledby="t4" hidden><strong>90%+ adoption of core components</strong><span>One design language for the entire company</span><a class="open" href="seed-design-system.html">Open SEED</a></div>
+<div role="tabpanel" id="i5" aria-labelledby="t5" hidden><strong>3 weeks → 3 days for a feed change</strong><span>Making the home feed faster and easier to change</span><a class="open" href="feed-item-card.html">Open Feed Card System</a></div>
+</div></div>
+<div class="wall">
+<div class="w duo on"><span class="ph"><img src="prototype/screens/b-listing.jpg" alt="Listing page with shipping available and a Buy now button"></span><span class="ph"><img src="prototype/screens/b-checkout.jpg" alt="Checkout with itemized price details"></span></div>
+<div class="w duo"><span class="ph"><img src="../assets/img/km-en-ct-photos.webp" alt="Karrot Map showing neighbours’ photos around home"></span><span class="ph"><img src="../assets/img/km-en-aoi-preview.webp" alt="Karrot Map with a preview of a local food alley"></span></div>
+<div class="w duo"><span class="ph"><img src="../assets/img/tw-manga.jpg" alt="A manga result in LINE Search"></span><span class="ph"><img src="../assets/img/tw-film.jpg" alt="A film result in LINE Search"></span></div>
+<div class="w duo"><span class="ph"><img src="../assets/img/bsh-mk-exp2.webp" alt="My Karrot with entry points to every service"></span><span class="ph"><img src="../assets/img/bsh-as-after.webp" alt="All services page, grouped by what people do"></span></div>
+<div class="w duo"><span class="ph"><span class="sd" role="img" aria-label="SEED buttons and selection controls"><i style="background-position:9.84% 50.12%"></i><i style="background-position:98.61% 3.32%"></i><i style="background-position:58.51% 3.32%"></i></span></span><span class="ph"><span class="sd" role="img" aria-label="SEED dialog, filter chips and snackbar"><i style="background-position:58.51% 3.32%"></i><i style="background-position:58.51% 96.32%"></i><i style="background-position:98.61% 96.32%"></i></span></span></div>
+<div class="w duo"><span class="ph"><img src="../assets/img/bsh-home-2024-persona-a.webp" alt="Home feed with different kinds of posts on one card layout"></span><span class="ph"><img src="../assets/img/bsh-home-2024-persona-b.webp" alt="Home feed with property, jobs and second-hand on one card layout"></span></div>
+</div></section>
+
+<section class="container sec" aria-labelledby="hiw"><h2 id="hiw">Seven AI agents do the groundwork. I make the calls.</h2>
+<ol class="dec">
+<li><span>The data analyst and researcher find the problem</span><strong>I decide which problem is worth solving.</strong></li>
+<li><span>The designer and PM compare solutions</span><strong>I choose the solution with the highest impact.</strong></li>
+<li><span>The CS and policy manager, UX writer and developer work out the details</span><strong>I finalize the spec, metrics and guardrails.</strong></li>
+</ol><a class="open" href="how-i-work.html">See how I work</a></section>
+
+<section class="container sec" id="path" aria-labelledby="pt"><h2 id="pt">From UI foundations to an entire product</h2>
+<ol class="yrs">
+<li class="y1"><div><strong>Karrot North America</strong><span>Sole product designer, 2026 to now</span></div><div class="bar" aria-hidden="true"><i></i></div></li>
+<li class="y2"><div><strong>Karrot, maps</strong><span>Design lead for the map experience, 2025</span></div><div class="bar" aria-hidden="true"><i></i></div></li>
+<li class="y3"><div><strong>Karrot, home feed</strong><span>Sole designer, Feed team, 2023 to 2024</span></div><div class="bar" aria-hidden="true"><i></i></div></li>
+<li class="y4"><div><strong>Karrot, design system</strong><span>Product designer, 2022 to 2023</span></div><div class="bar" aria-hidden="true"><i></i></div></li>
+<li class="y5"><div><strong>LINE</strong><span>Product designer, Platform Design Team, 2018 to 2022</span></div><div class="bar" aria-hidden="true"><i></i></div></li>
+<li class="y6"><div><strong>Trampoline Design Studio</strong><span>Graphic designer, 2016 to 2018</span></div><div class="bar" aria-hidden="true"><i></i></div></li>
+<li class="axis" aria-hidden="true"><div></div><div class="bar"><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></li></ol></section>
+
+<section class="container sec ab" id="about" aria-labelledby="ab"><h2 id="ab">About me</h2><div class="t"><p>I’m a product designer who enjoys seeing the bigger picture, and getting into the details that make it work.</p><p>I’m naturally drawn to problems I haven’t solved before. That curiosity led me from designing large-scale consumer experiences in Korea to working as the sole designer on an early-stage team in Toronto.</p>
+<dl><div><dt>Recognition</dt><dd>Red Dot Design Award 2022, brand and communication design, at LINE</dd></div><div><dt>Education</dt><dd>Sangmyung University, BA in Design and Visual Communications, 2010 to 2015</dd></div></dl></div></section>
+</main>
+<footer class="container foot"><a href="mailto:lalala9216@gmail.com">lalala9216@gmail.com</a><a href="https://www.linkedin.com/in/journy/" target="_blank" rel="noopener">LinkedIn</a></footer>
+<script>
+(function(){var t=[].slice.call(document.querySelectorAll('.list button')),w=document.querySelectorAll('.w'),p=document.querySelectorAll('.info>div');
+function go(n,f){t.forEach(function(b,i){var o=i===n;b.setAttribute('aria-selected',o);b.tabIndex=o?0:-1;w[i].classList.toggle('on',o);p[i].hidden=!o});if(f)t[n].focus()}
+t.forEach(function(b,i){b.addEventListener('click',function(){go(i)});b.addEventListener('keydown',function(e){var k={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go((i+k+t.length)%t.length,true)}})})})();
+</script>
+</body></html>

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SEED design system · Jihyun Kim</title>
+<meta name="description" content="Building Karrot’s design system from scratch, and getting the whole company to use it.">
+<meta property="og:title" content="SEED design system · Jihyun Kim">
+<meta property="og:description" content="Building Karrot’s design system from scratch, and getting the whole company to use it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
+<style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
+<style>
+body{margin:0;background:#0b0b0b}
+a{color:#f5f5f5}
+a:hover{color:#a6a6a6}
+.wrap{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px;box-sizing:content-box}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.goalbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mx{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px}
+.results4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}
+.layer dl{margin:0;display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px 14px;font-size:15px;line-height:1.5}
+.layer dt{color:#a6a6a6}
+.layer dd{margin:0;color:#f5f5f5}
+.found{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.ts{font-size:calc(var(--s) * 1px)}
+.trow{display:grid;grid-template-columns:96px minmax(0,1fr) 36px;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid #2e2e2e}
+.sw{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.sw span{display:block;aspect-ratio:1/1;border-radius:6px}
+.hues{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.chip{display:inline-block;font-size:13px;line-height:1;padding:7px 10px;border-radius:999px;background:#1a1a1a;color:#f5f5f5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.rel{display:grid;grid-template-columns:130px 72px minmax(0,1fr);gap:4px 20px;padding:13px 0;border-bottom:1px solid #2e2e2e;align-items:baseline;font-size:16px}
+@media (max-width:860px){
+.wrap{padding-left:20px;padding-right:20px}
+.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.goalbox{grid-template-columns:minmax(0,1fr);gap:28px}
+.title-h{font-size:40px !important}
+.two,.three,.found{grid-template-columns:minmax(0,1fr)}
+.mx{grid-template-columns:minmax(0,1fr);gap:4px}
+.results4{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.learn{grid-template-columns:minmax(0,1fr);gap:28px}
+.rel{grid-template-columns:110px minmax(0,1fr);font-size:15px}
+.rel .d{grid-column:1 / -1}
+.stage-pad{padding:16px !important}
+.wcard{padding:20px !important}
+.tn{font-size:12px !important}
+.trow{grid-template-columns:70px minmax(0,1fr) 24px;gap:8px}
+.ts{font-size:max(10px,calc(var(--s) * 0.5px))}
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1[id],h2[id]{scroll-margin-top:132px}
+.toc{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:50}
+.toc-rail{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:14px 6px}
+.toc-dash{display:block;width:12px;height:2px;border-radius:2px;background:#444444;transition:width .2s ease,background-color .2s ease}
+.toc-dash.is-active{width:20px;background:#f5f5f5}
+.toc:hover .toc-dash{background:#6e6e6e}
+.toc:hover .toc-dash.is-active{background:#f5f5f5}
+.toc-panel{position:absolute;right:0;top:50%;width:248px;max-height:min(70vh,560px);overflow-y:auto;box-sizing:border-box;padding:8px;display:flex;flex-direction:column;gap:2px;background:#0b0b0b;border:1px solid #2e2e2e;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 12px 32px rgba(0,0,0,0.10);opacity:0;pointer-events:none;transform:translate(8px,-50%);transition:opacity .18s ease,transform .18s ease}
+.toc:hover .toc-panel,.toc:focus-within .toc-panel{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+.toc-title{padding:6px 10px 8px;font-size:12px;line-height:1.3;letter-spacing:0.02em;color:#8f8f8f}
+.toc-link{display:block;padding:7px 10px;border-radius:8px;font-size:14px;line-height:1.35;color:#a6a6a6;text-decoration:none}
+.toc-link:hover{background:#1a1a1a;color:#f5f5f5}
+.toc-link:focus-visible{outline:2px solid #f5f5f5;outline-offset:-2px}
+.toc-link.is-active{color:#f5f5f5;font-weight:500}
+@media (max-width:1199px){.toc{display:none}}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,11,11,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.topbar{background:#0b0b0b}}
+.nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.nx-card{display:flex;flex-direction:column;aspect-ratio:11 / 12;background:#1a1a1a;border-radius:24px;overflow:hidden;text-decoration:none;color:#f5f5f5;transition:background-color .2s ease}
+.nx-card:hover{background:#2a2a2a;color:#f5f5f5}
+.nx-card:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
+.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
+.nx-shot{display:block;flex:1;min-height:0;padding:28px 32px 0}
+.nx-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,0.05),0 16px 40px rgba(0,0,0,0.08);background:#0b0b0b;transition:transform .3s ease}
+.nx-card:hover .nx-shot img{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.nx-shot img{transition:none}.nx-card:hover .nx-shot img{transform:none}}
+@media (max-width:1023px){.nx-title{font-size:21px;padding:24px 24px 0}.nx-shot{padding:22px 24px 0}}
+@media (max-width:860px){.nx-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}.nx-grid::-webkit-scrollbar{display:none}.nx-card{scroll-snap-align:start}}
+/* shared header and hero */
+.topbar{margin-top:30px;box-shadow:none}
+.topbar header{font-size:16px !important}
+.topbar nav{gap:32px !important}
+.topbar a{white-space:nowrap}
+.hv{margin-top:40px;overflow:hidden}
+.hv-map img{display:block;width:100%;height:clamp(280px,33.34vw,680px);object-fit:cover;object-position:46% 50%}
+.hv-g{background:#1a1a1a;display:flex;justify-content:center}
+.hv-ph{height:clamp(280px,27vw,480px);gap:clamp(14px,2vw,36px);padding-top:clamp(28px,3.4vw,56px);box-sizing:border-box}
+.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#0b0b0b}
+.hv-ds{gap:clamp(8px,.8vw,14px);padding:clamp(8px,.8vw,14px) 0}
+.hv-ds i{flex:none;display:block;width:clamp(220px,25vw,460px);aspect-ratio:307/297;border-radius:clamp(14px,1.2vw,20px);background-repeat:no-repeat;background-size:358.31% auto}
+.hv-fc{background:#1a1a1a;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
+.hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
+.ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#a6a6a6;text-wrap:balance}
+.ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
+.hm{padding-bottom:8px}
+.hm .meta{padding-top:24px;border-top:1px solid #2e2e2e;font-size:16px;line-height:1.5}
+.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#d2d2d2;letter-spacing:-.005em}
+@media (max-width:860px){
+.topbar{margin-top:8px}
+.topbar header{font-size:15px !important;gap:12px !important}
+.topbar nav{gap:14px !important}
+.hv{margin-top:20px}
+.ho-l{padding-top:40px}.ho-l p{font-size:18px}
+}
+</style>
+<style>html{color-scheme:dark;background:#0b0b0b}
+:root{--nav-bg:rgba(20,20,20,.6);--nav-line:rgba(255,255,255,.14);--nav-ink:#f5f5f5;--nav-on:#0b0b0b;--nav-hover:rgba(255,255,255,.1)}
+.topbar,.topbar.dark{position:sticky;top:16px;z-index:60;margin:16px 0 0;padding:0 var(--nav-side);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none}
+.topbar header.cap{pointer-events:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px !important;max-width:var(--nav-max);height:56px;margin:0 auto;padding:0 8px 0 24px;border:1px solid var(--nav-line);border-radius:999px;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);font-size:15px !important;line-height:1.4}
+.topbar .cap a,.topbar.dark .cap a{color:var(--nav-ink);text-decoration:none;white-space:nowrap}
+.topbar .cap>a:first-child{justify-self:start;font-weight:600;letter-spacing:-.01em;padding:8px 0}
+.topbar .cap nav{display:flex;gap:0 !important}
+.topbar .cap nav a{padding:8px 16px;border-radius:999px;font-weight:500}
+.topbar .cap nav a:hover,.topbar .cap nav a[aria-current]{background:var(--nav-hover)}
+.topbar .cap>.mail,.topbar.dark .cap>.mail{justify-self:end;display:flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--nav-ink);color:var(--nav-on);font-weight:500}
+.topbar .cap a:active{opacity:.7}.topbar .cap a:focus-visible{outline:2px solid var(--nav-ink);outline-offset:2px}
+@media (max-width:860px){
+.topbar,.topbar.dark{top:12px;margin-top:12px;padding:0 12px}
+.topbar header.cap{height:52px;padding:0 4px 0 16px;gap:4px !important;font-size:14px !important;grid-template-columns:auto minmax(0,1fr) auto}
+.topbar .cap nav{justify-content:center;gap:0 !important}.topbar .cap nav a{padding:8px clamp(4px,1.9vw,12px)}
+.topbar .cap>.mail{padding:0 16px}
+}
+@media (max-width:480px){.topbar .cap nav a{padding:8px 6px}.topbar .cap>.mail{padding:0 12px}.topbar header.cap{gap:6px !important}}
+@media (max-width:359px){.topbar header.cap{font-size:13px !important;gap:0 !important;padding-left:12px}.topbar .cap nav a{padding:8px 3px}.topbar .cap>.mail{padding:0 8px}}
+.topbar{--nav-side:40px;--nav-max:1120px}
+@media (max-width:860px){.topbar{--nav-side:12px}}
+.hv-g{background:#0b0b0b}
+img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
+</style>
+</head>
+<body>
+<div style="font-family: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
+
+  <nav class="toc" aria-label="On this page">
+    <div class="toc-rail" aria-hidden="true">
+      <span class="toc-dash" data-toc="overview"></span>
+      <span class="toc-dash" data-toc="context"></span>
+      <span class="toc-dash" data-toc="my-role"></span>
+      <span class="toc-dash" data-toc="layers"></span>
+      <span class="toc-dash" data-toc="foundations"></span>
+      <span class="toc-dash" data-toc="variants"></span>
+      <span class="toc-dash" data-toc="patterns"></span>
+      <span class="toc-dash" data-toc="shipping"></span>
+      <span class="toc-dash" data-toc="results"></span>
+      <span class="toc-dash" data-toc="learned"></span>
+    </div>
+    <div class="toc-panel">
+      <span class="toc-title">On this page</span>
+      <a class="toc-link" data-toc="overview" href="#overview">Overview</a>
+      <a class="toc-link" data-toc="context" href="#context">Context</a>
+      <a class="toc-link" data-toc="my-role" href="#my-role">My role</a>
+      <a class="toc-link" data-toc="layers" href="#layers">Three layers</a>
+      <a class="toc-link" data-toc="foundations" href="#foundations">Foundations</a>
+      <a class="toc-link" data-toc="variants" href="#variants">Fewer variants</a>
+      <a class="toc-link" data-toc="patterns" href="#patterns">Patterns</a>
+      <a class="toc-link" data-toc="shipping" href="#shipping">Shipping it</a>
+      <a class="toc-link" data-toc="results" href="#results">Results</a>
+      <a class="toc-link" data-toc="learned" href="#learned">What I learned</a>
+    </div>
+  </nav>
+
+  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+
+  <div class="hv hv-g hv-ds" role="img" aria-label="SEED components at a glance: buttons by importance, a dialog, switches, checkboxes and radios, filter chips, a text field and a snackbar"><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:98.61% 96.32%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:98.61% 3.32%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:9.84% 50.12%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:58.51% 3.32%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:58.51% 96.32%"></i></div>
+
+  <section class="wrap ho">
+    <h1 id="overview">Design system: From Scratch to 90%+ Adoption</h1>
+    <p>Building Karrot’s design system from scratch, and getting the whole company to use it.</p>
+  </section>
+
+  <section class="wrap hm">
+    <div class="meta">
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Role</span><span>Product designer on the design system team</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Team</span><span>2 designers, 2 frontend engineers and native engineers</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Timeline</span><span>Apr 2022 to Aug 2023</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Market</span><span>South Korea</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 120px; display: flex; flex-direction: column; gap: 32px">
+    <div class="goalbox" style="padding-top: 28px; border-top: 1px solid #f5f5f5">
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 15px; color: #a6a6a6">The goal</span>
+        <p style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">Give every Karrot team one design language, so they stop rebuilding the same UI and ship faster.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 15px; color: #a6a6a6">Adoption</span>
+        <span style="font-size: 17px; font-weight: 500">Foundations and icons</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; padding-top: 6px">100%</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">used across the app</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 15px; color: #a6a6a6">Adoption</span>
+        <span style="font-size: 17px; font-weight: 500">Core components</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; padding-top: 6px">90%+</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">mainly buttons and navigation</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 24px">
+      <h2 id="context" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Context</h2>
+      <p style="margin: 0; color: #d2d2d2">By 2022, Karrot was in its seventh year. Squads had moved fast to grow, and that left debt in both design consistency and code. The old Figma library alone had 1,130 button variants. A design system team was formed to make work faster and the app consistent, and I joined it in April 2022.</p>
+      <p style="margin: 0; color: #d2d2d2">With two other designers, two frontend engineers and native engineers, we built SEED from scratch: the foundations of typography, colour and icons, then components and patterns, with a guideline for each. Then we drove its adoption across the company.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <h2 id="my-role" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">My role</h2>
+      <p style="margin: 0; color: #d2d2d2">I designed foundations, components and patterns with the team, built over half of the components and templates, and wrote most of the guidelines.</p>
+    </div>
+    <div class="results4" style="max-width: 760px; grid-template-columns: repeat(2, minmax(0, 1fr))">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">~60%</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">of components and templates, built by me</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">~75%</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">of guidelines, written by me</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px; padding-top: 24px">
+      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">What SEED had to do</h3>
+      <div class="three">
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
+        <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">01</span>
+        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Save designers and engineers repeat work</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Take the same UI off their plates, so they can focus on the product.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
+        <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">02</span>
+        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Remove bottlenecks</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Make quick improvements and MVP tests possible, without waiting on new UI.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
+        <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">03</span>
+        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Lift quality quietly</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Consistent, accessible UI for Karrot’s wide range of users, better without anyone noticing.</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Approach 1</span>
+      <h2 id="layers" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Three layers, split by who uses them</h2>
+      <p style="margin: 0; color: #d2d2d2">Looking at a component alone didn’t tell people how to use it, and designers and engineers meant different things by “component”. We studied Atomic Design, Apple, Adobe Spectrum, Material and Shopify Polaris. Each drew the lines differently, so we drew ours around the people using each layer.</p>
+    </div>
+    <div class="three">
+      <div class="layer" style="display: flex; flex-direction: column; gap: 16px; padding: 28px; background: #1a1a1a; border-radius: 20px">
+        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Foundation</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">The base everything is built on.</p>
+        <dl><dt>Used by</dt><dd>Everyone</dd><dt>Kept by</dt><dd>Design system team</dd><dt>Examples</dt><dd>Type scale, colour tokens, icons</dd></dl>
+      </div>
+      <div class="layer" style="display: flex; flex-direction: column; gap: 16px; padding: 28px; background: #1a1a1a; border-radius: 20px">
+        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Component</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">The smallest unit. It can’t be split any further, and it’s the same in every service.</p>
+        <dl><dt>Used by</dt><dd>Engineers and system designers</dd><dt>Kept by</dt><dd>Design system team</dd><dt>Examples</dt><dd>Button, chip, list, text field</dd></dl>
+      </div>
+      <div class="layer" style="display: flex; flex-direction: column; gap: 16px; padding: 28px; background: #1a1a1a; border-radius: 20px">
+        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Pattern</span>
+        <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Components combined for a job, with a service’s intent built in.</p>
+        <dl><dt>Used by</dt><dd>Product designers, PMs and marketers</dd><dt>Kept by</dt><dd>Design system team with product designers</dd><dt>Examples</dt><dd>Button group, bottom sheet, tool bar, empty state</dd></dl>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 8px">
+      <p style="margin: 0; color: #d2d2d2">So we split the library into two Figma files. <strong style="font-weight: 600">App Components</strong> is the source of truth engineers build from. <strong style="font-weight: 600">App Pattern</strong> lets product designers find a ready-made answer for a new screen, an improvement or an MVP, and see how to use it on one page.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Approach 2</span>
+      <h2 id="foundations" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Foundations: type, colour and icons</h2>
+      <p style="margin: 0; color: #d2d2d2">Every component and pattern sits on three foundations. Type uses one scale with the same names on iOS and Android, from h1 at 48 down to label6 at 10, each in bold and regular. Colour has two layers: a scale of raw colours, and semantic tokens on top that components use, so a colour can change in one place. Icons come in three weights.</p>
+      <p style="margin: 0; color: #d2d2d2">We also darkened the primary orange to meet accessibility contrast. The stronger colour was tiring in large areas, so we stopped using it for full backgrounds.</p>
+    </div>
+    <div class="stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+      <div class="found">
+        <div class="wcard" style="background: #0b0b0b; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 17px; font-weight: 600">Typography</span><span style="font-size: 13px; color: #a6a6a6">SF Pro on iOS, Roboto on Android</span></div>
+          <div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">h1</span><span class="ts" style="--s: 48; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">48</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">h3</span><span class="ts" style="--s: 34; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">34</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">title1</span><span class="ts" style="--s: 24; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">24</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">title2</span><span class="ts" style="--s: 20; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">20</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">title3</span><span class="ts" style="--s: 18; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">18</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">subtitle1</span><span class="ts" style="--s: 16; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">16</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">body-m1</span><span class="ts" style="--s: 16; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">16</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">body-m2</span><span class="ts" style="--s: 14; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">14</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">caption1</span><span class="ts" style="--s: 13; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">13</span></div>
+          <div class="trow"><span class="tn" style="font-size: 14px; color: #a6a6a6; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">label6</span><span class="ts" style="--s: 10; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden">Neighbours</span><span style="font-size: 14px; color: #a6a6a6; text-align: right; font-variant-numeric: tabular-nums">10</span></div>
+          </div>
+        </div>
+        <div class="wcard" style="background: #0b0b0b; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 17px; font-weight: 600">Colour</span><span style="font-size: 13px; color: #a6a6a6">Scale, then semantic</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #a6a6a6">carrot 50 to 950</span><div class="sw"><span style="background: #fff5f0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #ffe2d2; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #ffd2b9; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #ffbc97; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #ff9e66; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #ff6f0f; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #fa6616; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #f05705; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #cc4700; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #b44104; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #a03a03; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span></div></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #a6a6a6">gray 00 to 900</span><div class="sw"><span style="background: #ffffff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #f7f8fa; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #f2f3f6; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #eaebee; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #dcdee3; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #d1d3d8; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #adb1ba; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #868b94; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #4d5159; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #393a40; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span><span style="background: #212124; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span></div></div>
+          <div class="hues" style="grid-template-columns: repeat(5, minmax(0, 1fr))"><div style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 28px; border-radius: 6px; background: #009ceb"></span><span style="font-size: 12px; color: #a6a6a6">blue</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 28px; border-radius: 6px; background: #ff4133"></span><span style="font-size: 12px; color: #a6a6a6">red</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 28px; border-radius: 6px; background: #1aa174"></span><span style="font-size: 12px; color: #a6a6a6">green</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 28px; border-radius: 6px; background: #c27f29"></span><span style="font-size: 12px; color: #a6a6a6">yellow</span></div><div style="display: flex; flex-direction: column; gap: 6px"><span style="display: block; height: 28px; border-radius: 6px; background: #f0657c"></span><span style="font-size: 12px; color: #a6a6a6">pink</span></div></div>
+          <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 8px; border-top: 1px solid #2e2e2e"><span style="font-size: 13px; color: #a6a6a6">Semantic tokens components use</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip">primary</span> <span class="chip">primary-low</span> <span class="chip">on-primary</span> <span class="chip">paper-default</span> <span class="chip">paper-contents</span> <span class="chip">paper-sheet</span> <span class="chip">divider-1</span> <span class="chip">divider-2</span> <span class="chip">overlay-dim</span> <span class="chip">danger-low</span></div></div>
+        </div>
+      </div>
+      <div class="wcard" style="background: #0b0b0b; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 17px; font-weight: 600">Icons</span><span style="font-size: 13px; color: #a6a6a6">Thin, regular and fill</span></div>
+        <img src="../assets/img/ds-icons.webp" alt="SEED icons in thin, regular and fill weights: heart, chat, comment, write, profile, settings, notification, clock, grid, filter, close, retry, add, info, arrow, more, calendar, chevron and check" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2272 / 455; display: block">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Approach 3</span>
+      <h2 id="variants" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Fewer variants, clearer choices</h2>
+      <p style="margin: 0; color: #d2d2d2">The old components had a variant for every type, colour and shape, so designers swapped between hundreds of them to get one button right. In SEED you swap only between the big forms, such as basic, text and icon buttons. Everything else is set in the properties panel.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; border-top: 1px solid #2e2e2e; max-width: 760px">
+      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap">1,130 → 352</span><span style="color: #d2d2d2">Button variants</span></div>
+      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap">287 → 98</span><span style="color: #d2d2d2">Text field variants</span></div>
+      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap">290 → 28</span><span style="color: #d2d2d2">List variants</span></div>
+    </div>
+    <div class="two" style="align-items: stretch; padding-top: 8px">
+      <div style="background: #1a1a1a; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #a6a6a6">Before</span><span style="font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">1,130</span><span style="font-size: 15px; line-height: 1.45; color: #d2d2d2">button variants in the old library</span></div>
+        <img src="../assets/img/ds2-before.webp" alt="A crowded corner of the old button library, with near-identical buttons for every type, colour, shape and state" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 1600 / 1200; display: block; border-radius: 14px; background: #ffffff">
+      </div>
+      <div style="background: #1a1a1a; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #a6a6a6">After</span><span style="font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">352</span><span style="font-size: 15px; line-height: 1.45; color: #d2d2d2">button variants in SEED, grouped by importance and size</span></div>
+        <img src="../assets/img/ds2-after.webp" alt="The SEED button library: primary, primary low and secondary buttons in four sizes, plus text buttons" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 1600 / 1200; display: block; border-radius: 14px; background: #ffffff">
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 8px">
+      <p style="margin: 0; color: #d2d2d2">Primary and secondary now mean importance, not colour. We dropped the blue secondary button, removed the extra-small size because its 11pt text was hard to read and to tap, and folded link buttons into text buttons. Toggle, full-width, floating, stepper and icon buttons were added.</p>
+      <p style="margin: 0; color: #d2d2d2">Lists got one structure: a prefix, the item text and an action, with every action on the right.</p>
+    </div>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+      <img src="../assets/img/ds2-library.webp" alt="The SEED component library in Figma: alert dialog, action sheet, avatar, bottom sheet, buttons, callouts, checkbox, chips, divider, floating buttons, help bubble, inline alert, radio, select box, sliders, snackbar, spinner, switch, tabs and text field" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2352 / 1584; display: block; border-radius: 24px; box-sizing: border-box; background: #f5f5f7">
+      <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">The App Components library. Every component shown here also exists in code.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Approach 4</span>
+      <h2 id="patterns" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Patterns for the screens teams build most</h2>
+      <p style="margin: 0; color: #d2d2d2">Consistency is solved in patterns. We rebuilt every existing pattern on the shared components, so most Karrot screens could be made from patterns alone. Version 1.0 added button groups for the bottom of the screen, a tool bar and a reply bar, and a list pattern that stacks up to ten items.</p>
+    </div>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+      <img src="../assets/img/ds2-patterns.webp" alt="SEED patterns: bars, banner, button group, bottom sheet, chips, completion, empty and error, navigation, numeric field and section header" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2352 / 966; display: block; border-radius: 24px; box-sizing: border-box; background: #f5f5f7">
+      <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Patterns in the App Pattern file.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Approach 5</span>
+      <h2 id="shipping" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Ship it like a product</h2>
+      <p style="margin: 0; color: #d2d2d2">We released SEED 1.0 on June 28, 2022. We framed 1.0 not as finished, but as a promise to own it. From then on, SEED had versions and a schedule: updates every other Thursday, with a heads-up the Tuesday before. Every release came with notes in the Figma files and in a Slack channel, so teams knew what changed and why.</p>
+      <p style="margin: 0; color: #d2d2d2">Each component also got a guideline page with use cases, rules, and which platforms had it in code. The roadmap paired the system with tools and teaching: a Figma plugin, a shared asset library and a documentation site, plus sessions for teams.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; max-width: 860px; border-top: 1px solid #2e2e2e">
+      <div class="rel"><span style="color: #a6a6a6; font-variant-numeric: tabular-nums">Jun 28, 2022</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">1.0.0</span><span class="d" style="color: #d2d2d2">SEED 1.0. Button group, tool bar, reply bar, chips and list patterns.</span></div>
+      <div class="rel"><span style="color: #a6a6a6; font-variant-numeric: tabular-nums">Jul 14, 2022</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">1.1.4</span><span class="d" style="color: #d2d2d2">Large title navigation. Manner temperature becomes a component.</span></div>
+      <div class="rel"><span style="color: #a6a6a6; font-variant-numeric: tabular-nums">Aug 25, 2022</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">1.4.0</span><span class="d" style="color: #d2d2d2">Profile, coupon and bottom sheet patterns.</span></div>
+      <div class="rel"><span style="color: #a6a6a6; font-variant-numeric: tabular-nums">Sep 8, 2022</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">1.6.0</span><span class="d" style="color: #d2d2d2">Button group split into fixed and in-page types, with a guide.</span></div>
+      <div class="rel"><span style="color: #a6a6a6; font-variant-numeric: tabular-nums">Nov 17, 2022</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">1.10.0</span><span class="d" style="color: #d2d2d2">Empty and error patterns. A search bar pattern.</span></div>
+      <div class="rel"><span style="color: #a6a6a6; font-variant-numeric: tabular-nums">Dec 15, 2022</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">1.12.0</span><span class="d" style="color: #d2d2d2">Information list pattern.</span></div>
+      <div class="rel"><span style="color: #a6a6a6; font-variant-numeric: tabular-nums">Apr 13, 2023</span><span style="font-weight: 500; font-variant-numeric: tabular-nums">1.19.0</span><span class="d" style="color: #d2d2d2">Deprecated map components removed.</span></div>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Selected releases of the App Pattern file, from 1.0 to 1.19 in ten months.</p>
+  </section>
+
+  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <h2 id="results" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Results</h2>
+    </div>
+    <div class="results4">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">100%</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">adoption of foundations and icons</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">90%+</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">adoption of core components, mainly buttons and navigation</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">69%</span>
+        <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">1,130 → 352</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">fewer button variants</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">90%</span>
+        <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">290 → 28</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">fewer list variants</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 8px">
+      <p style="margin: 0; color: #d2d2d2">SEED is still Karrot’s design system. It now has a public site at <a href="https://seed-design.io" target="_blank" rel="noopener">seed-design.io</a>, and later work, such as the <a href="feed-item-card.html">Feed Item Card</a>, was built on it.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 28px; padding-bottom: 152px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <h2 id="learned" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">What I learned</h2>
+    </div>
+    <div class="learn">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 17px; font-weight: 600">Treat the system as a product.</span>
+        <p style="margin: 0; color: #d2d2d2">Versions, a steady release day and clear notes made teams trust that SEED would keep up, so they built on it.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 17px; font-weight: 600">Draw the lines around people.</span>
+        <p style="margin: 0; color: #d2d2d2">Splitting components and patterns by who uses them made each file the right place to look.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 17px; font-weight: 600">Fewer variants, clearer choices.</span>
+        <p style="margin: 0; color: #d2d2d2">Moving options into properties cut variants by two-thirds or more, without losing anything people needed.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 17px; font-weight: 600">Accessibility has knock-on effects.</span>
+        <p style="margin: 0; color: #d2d2d2">A darker primary passed contrast, but it also meant new rules for where full orange could go.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+      <h2 id="more-work" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">More work</h2>
+      <a href="index.html#work" style="text-decoration: none; font-size: 15px">All work</a>
+    </div>
+    <div class="nx-grid">
+      <a class="nx-card" href="feed-item-card.html">
+        <span class="nx-title">Feed Card System: From 3 Weeks to 3 Days</span>
+        <span class="nx-shot"><img src="../assets/img/bsh-home-2024-top-v2.webp" alt="" width="750" height="1624" loading="lazy"></span>
+      </a>
+      <a class="nx-card" href="buy-now.html">
+        <span class="nx-title">Selling Nationwide</span>
+        <span class="nx-shot"><img src="../assets/img/article.webp" alt="" width="390" height="844" loading="lazy"></span>
+      </a>
+      <a class="nx-card" href="beyond-second-hand.html">
+        <span class="nx-title">Beyond the Marketplace</span>
+        <span class="nx-shot"><img src="../assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
+    <span style="font-weight: 600">Jihyun Kim</span>
+    <div style="display: flex; gap: 28px; flex-wrap: wrap">
+      <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">lalala9216@gmail.com</a>
+      <a href="https://www.linkedin.com/in/journy/" target="_blank" rel="noopener" style="text-decoration: none">LinkedIn</a>
+    </div>
+  </footer>
+</div>
+<script>(function(){var l=[].slice.call(document.querySelectorAll(".toc [data-toc]"));if(!l.length)return;var ids=[];l.forEach(function(a){var i=a.getAttribute("data-toc");if(ids.indexOf(i)<0)ids.push(i)});function u(){var c=ids[0];ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=160)c=i});l.forEach(function(a){a.classList.toggle("is-active",a.getAttribute("data-toc")===c)})}window.addEventListener("scroll",u,{passive:true});u()})();</script>
+</body>
+</html>
