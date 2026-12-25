@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Feed Item Card · Jihyun Kim</title>
+<meta name="description" content="One card system for the home feed, built on a design system.">
+<meta property="og:title" content="Feed Item Card · Jihyun Kim">
+<meta property="og:description" content="One card system for the home feed, built on a design system.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
+<style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
+<style>
+body{margin:0;background:#0b0b0b}
+a{color:#f5f5f5}
+a:hover{color:#a6a6a6}
+.wrap{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px;box-sizing:content-box}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.stage3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 32px}
+@media (max-width:860px){
+.wrap{padding-left:20px;padding-right:20px}
+.meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.results{grid-template-columns:minmax(0,1fr)}
+.title-h{font-size:40px !important}
+.stage3{grid-template-columns:minmax(0,1fr)}
+.two{grid-template-columns:minmax(0,1fr)}
+.stage-pad{padding:32px 8% !important}
+.tree-pad{padding:24px 5% !important}
+}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1[id],h2[id]{scroll-margin-top:132px}
+.toc{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:50}
+.toc-rail{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:14px 6px}
+.toc-dash{display:block;width:12px;height:2px;border-radius:2px;background:#444444;transition:width .2s ease,background-color .2s ease}
+.toc-dash.is-active{width:20px;background:#f5f5f5}
+.toc:hover .toc-dash{background:#6e6e6e}
+.toc:hover .toc-dash.is-active{background:#f5f5f5}
+.toc-panel{position:absolute;right:0;top:50%;width:248px;max-height:min(70vh,560px);overflow-y:auto;box-sizing:border-box;padding:8px;display:flex;flex-direction:column;gap:2px;background:#0b0b0b;border:1px solid #2e2e2e;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 12px 32px rgba(0,0,0,0.10);opacity:0;pointer-events:none;transform:translate(8px,-50%);transition:opacity .18s ease,transform .18s ease}
+.toc:hover .toc-panel,.toc:focus-within .toc-panel{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
+.toc-title{padding:6px 10px 8px;font-size:12px;line-height:1.3;letter-spacing:0.02em;color:#8f8f8f}
+.toc-link{display:block;padding:7px 10px;border-radius:8px;font-size:14px;line-height:1.35;color:#a6a6a6;text-decoration:none}
+.toc-link:hover{background:#1a1a1a;color:#f5f5f5}
+.toc-link:focus-visible{outline:2px solid #f5f5f5;outline-offset:-2px}
+.toc-link.is-active{color:#f5f5f5;font-weight:500}
+@media (max-width:1199px){.toc{display:none}}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,11,11,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.topbar{background:#0b0b0b}}
+.nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.nx-card{display:flex;flex-direction:column;aspect-ratio:11 / 12;background:#1a1a1a;border-radius:24px;overflow:hidden;text-decoration:none;color:#f5f5f5;transition:background-color .2s ease}
+.nx-card:hover{background:#2a2a2a;color:#f5f5f5}
+.nx-card:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
+.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
+.nx-shot{display:block;flex:1;min-height:0;padding:28px 32px 0}
+.nx-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,0.05),0 16px 40px rgba(0,0,0,0.08);background:#0b0b0b;transition:transform .3s ease}
+.nx-card:hover .nx-shot img{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.nx-shot img{transition:none}.nx-card:hover .nx-shot img{transform:none}}
+@media (max-width:1023px){.nx-title{font-size:21px;padding:24px 24px 0}.nx-shot{padding:22px 24px 0}}
+@media (max-width:860px){.nx-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}.nx-grid::-webkit-scrollbar{display:none}.nx-card{scroll-snap-align:start}}
+/* shared header and hero */
+.topbar{margin-top:30px;box-shadow:none}
+.topbar header{font-size:16px !important}
+.topbar nav{gap:32px !important}
+.topbar a{white-space:nowrap}
+.hv{margin-top:40px;overflow:hidden}
+.hv-map img{display:block;width:100%;height:clamp(280px,33.34vw,680px);object-fit:cover;object-position:46% 50%}
+.hv-g{background:#1a1a1a;display:flex;justify-content:center}
+.hv-ph{height:clamp(280px,27vw,480px);gap:clamp(14px,2vw,36px);padding-top:clamp(28px,3.4vw,56px);box-sizing:border-box}
+.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#0b0b0b}
+.hv-ds{gap:clamp(8px,.8vw,14px);padding:clamp(8px,.8vw,14px) 0}
+.hv-ds i{flex:none;display:block;width:clamp(220px,25vw,460px);aspect-ratio:307/297;border-radius:clamp(14px,1.2vw,20px);background-repeat:no-repeat;background-size:358.31% auto}
+.hv-fc{background:#1a1a1a;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
+.hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
+.ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#a6a6a6;text-wrap:balance}
+.ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
+.hm{padding-bottom:8px}
+.hm .meta{padding-top:24px;border-top:1px solid #2e2e2e;font-size:16px;line-height:1.5}
+.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#d2d2d2;letter-spacing:-.005em}
+@media (max-width:860px){
+.topbar{margin-top:8px}
+.topbar header{font-size:15px !important;gap:12px !important}
+.topbar nav{gap:14px !important}
+.hv{margin-top:20px}
+.ho-l{padding-top:40px}.ho-l p{font-size:18px}
+}
+</style>
+<style>html{color-scheme:dark;background:#0b0b0b}
+:root{--nav-bg:rgba(20,20,20,.6);--nav-line:rgba(255,255,255,.14);--nav-ink:#f5f5f5;--nav-on:#0b0b0b;--nav-hover:rgba(255,255,255,.1)}
+.topbar,.topbar.dark{position:sticky;top:16px;z-index:60;margin:16px 0 0;padding:0 var(--nav-side);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none}
+.topbar header.cap{pointer-events:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px !important;max-width:var(--nav-max);height:56px;margin:0 auto;padding:0 8px 0 24px;border:1px solid var(--nav-line);border-radius:999px;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);font-size:15px !important;line-height:1.4}
+.topbar .cap a,.topbar.dark .cap a{color:var(--nav-ink);text-decoration:none;white-space:nowrap}
+.topbar .cap>a:first-child{justify-self:start;font-weight:600;letter-spacing:-.01em;padding:8px 0}
+.topbar .cap nav{display:flex;gap:0 !important}
+.topbar .cap nav a{padding:8px 16px;border-radius:999px;font-weight:500}
+.topbar .cap nav a:hover,.topbar .cap nav a[aria-current]{background:var(--nav-hover)}
+.topbar .cap>.mail,.topbar.dark .cap>.mail{justify-self:end;display:flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--nav-ink);color:var(--nav-on);font-weight:500}
+.topbar .cap a:active{opacity:.7}.topbar .cap a:focus-visible{outline:2px solid var(--nav-ink);outline-offset:2px}
+@media (max-width:860px){
+.topbar,.topbar.dark{top:12px;margin-top:12px;padding:0 12px}
+.topbar header.cap{height:52px;padding:0 4px 0 16px;gap:4px !important;font-size:14px !important;grid-template-columns:auto minmax(0,1fr) auto}
+.topbar .cap nav{justify-content:center;gap:0 !important}.topbar .cap nav a{padding:8px clamp(4px,1.9vw,12px)}
+.topbar .cap>.mail{padding:0 16px}
+}
+@media (max-width:480px){.topbar .cap nav a{padding:8px 6px}.topbar .cap>.mail{padding:0 12px}.topbar header.cap{gap:6px !important}}
+@media (max-width:359px){.topbar header.cap{font-size:13px !important;gap:0 !important;padding-left:12px}.topbar .cap nav a{padding:8px 3px}.topbar .cap>.mail{padding:0 8px}}
+.topbar{--nav-side:40px;--nav-max:1120px}
+@media (max-width:860px){.topbar{--nav-side:12px}}
+.hv-g{background:#0b0b0b}
+.hv-fc i{border-radius:clamp(14px,1.4vw,24px)}
+</style>
+</head>
+<body>
+<div style="font-family: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
+
+  <nav class="toc" aria-label="On this page">
+    <div class="toc-rail" aria-hidden="true">
+      <span class="toc-dash" data-toc="overview"></span>
+      <span class="toc-dash" data-toc="problem"></span>
+      <span class="toc-dash" data-toc="my-role"></span>
+      <span class="toc-dash" data-toc="layers"></span>
+      <span class="toc-dash" data-toc="flexibility"></span>
+      <span class="toc-dash" data-toc="design-system"></span>
+      <span class="toc-dash" data-toc="results"></span>
+      <span class="toc-dash" data-toc="takeaway"></span>
+    </div>
+    <div class="toc-panel">
+      <span class="toc-title">On this page</span>
+      <a class="toc-link" data-toc="overview" href="#overview">Overview</a>
+      <a class="toc-link" data-toc="problem" href="#problem">Problem</a>
+      <a class="toc-link" data-toc="my-role" href="#my-role">My role</a>
+      <a class="toc-link" data-toc="layers" href="#layers">Four layers</a>
+      <a class="toc-link" data-toc="flexibility" href="#flexibility">Flexibility</a>
+      <a class="toc-link" data-toc="design-system" href="#design-system">Design system</a>
+      <a class="toc-link" data-toc="results" href="#results">Results</a>
+      <a class="toc-link" data-toc="takeaway" href="#takeaway">Takeaway</a>
+    </div>
+  </nav>
+
+  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+
+  <div class="hv hv-g hv-fc" role="img" aria-label="Three Feed Item Cards on one layout: second-hand, used cars and jobs"><i style="background-image:url(../assets/img/fic-hero-v3.webp);background-position:71.73% 5.02%"></i><i style="background-image:url(../assets/img/fic-hero-v3.webp);background-position:71.73% 49.41%"></i><i style="background-image:url(../assets/img/fic-hero-v3.webp);background-position:71.73% 93.79%"></i></div>
+
+  <section class="wrap ho">
+    <h1 id="overview">From 3 Weeks to 3 Days</h1>
+    <p>One card system for the home feed, built on a design system.</p>
+  </section>
+
+  <section class="wrap hm">
+    <div class="meta">
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Role</span><span>Led the project and the design</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Team</span><span>Feed engineers. Design system team of 2 engineers and 2 designers</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Timeline</span><span>Design system 2022 to 2023. Feed Item Card 2024</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Market</span><span>South Korea</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 120px; display: flex; flex-direction: column; gap: 64px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <h2 id="problem" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Problem</h2>
+      <p style="margin: 0; color: #d2d2d2">The home feed was run by a backend-focused team, so each product team built its own feed list. The lists looked alike, but there were more than five versions, each fed by a different data provider. Even a small UI change took about three weeks.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <h2 id="my-role" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">My role</h2>
+      <p style="margin: 0; color: #d2d2d2">I led the project, did all of the design, and wrote most of the spec with the engineers.</p>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-top: 56px">
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="background: #1a1a1a; border-radius: 24px; padding: 24px 5% 0; box-sizing: border-box; display: flex; justify-content: center; overflow: hidden">
+        <img src="../assets/img/fic2-before-b.webp" alt="The home feed before: each card labelled with the data provider behind it, such as General Overview, Fleamarket Overview, General Business Overview and Ad Business Overview" loading="lazy" style="width: 100%; max-width: 560px; height: auto; aspect-ratio: 1400 / 1934; display: block">
+      </div>
+      <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Before: one home feed, with each card type coming from a different data provider.</figcaption>
+    </figure>
+  </div>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Approach 1</span>
+      <h2 id="layers" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">One card, four layers</h2>
+      <p style="margin: 0; color: #d2d2d2">The app ships a set of ready-made layouts, and the server picks which one to show. A card is built from sections, fixed areas that can’t be removed or reordered. Sections hold components, the smallest units. Each component has properties, set with engineers.</p>
+    </div>
+    <div class="tree-pad" style="background: #1a1a1a; border-radius: 20px; padding: 64px 12%; box-sizing: border-box">
+      <div style="background: #0b0b0b; border: 1px solid #3a3a3a; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline"><span style="font-weight: 600">Card</span><span style="font-size: 15px; color: #a6a6a6">One item in the feed. Built from sections.</span></div>
+        <div style="background: #1a1a1a; border: 1px solid #333333; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline"><span style="font-weight: 600">Section</span><span style="font-size: 15px; color: #a6a6a6">A fixed area. Can’t be removed, reordered or left empty.</span></div>
+          <div style="background: #0b0b0b; border: 1px solid #333333; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline"><span style="font-weight: 600">Component</span><span style="font-size: 15px; color: #a6a6a6">The smallest unit. Each has variants.</span></div>
+            <div style="background: #1a1a1a; border: 1px solid #333333; border-radius: 8px; padding: 14px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline"><span style="font-weight: 600">Property</span><span style="font-size: 15px; color: #a6a6a6">Set with engineers. Some fixed to the design’s intent, some open to change.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+      <img src="../assets/img/fic2-anatomy.webp" alt="Anatomy of a Feed Item Card: thumbnail, title, description, info, price, footnote, options and footer, each slot labelled" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2020 / 980; display: block; border-radius: 24px; background: #f5f5f7">
+      <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Every slot has a name and a rule, on iOS and Android.</figcaption>
+    </figure>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+      <img src="../assets/img/fic2-services.webp" alt="The same Feed Item Card used for second-hand, used cars, property, jobs, groups and giveaways" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2024 / 799; display: block; border-radius: 24px; background: #f5f5f7">
+      <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">One card for every service on the home feed.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Approach 2</span>
+      <h2 id="flexibility" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Locked where it matters, open where it helps</h2>
+      <p style="margin: 0; color: #d2d2d2">Big layout changes are locked. Small ones, like thumbnail size or whether body text shows, are open, so teams can run controlled tests without breaking the feed. That made the home feed experiments on used cars, property and store news possible.</p>
+    </div>
+    <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+      <img src="../assets/img/fic-flex-v2.webp" alt="Nine Feed Item Cards with placeholder content in one fixed layout, each with different parts switched on: a two-line title, a status, a thumbnail badge, a description, a footnote, a call to action, a footer and a video thumbnail" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2024 / 1343; display: block; border-radius: 24px; background: #f5f5f7">
+      <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">One fixed layout, with small parts left open: a status, a thumbnail badge, a description, a footnote, a call to action, a footer or a video thumbnail.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Foundation</span>
+      <h2 id="design-system" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">The design system underneath</h2>
+      <p style="margin: 0; color: #d2d2d2">Two years earlier, I joined Karrot’s design system team. With two frontend engineers and two designers, we built the foundations, such as typography and colour tokens, then components and templates such as buttons, navigation and error pages, with guidelines for each. I wrote most of the guidelines and built over half of the components and templates. This work became SEED, Karrot’s design system.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <h2 id="results" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Results</h2>
+    </div>
+    <div class="results" style="padding-top: 28px; border-top: 1px solid #2e2e2e">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">3 weeks → 3 days</span>
+        <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">to roll out a feed change, 80% faster.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">100%</span>
+        <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">adoption of design system foundations and icons.</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">90%+</span>
+        <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">adoption of components, mainly buttons and navigation.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top: 136px; padding-bottom: 152px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
+      <span style="font-size: 15px; color: #a6a6a6">Takeaway</span>
+      <h2 id="takeaway" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">The thread</h2>
+      <p style="margin: 0; color: #d2d2d2">A design system in 2022, then a server-driven feed in 2024. Each one let teams ship faster with fewer design bottlenecks.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+      <h2 id="more-work" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">More work</h2>
+      <a href="index.html#work" style="text-decoration: none; font-size: 15px">All work</a>
+    </div>
+    <div class="nx-grid">
+      <a class="nx-card" href="buy-now.html">
+        <span class="nx-title">Selling Nationwide</span>
+        <span class="nx-shot"><img src="../assets/img/article.webp" alt="" width="390" height="844" loading="lazy"></span>
+      </a>
+      <a class="nx-card" href="beyond-second-hand.html">
+        <span class="nx-title">Beyond the Marketplace</span>
+        <span class="nx-shot"><img src="../assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
+      </a>
+      <a class="nx-card" href="karrot-map.html">
+        <span class="nx-title">Karrot Map: 61K → 218K Daily Users</span>
+        <span class="nx-shot"><img src="../assets/img/km-ux-store.webp" alt="" width="780" height="1688" loading="lazy"></span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
+    <span style="font-weight: 600">Jihyun Kim</span>
+    <div style="display: flex; gap: 28px; flex-wrap: wrap">
+      <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">lalala9216@gmail.com</a>
+      <a href="https://www.linkedin.com/in/journy/" target="_blank" rel="noopener" style="text-decoration: none">LinkedIn</a>
+    </div>
+  </footer>
+</div>
+<script>(function(){var l=[].slice.call(document.querySelectorAll(".toc [data-toc]"));if(!l.length)return;var ids=[];l.forEach(function(a){var i=a.getAttribute("data-toc");if(ids.indexOf(i)<0)ids.push(i)});function u(){var c=ids[0];ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=160)c=i});l.forEach(function(a){a.classList.toggle("is-active",a.getAttribute("data-toc")===c)})}window.addEventListener("scroll",u,{passive:true});u()})();</script>
+</body>
+</html>

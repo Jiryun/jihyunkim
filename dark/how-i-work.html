@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How I work · Jihyun Kim</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
+<meta name="description" content="I set the goal and make the calls. A team of AI agents does the groundwork.">
+<style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
+<style>
+body{margin:0;background:#0b0b0b;font-family:'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif;color:#f5f5f5;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ol{list-style:none}
+a{color:#f5f5f5;text-decoration:none}
+a:hover{color:#a6a6a6}
+a:focus-visible,button:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px;box-sizing:content-box}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(11,11,11,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.topbar header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:18px;padding-bottom:18px;font-size:15px}
+.topbar nav{display:flex;gap:28px}
+.topbar [aria-current]{font-weight:500}
+.name{font-weight:600;letter-spacing:-0.01em}
+.hero .moves{margin-top:52px}
+.hero{padding-top:104px;padding-bottom:144px;display:flex;flex-direction:column;gap:28px}
+h1{font-size:64px;line-height:1.05;font-weight:500;letter-spacing:-0.035em}
+.hero div{display:flex;flex-direction:column;gap:16px;max-width:820px}
+.lead{font-size:24px;line-height:1.45;letter-spacing:-0.012em}
+.sub{font-size:19px;line-height:1.55;letter-spacing:-0.006em;color:#a6a6a6}
+.sec{padding-top:56px;padding-bottom:144px;border-top:1px solid #2e2e2e;display:flex;flex-direction:column;gap:48px}
+.head{display:flex;flex-direction:column;gap:16px;max-width:720px}
+h2{font-size:36px;line-height:1.15;font-weight:500;letter-spacing:-0.025em;text-wrap:balance}
+.head p{font-size:18px;color:#a6a6a6}
+h3{font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-0.015em}
+.moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.moves li{display:flex;flex-direction:column;gap:8px}
+.moves span{font-size:14px;color:#a6a6a6;font-variant-numeric:tabular-nums}
+.moves p{font-size:16px;color:#d2d2d2}
+.org{display:flex;flex-direction:column}
+.org ul,.org ol{list-style:none}
+.lead-me{align-self:center;box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:20px 40px 20px 24px;border-radius:20px;background:#f5f5f5;color:#0b0b0b}
+.lead-me svg{flex:none;width:76px;height:auto;overflow:visible}
+.lead-me svg path[stroke]{stroke:#f5f5f5}
+.lead-me p{font-size:17px;color:#4a4a4a}
+.tree{display:block;width:100%;height:64px;overflow:visible}
+.grps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grp{display:flex;flex-direction:column;align-items:center}
+.grp-in{align-self:stretch}
+.grp-in h3{text-align:center}
+.grp-in ul{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.ag{position:relative;border:1.5px solid #6e6e6e;border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center}
+.ag svg{display:block;width:72px;height:auto;overflow:visible}
+h4{margin:0;font-size:17px;line-height:1.35;font-weight:500;letter-spacing:-0.01em}
+.ag p{font-size:15px;line-height:1.45;color:#a6a6a6}
+.up{position:relative;flex:1;width:3px;min-height:40px;margin:12px 0 14px;border-radius:2px;background:#6e6e6e}
+.up::after{content:"";position:absolute;left:50%;bottom:1px;width:11px;height:11px;border:solid #6e6e6e;border-width:0 3px 3px 0;border-radius:2px;transform:translateX(-50%) rotate(45deg)}
+.ag svg.hl,.up svg.hl,.trees svg.hl{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#6e6e6e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hand .ag{border-color:transparent}.ag svg.hl{left:-1.5px;top:-1.5px;width:calc(100% + 3px);height:calc(100% + 3px)}
+.hand .up{background:none;width:20px}.hand .up::after{display:none}
+.trees{position:relative;margin-bottom:14px}.hand .trees .tree{visibility:hidden}
+.call{align-self:stretch;box-sizing:border-box;padding:20px 24px 22px;border-radius:20px;background:#f5f5f5;color:#0b0b0b}
+.call span{font-size:14px;color:#4a4a4a}
+.call p{font-size:18px;line-height:1.4;font-weight:500;letter-spacing:-0.01em;text-wrap:balance}
+.step-i{display:block;width:168px;height:auto;margin:0 0 20px;overflow:visible}
+.panel{background:#1a1a1a;border-radius:20px;padding:0 40px 56px}
+.tabs{display:inline-flex;padding:3px;border-radius:999px;background:#2a2a2a}
+.tabs button{appearance:none;border:0;background:none;font:inherit;font-size:15px;line-height:1.4;color:#a6a6a6;padding:7px 18px;border-radius:999px;cursor:pointer}
+.tabs button:hover{color:#f5f5f5}
+.tabs button[aria-selected="true"]{background:#0b0b0b;color:#f5f5f5;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.tabbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 -40px 32px;padding:18px 24px 18px 32px;border-bottom:1px solid #333333}
+.tabbar h2{font-size:22px;line-height:1.25;letter-spacing:-0.015em}
+.thread{display:flex;flex-direction:column;gap:20px;max-width:800px;margin:0 auto}
+.thread[hidden]{display:none}
+.thread li{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.thread li.r{align-items:flex-end}
+.thread li.sys{align-self:center;margin-bottom:12px;font-size:14px;line-height:1.45;color:#a6a6a6;text-align:center;text-wrap:balance}
+.thread li.r + li.r{margin-top:-10px}
+.who,.seen{font-size:13px;line-height:1.4;color:#a6a6a6;padding:0 4px}
+.b{max-width:80%;padding:10px 18px;border-radius:20px;background:#0b0b0b;font-size:16px;line-height:1.5}
+.r .b{background:#f5f5f5;color:#0b0b0b}
+.ctasec{padding-bottom:144px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:64px 56px;border-radius:20px;background:#f5f5f5;color:#0b0b0b;transition:background-color .2s ease}
+.cta:hover{background:#dcdcdc;color:#0b0b0b}
+.cta:focus-visible{border-radius:20px}
+.cta > span{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cta-t{font-size:48px;line-height:1.1;font-weight:500;letter-spacing:-0.03em}
+.cta-s{font-size:19px;line-height:1.5;color:#4a4a4a}
+.cta svg{flex:none;width:56px;height:56px;transition:transform .2s ease}
+.cta:hover svg{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.cta svg{transition:none}.cta:hover svg{transform:none}}
+footer{padding-top:40px;padding-bottom:56px;border-top:1px solid #2e2e2e;display:flex;justify-content:space-between;align-items:baseline;gap:16px 32px;flex-wrap:wrap;font-size:15px}
+footer div{display:flex;gap:28px;flex-wrap:wrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:860px){
+.wrap{padding-left:20px;padding-right:20px}
+.topbar nav{gap:20px}
+.hero{padding-top:72px;padding-bottom:96px}
+.hero .moves{margin-top:28px}
+h1{font-size:40px}
+.lead{font-size:20px}
+.sub{font-size:17px}
+.sec{padding-bottom:96px;gap:36px}
+h2{font-size:28px}
+.moves{grid-template-columns:minmax(0,1fr);gap:48px}
+.step-i{width:140px;margin-bottom:12px}
+.lead-me{align-self:stretch}
+.trees{display:none}
+.grps{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:40px}
+.panel{padding:0 16px 32px}
+.tabbar{margin:0 -16px 24px;padding:14px 12px 14px 20px}
+.tabs button{padding:7px 14px}
+.b{max-width:88%;box-sizing:border-box}
+.ctasec{padding-bottom:96px}
+.cta{padding:40px 24px;gap:20px}
+.cta-t{font-size:30px}
+.cta-s{font-size:17px}
+.cta svg{width:36px;height:36px}
+}
+/* shared header and hero */
+.topbar{margin-top:30px;box-shadow:none}
+.topbar header{font-size:16px !important}
+.topbar nav{gap:32px !important}
+.topbar a{white-space:nowrap}
+.hv{margin-top:40px;overflow:hidden}
+.hv-map img{display:block;width:100%;height:clamp(280px,33.34vw,680px);object-fit:cover;object-position:46% 50%}
+.hv-g{background:#1a1a1a;display:flex;justify-content:center}
+.hv-ph{height:clamp(280px,27vw,480px);gap:clamp(14px,2vw,36px);padding-top:clamp(28px,3.4vw,56px);box-sizing:border-box}
+.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#0b0b0b}
+.hv-ds{gap:clamp(8px,.8vw,14px);padding:clamp(8px,.8vw,14px) 0}
+.hv-ds i{flex:none;display:block;width:clamp(220px,25vw,460px);aspect-ratio:307/297;border-radius:clamp(14px,1.2vw,20px);background-repeat:no-repeat;background-size:358.31% auto}
+.hv-fc{background:#1a1a1a;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
+.hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
+.ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#a6a6a6;text-wrap:balance}
+.ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
+.hm{padding-bottom:8px}
+.hm .meta{padding-top:24px;border-top:1px solid #2e2e2e;font-size:16px;line-height:1.5}
+.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#d2d2d2;letter-spacing:-.005em}
+@media (max-width:860px){
+.topbar{margin-top:8px}
+.topbar header{font-size:15px !important;gap:12px !important}
+.topbar nav{gap:14px !important}
+.hv{margin-top:20px}
+.ho-l{padding-top:40px}.ho-l p{font-size:18px}
+}
+.hero{padding-top:0;gap:0}.hero .moves{margin-top:0}
+</style>
+<style>html{color-scheme:dark;background:#0b0b0b}
+:root{--nav-bg:rgba(20,20,20,.6);--nav-line:rgba(255,255,255,.14);--nav-ink:#f5f5f5;--nav-on:#0b0b0b;--nav-hover:rgba(255,255,255,.1)}
+.topbar,.topbar.dark{position:sticky;top:16px;z-index:60;margin:16px 0 0;padding:0 var(--nav-side);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none}
+.topbar header.cap{pointer-events:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px !important;max-width:var(--nav-max);height:56px;margin:0 auto;padding:0 8px 0 24px;border:1px solid var(--nav-line);border-radius:999px;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);font-size:15px !important;line-height:1.4}
+.topbar .cap a,.topbar.dark .cap a{color:var(--nav-ink);text-decoration:none;white-space:nowrap}
+.topbar .cap>a:first-child{justify-self:start;font-weight:600;letter-spacing:-.01em;padding:8px 0}
+.topbar .cap nav{display:flex;gap:0 !important}
+.topbar .cap nav a{padding:8px 16px;border-radius:999px;font-weight:500}
+.topbar .cap nav a:hover,.topbar .cap nav a[aria-current]{background:var(--nav-hover)}
+.topbar .cap>.mail,.topbar.dark .cap>.mail{justify-self:end;display:flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;background:var(--nav-ink);color:var(--nav-on);font-weight:500}
+.topbar .cap a:active{opacity:.7}.topbar .cap a:focus-visible{outline:2px solid var(--nav-ink);outline-offset:2px}
+@media (max-width:860px){
+.topbar,.topbar.dark{top:12px;margin-top:12px;padding:0 12px}
+.topbar header.cap{height:52px;padding:0 4px 0 16px;gap:4px !important;font-size:14px !important;grid-template-columns:auto minmax(0,1fr) auto}
+.topbar .cap nav{justify-content:center;gap:0 !important}.topbar .cap nav a{padding:8px clamp(4px,1.9vw,12px)}
+.topbar .cap>.mail{padding:0 16px}
+}
+@media (max-width:480px){.topbar .cap nav a{padding:8px 6px}.topbar .cap>.mail{padding:0 12px}.topbar header.cap{gap:6px !important}}
+@media (max-width:359px){.topbar header.cap{font-size:13px !important;gap:0 !important;padding-left:12px}.topbar .cap nav a{padding:8px 3px}.topbar .cap>.mail{padding:0 8px}}
+.topbar{--nav-side:40px;--nav-max:1120px}
+@media (max-width:860px){.topbar{--nav-side:12px}}
+.hv-g{background:#0b0b0b}
+.ag .agent-i{box-sizing:border-box;width:72px;height:72px;padding:9px;border-radius:16px;background:#f5f5f5}
+</style>
+</head>
+<body>
+<div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html" aria-current="page">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="ink" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><circle cx="1.6" cy="1.6" r="0.62" fill="#f5f5f5"/></pattern></defs></svg>
+<main id="top">
+  <section class="wrap ho">
+    <h1>How I work</h1>
+    <p>I set the goal and make the calls. A team of AI agents does the groundwork.</p>
+    <p class="ho-s">Analyzing data, researching and specifying each case used to be mostly PM and data analyst work. Now I cover it with agents, and it has cut the time to launch.</p>
+  </section>
+  <section class="wrap hero">
+    <ol class="moves" aria-label="How I solve problems">
+      <li><svg class="step-i" viewBox="6 0 160 124" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M8 112 C34 84 62 74 88 78 C116 82 136 96 152 113 C104 118 52 117 8 112Z" fill="#ffb31a"/><path d="M79 80 C78 58 77 36 78 13" fill="none" stroke="#f5f5f5" stroke-width="5"/><path d="M80 13 C96 5 106 23 129 14 C125 25 126 35 131 46 C110 55 99 37 81 47Z" fill="#f9553a"/><path d="M22 118 C62 122 108 121 142 117" fill="none" stroke="#f5f5f5" stroke-width="4"/></g></svg><span>01</span><h3>Set a goal</h3><p>Agree on what success looks like, and when we launch.</p></li>
+      <li><svg class="step-i" viewBox="30 0 160 124" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M34 16 C54 12 74 12 94 13 L111 30 C110 56 111 80 109 104 C84 107 58 107 35 105 C33 76 33 46 34 16Z" fill="#0b0b0b" stroke="#2a86ea" stroke-width="4"/><path d="M94 14 C93 21 93 26 94 31 C100 32 105 31 110 31" fill="none" stroke="#2a86ea" stroke-width="4"/><path d="M48 38 C58 36 66 38 76 37" fill="none" stroke="#2a86ea" stroke-width="4"/><path d="M48 54 C52 53 55 54 58 54" fill="none" stroke="#2a86ea" stroke-width="4"/><path d="M92 48 C110 47 121 59 120 74 C119 90 107 99 92 98 C76 97 67 86 68 72 C69 58 78 49 92 48Z" fill="#0b0b0b" stroke="#f5f5f5" stroke-width="5.5"/><path d="M80 72 C81 65 85 61 91 60" fill="none" stroke="#f5f5f5" stroke-width="4"/><path d="M112 93 C121 101 128 107 136 115" fill="none" stroke="#f5f5f5" stroke-width="10"/></g></svg><span>02</span><h3>Investigate</h3><p>Pull data, find the root causes and collect evidence.</p></li>
+      <li><svg class="step-i" viewBox="12 0 160 124" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M16 40 C30 33 44 29 58 27 C62 48 67 70 73 91 C59 97 45 101 31 104 C25 83 20 62 16 40Z" fill="#0b0b0b" stroke="#2a86ea" stroke-width="4"/><path d="M103 25 C117 28 131 33 145 39 C141 60 135 81 128 101 C113 98 99 94 86 88 C91 67 97 46 103 25Z" fill="#ffb31a"/><path d="M54 17 C71 14 89 14 106 16 C107 42 107 68 106 95 C89 97 72 97 55 96 C53 70 53 43 54 17Z" fill="#0b0b0b" stroke="#f5f5f5" stroke-width="4"/><path d="M66 41 C70 29 78 31 77 40 C76 50 67 52 72 56 C79 60 86 37 93 42 C98 46 88 56 94 59" fill="none" stroke="#f5f5f5" stroke-width="4"/><path d="M67 76 C75 74 84 77 93 75" fill="none" stroke="#f5f5f5" stroke-width="4"/></g></svg><span>03</span><h3>Rough out options</h3><p>Come up with several solutions, roughly.</p></li>
+      <li><svg class="step-i" viewBox="8 0 160 124" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M80 20 C79 48 81 78 80 106" fill="none" stroke="#f5f5f5" stroke-width="5"/><path d="M56 109 C72 106 90 107 105 109" fill="none" stroke="#f5f5f5" stroke-width="6"/><path d="M30 40 C62 34 96 27 131 21" fill="none" stroke="#f5f5f5" stroke-width="5"/><path d="M80 12 C87 11 89 20 82 22 C74 23 72 13 80 12Z" fill="#f5f5f5"/><path d="M30 41 C25 53 20 62 15 73 M31 41 C36 52 41 62 46 72" fill="none" stroke="#f5f5f5" stroke-width="3.5"/><path d="M131 22 C126 33 121 42 116 53 M132 22 C137 33 142 43 147 52" fill="none" stroke="#f5f5f5" stroke-width="3.5"/><path d="M31 48 C42 47 45 57 43 73 L19 74 C16 58 21 49 31 48Z" fill="#f9553a"/><path d="M10 73 C24 71 38 72 51 73 C48 88 40 93 30 92 C19 92 12 86 10 73Z" fill="#f5f5f5"/><path d="M124 39 L139 38 L140 52 L124 53Z" fill="#2a86ea"/><path d="M111 53 C125 51 139 52 152 53 C149 68 141 73 131 72 C120 72 113 66 111 53Z" fill="#f5f5f5"/></g></svg><span>04</span><h3>Weigh trade-offs</h3><p>Compare pros and cons, trade-offs and resources.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap sec">
+    <div class="head"><h2>Agents do the groundwork</h2><p>I set up seven agents, each with one job. They work in three groups, and each group brings its work back to me.</p></div>
+    <div class="org">
+      <div class="lead-me"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M60 16 C88 13 106 34 104 60 C103 88 84 105 58 104 C32 103 15 84 16 59 C17 34 34 18 60 16Z" fill="#ffb31a"/><path d="M36 60 C43 67 48 74 54 82 C64 60 80 38 103 20" fill="none" stroke="#f5f5f5" stroke-width="9"/></g></svg><div><h3>Me</h3><p>I set the goal and make the calls.</p></div></div>
+      <div class="trees"><svg class="tree" viewBox="0 0 1120 64" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="#6e6e6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M560 0V64M179 64V48Q179 32 195 32H925Q941 32 941 48V64"/></svg></div>
+      <ol class="grps">
+      <li class="grp">
+        <div class="grp-in"><h3>Find the problem</h3><ul>
+          <li class="ag"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M31 58 C21 53 18 70 30 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M71 58 C81 53 84 70 72 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M42 61 L42 63.5 M60 61 L60 63.5" fill="none" stroke="#141414" stroke-width="5"/><path d="M52 62 C54 67 57 71 51 73" fill="none" stroke="#141414" stroke-width="3"/><path d="M45 82 C49 85 54 85 58 81" fill="none" stroke="#141414" stroke-width="3"/><path d="M27 84 C8 88 10 66 21 54 C16 28 38 14 53 18 C74 14 88 34 81 53 C94 66 92 88 75 84 C77 70 74 58 66 47 C56 46 45 43 38 39 C36 50 29 56 29 66 C29 74 30 80 27 84Z" fill="#141414"/><path d="M36 46 C34 34 44 28 54 30 C64 32 68 42 66 50 C56 49 45 45 40 41Z" fill="#141414"/><path d="M84 98 L93 97 L94 113 L84 113Z" fill="#ffb31a"/><path d="M97 84 L106 83 L107 113 L97 113Z" fill="#2a86ea"/><path d="M110 68 L119 67 L119 113 L110 113Z" fill="#f9553a"/></g></svg><div><h4>Data analyst</h4><p>Pulls data and finds where the current UX breaks.</p></div></li>
+          <li class="ag"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M50 12 C62 4 76 12 77 22 C91 24 95 38 88 47 C97 56 92 72 82 74 C70 78 34 78 21 75 C9 73 5 58 13 48 C6 38 12 24 25 23 C27 12 41 6 50 12Z" fill="#141414"/><path d="M31 58 C21 53 18 70 30 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M71 58 C81 53 84 70 72 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="url(#dots)"/><path d="M42 61 L42 63.5 M60 61 L60 63.5" fill="none" stroke="#141414" stroke-width="5"/><path d="M52 62 C54 67 57 71 51 73" fill="none" stroke="#141414" stroke-width="3"/><path d="M45 82 C49 85 54 85 58 81" fill="none" stroke="#141414" stroke-width="3"/><path d="M27 57 C26 40 38 32 52 33 C66 32 77 41 75 57 C70 52 68 47 62 46 C56 51 49 45 45 47 C38 47 33 50 27 57Z" fill="#141414"/><path d="M97 74 C107 74 112 81 111 88 C110 96 104 100 96 99 C88 98 84 92 85 85 C86 78 91 74 97 74Z" fill="#fff" stroke="#2a86ea" stroke-width="5"/><path d="M107 98 L116 109" fill="none" stroke="#2a86ea" stroke-width="7"/></g></svg><div><h4>Researcher</h4><p>Runs market research and digs into the problem.</p></div></li>
+        </ul></div>
+        <div class="up" aria-hidden="true"></div>
+        <div class="call"><span>My call</span><p>I decide which problem is worth solving.</p></div>
+      </li>
+      <li class="grp">
+        <div class="grp-in"><h3>Compare solutions</h3><ul>
+          <li class="ag"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M52 2 C64 1 69 10 65 18 C60 26 44 26 39 18 C35 9 41 2 52 2Z" fill="#141414"/><path d="M31 58 C21 53 18 70 30 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M71 58 C81 53 84 70 72 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="url(#dots)"/><path d="M42 61 L42 63.5 M60 61 L60 63.5" fill="none" stroke="#141414" stroke-width="5"/><path d="M52 62 C54 67 57 71 51 73" fill="none" stroke="#141414" stroke-width="3"/><path d="M45 82 C49 85 54 85 58 81" fill="none" stroke="#141414" stroke-width="3"/><path d="M27 60 C18 36 32 18 52 18 C73 18 85 36 75 60 C73 48 66 41 51 40 C37 41 30 48 27 60Z" fill="#141414"/><path d="M104 58 L117 66 L98 100 L85 92Z" fill="#ffb31a"/><path d="M85 92 L98 100 L84 112Z" fill="#fff" stroke="#141414" stroke-width="3.5"/><path d="M85 104 L91 107 L83 113Z" fill="#141414"/><path d="M104 58 L85 92 M117 66 L98 100 M104 58 L117 66" fill="none" stroke="#141414" stroke-width="3.5"/></g></svg><div><h4>Designer</h4><p>Drafts a mock-up for each hypothesis.</p></div></li>
+          <li class="ag"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M31 58 C21 53 18 70 30 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M71 58 C81 53 84 70 72 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M42 61 L42 63.5 M60 61 L60 63.5" fill="none" stroke="#141414" stroke-width="5"/><path d="M52 62 C54 67 57 71 51 73" fill="none" stroke="#141414" stroke-width="3"/><path d="M45 82 C49 85 54 85 58 81" fill="none" stroke="#141414" stroke-width="3"/><path d="M27 60 C18 44 24 33 34 32 C32 14 62 6 77 17 C92 27 84 46 74 60 C75 50 71 44 64 43 C52 48 41 43 36 46 C32 50 31 55 27 60Z" fill="#141414"/><path d="M82 72 C94 69 106 69 118 71 C119 85 119 99 118 113 C106 115 94 115 83 113 C81 100 81 86 82 72Z" fill="#ffb31a"/><path d="M88 83 L91 87 L97 79 M88 100 L91 104 L97 96 M103 84 L112 83 M103 101 L112 100" fill="none" stroke="#141414" stroke-width="3.5"/></g></svg><div><h4>PM</h4><p>Breaks the spec down by impact, timeline and resources.</p></div></li>
+        </ul></div>
+        <div class="up" aria-hidden="true"></div>
+        <div class="call"><span>My call</span><p>I choose the solution with the highest impact.</p></div>
+      </li>
+      <li class="grp">
+        <div class="grp-in"><h3>Work out the details</h3><ul>
+          <li class="ag"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M31 58 C21 53 18 70 30 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M71 58 C81 53 84 70 72 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M42 61 L42 63.5 M60 61 L60 63.5" fill="none" stroke="#141414" stroke-width="5"/><path d="M52 62 C54 67 57 71 51 73" fill="none" stroke="#141414" stroke-width="3"/><path d="M45 82 C49 85 54 85 58 81" fill="none" stroke="#141414" stroke-width="3"/><path d="M27 62 C17 40 30 17 54 18 C76 17 86 40 75 62 C74 52 70 45 60 38 C52 47 38 48 32 50 C31 54 29 58 27 62Z" fill="#141414"/><path d="M52 28 C66 30 76 42 75 58 C70 50 66 45 58 41Z" fill="#141414"/><path d="M21 60 C15 28 34 9 52 10 C72 9 88 28 81 60" fill="none" stroke="#f9553a" stroke-width="4.5"/><path d="M15 58 C21 54 27 56 27 60 L27 73 C24 79 16 77 14 73Z" fill="#f9553a"/><path d="M76 59 C80 54 87 56 88 60 L87 74 C84 79 77 78 75 74Z" fill="#f9553a"/><path d="M82 76 C81 87 74 90 64 89" fill="none" stroke="#f9553a" stroke-width="4"/></g></svg><div><h4>CS &amp; policy manager</h4><p>Drafts policy and checks each case and edge case.</p></div></li>
+          <li class="ag"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M50 15 C76 12 88 32 86 56 C85 76 90 92 92 107 C80 112 68 110 62 106 L40 106 C32 111 20 111 10 106 C15 90 16 74 16 56 C14 32 28 14 50 15Z" fill="#141414"/><path d="M31 58 C21 53 18 70 30 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M71 58 C81 53 84 70 72 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M42 61 L42 63.5 M60 61 L60 63.5" fill="none" stroke="#141414" stroke-width="5"/><path d="M52 62 C54 67 57 71 51 73" fill="none" stroke="#141414" stroke-width="3"/><path d="M45 82 C49 85 54 85 58 81" fill="none" stroke="#141414" stroke-width="3"/><path d="M27 57 C23 38 36 27 51 27 C67 27 79 38 75 57 C60 52 42 52 27 57Z" fill="#141414"/><path d="M80 60 C92 56 108 56 117 61 C121 70 120 81 116 88 C110 91 103 91 97 91 L87 102 L87 90 C82 89 79 87 78 84 C76 75 77 67 80 60Z" fill="#2a86ea" stroke="#fff" stroke-width="3.5"/><path d="M87 70 C94 68 102 70 110 69 M87 79 C92 78 97 79 101 79" fill="none" stroke="#fff" stroke-width="3.5"/></g></svg><div><h4>UX writer</h4><p>Writes and checks the copy for every state.</p></div></li>
+          <li class="ag"><svg class="agent-i" viewBox="11 0 112 120" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#ink)"><path d="M31 58 C21 53 18 70 30 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M71 58 C81 53 84 70 72 73Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M30 50 C28 75 35 93 51 94 C67 94 74 76 72 50 C60 38 42 38 30 50Z" fill="url(#dots)"/><path d="M42 61 L42 63.5 M60 61 L60 63.5" fill="none" stroke="#141414" stroke-width="5"/><path d="M52 62 C54 67 57 71 51 73" fill="none" stroke="#141414" stroke-width="3"/><path d="M45 82 C49 85 54 85 58 81" fill="none" stroke="#141414" stroke-width="3"/><path d="M29 66 C28 92 38 101 51 101 C66 101 75 90 73 66 C69 76 63 77 51 76 C39 77 33 75 29 66Z" fill="#141414"/><path d="M45 85 C49 88 54 88 58 84" fill="none" stroke="#fff" stroke-width="3"/><path d="M27 46 C24 22 38 10 52 11 C68 10 79 24 75 46Z" fill="#f9553a"/><path d="M24 41 C42 36 61 36 78 41 L78 52 C60 48 42 48 24 52Z" fill="#fff" stroke="#141414" stroke-width="4"/><path d="M94 76 C89 82 86 86 82 91 C87 96 90 100 95 105 M108 76 C112 82 116 86 119 91 C115 96 112 100 107 105" fill="none" stroke="#2a86ea" stroke-width="5"/></g></svg><div><h4>Developer</h4><p>Helps me ship what I can deploy myself, like web views.</p></div></li>
+        </ul></div>
+        <div class="up" aria-hidden="true"></div>
+        <div class="call"><span>My call</span><p>I finalize the spec, metrics and guardrails.</p></div>
+      </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="panel">
+      <div class="tabbar"><h2>Cowork</h2><div class="tabs" role="tablist" aria-label="Loop">
+        <button role="tab" id="t-new" aria-selected="true" aria-controls="p-new">New feature</button>
+        <button role="tab" id="t-iter" aria-selected="false" aria-controls="p-iter" tabindex="-1">Iteration</button>
+      </div></div>
+      <div role="tabpanel" id="p-new" aria-labelledby="t-new"><ol class="thread">
+        <li class="sys">Jihyun invited Researcher agent, PM agent and 5 others</li>
+        <li class="r"><span class="sr">Me</span><div class="b">Set the goal and target launch date</div><span class="seen">Team read ✅</span></li>
+        <li><span class="who">Researcher agent</span><div class="b">Ran market research</div></li>
+        <li><span class="who">Designer agent</span><div class="b">Mapped the whole user journey in lo-fi</div></li>
+        <li class="r"><span class="sr">Me</span><div class="b">Here’s the direction and flow</div><span class="seen">Team read 👍</span></li>
+        <li class="r"><span class="sr">Me</span><div class="b">Drew the end-to-end journey</div></li>
+        <li><span class="who">PM agent</span><div class="b">Broke down the spec by impact, timeline and resources</div></li>
+        <li><span class="who">CS &amp; policy manager agent</span><div class="b">Policy and edge cases are ready</div></li>
+        <li><span class="who">UX writer agent</span><div class="b">Copy is ready for every state</div></li>
+        <li class="r"><span class="sr">Me</span><div class="b">Finalized spec, policy, UX, metrics and guardrails</div><span class="seen">Team read 🎉</span></li>
+      </ol></div>
+      <div role="tabpanel" id="p-iter" aria-labelledby="t-iter" hidden><ol class="thread">
+        <li class="sys">Jihyun invited Researcher agent, PM agent and 5 others</li>
+        <li><span class="who">Data analyst agent</span><div class="b">Pulled the data. Here’s where users drop off</div></li>
+        <li><span class="who">Researcher agent</span><div class="b">Investigated the current UX</div></li>
+        <li class="r"><span class="sr">Me</span><div class="b">Three hypotheses: A, B and C</div></li>
+        <li><span class="who">Designer agent</span><div class="b">Drafted a mock-up for each</div></li>
+        <li><span class="who">PM agent</span><div class="b">Compared impact, trade-offs and resources</div></li>
+        <li class="r"><span class="sr">Me</span><div class="b">Going with B</div><span class="seen">Team read ✅</span></li>
+        <li class="r"><span class="sr">Me</span><div class="b">It’s a web view, so I’ll deploy it myself</div></li>
+        <li><span class="who">Developer agent</span><div class="b">Deployed</div></li>
+      </ol></div>
+    </div>
+  </section>
+
+  <section class="wrap ctasec">
+    <a class="cta" href="buy-now.html">
+      <span><span class="cta-t">In practice: Buy&nbsp;now</span><span class="cta-s">Read the case study</span></span>
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24H41M27 10L41 24L27 38"/></svg>
+    </a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="name">Jihyun Kim</span>
+  <div><a href="mailto:lalala9216@gmail.com">lalala9216@gmail.com</a><a href="https://www.linkedin.com/in/journy/" target="_blank" rel="noopener">LinkedIn</a></div>
+</footer>
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t)});
+    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+1)%tabs.length];pick(n);n.focus()}});
+  });
+})();
+</script>
+<script>
+/* Hand-drawn outlines: each line is drawn as a slightly uneven stroke. */
+(function(){
+  var org=document.querySelector('.org');if(!org||!window.ResizeObserver)return;
+  var NS='http://www.w3.org/2000/svg',items=[];
+  function line(pts,seed,f){ /* resample a polyline, push each point off course, smooth it */
+    var out=[],s=0,i,step=13;
+    for(i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(!l)continue;
+      var n=Math.max(1,Math.round(l/step));
+      for(var k=(out.length?1:0);k<=n;k++){var d=s+l*k/n,o=1.25*Math.sin(d/31+seed+f*1.1)+.7*Math.sin(d/12.5+seed*2.3-f*1.7);
+        out.push([a[0]+dx*k/n-dy/l*o,a[1]+dy*k/n+dx/l*o])}
+      s+=l}
+    var p='M'+out[0].map(r);
+    for(i=1;i<out.length-1;i++)p+='Q'+out[i].map(r)+' '+r((out[i][0]+out[i+1][0])/2)+','+r((out[i][1]+out[i+1][1])/2);
+    return p+'L'+out[out.length-1].map(r)}
+  function r(v){return Math.round(v*10)/10}
+  function arc(p,cx,cy,R,a0,a1){for(var i=0;i<=4;i++){var a=(a0+(a1-a0)*i/4)*Math.PI/180;p.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}}
+  function box(w,h){var R=20,m=1.5,p=[[R+14,m]];arc(p,w-R-m,R+m,R,-90,0);arc(p,w-R-m,h-R-m,R,0,90);arc(p,R+m,h-R-m,R,90,180);arc(p,R+m,R+m,R,180,270);p.push([R+30,m-1.5]);return [p]}
+  function arrow(w,h){var c=w/2;return [[[c,2],[c,h-2]],[[c-8,h-10],[c,h-1],[c+8,h-10]]]}
+  function tree(w,h){var g=24,col=(w-2*g)/3,a=col/2,b=w-col/2,y=h/2,R=16,p=[[a,h]];arc(p,a+R,y+R,R,180,270);arc(p,b-R,y+R,R,270,360);p.push([b,h]);return [[[w/2,0],[w/2,h]],p]}
+  function add(el,shape){var s=document.createElementNS(NS,'svg');s.setAttribute('class','hl');s.setAttribute('aria-hidden','true');
+    var p=document.createElementNS(NS,'path');s.appendChild(p);el.appendChild(s);items.push({s:s,p:p,f:shape,seed:items.length*1.9+.6})}
+  function build(){items.forEach(function(t,n){var b=t.s.getBoundingClientRect();if(!b.width||!b.height)return;var q=t.f(b.width,b.height);
+    t.p.setAttribute('d',q.map(function(l,i){return line(l,t.seed+i*3,n%3)}).join(''))})}
+  org.querySelectorAll('.ag').forEach(function(e){add(e,box)});
+  org.querySelectorAll('.up').forEach(function(e){add(e,arrow)});
+  add(org.querySelector('.trees'),tree);
+  org.classList.add('hand');build();
+  new ResizeObserver(build).observe(org);
+})();
+</script>
+</body>
+</html>
