@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Beyond second-hand · Jihyun Kim</title>
+<title>Beyond the Marketplace · Jihyun Kim</title>
 <meta name="description" content="Helping people see Karrot as more than a marketplace.">
-<meta property="og:title" content="Beyond second-hand · Jihyun Kim">
+<meta property="og:title" content="Beyond the Marketplace · Jihyun Kim">
 <meta property="og:description" content="Helping people see Karrot as more than a marketplace.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
@@ -127,6 +127,34 @@ h1[id],h2[id]{scroll-margin-top:132px}
 @media (prefers-reduced-motion:reduce){.nx-shot img{transition:none}.nx-card:hover .nx-shot img{transform:none}}
 @media (max-width:1023px){.nx-title{font-size:21px;padding:24px 24px 0}.nx-shot{padding:22px 24px 0}}
 @media (max-width:860px){.nx-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}.nx-grid::-webkit-scrollbar{display:none}.nx-card{scroll-snap-align:start}}
+/* shared header and hero */
+.topbar{margin-top:30px;box-shadow:none}
+.topbar header{font-size:16px !important}
+.topbar nav{gap:32px !important}
+.topbar a{white-space:nowrap}
+.hv{margin-top:40px;overflow:hidden}
+.hv-map img{display:block;width:100%;height:clamp(280px,33.34vw,680px);object-fit:cover;object-position:46% 50%}
+.hv-g{background:#f5f5f7;display:flex;justify-content:center}
+.hv-ph{height:clamp(280px,27vw,480px);gap:clamp(14px,2vw,36px);padding-top:clamp(28px,3.4vw,56px);box-sizing:border-box}
+.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#ffffff}
+.hv-ds{gap:clamp(8px,.8vw,14px);padding:clamp(8px,.8vw,14px) 0}
+.hv-ds i{flex:none;display:block;width:clamp(220px,25vw,460px);aspect-ratio:307/297;border-radius:clamp(14px,1.2vw,20px);background-repeat:no-repeat;background-size:358.31% auto}
+.hv-fc{background:#f6f5f8;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
+.hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
+.ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#5c5c5c;text-wrap:balance}
+.ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
+.hm{padding-bottom:8px}
+.hm .meta{padding-top:24px;border-top:1px solid #e6e6e3;font-size:16px;line-height:1.5}
+.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#3d3d3d;letter-spacing:-.005em}
+@media (max-width:860px){
+.topbar{margin-top:8px}
+.topbar header{font-size:15px !important;gap:12px !important}
+.topbar nav{gap:14px !important}
+.hv{margin-top:20px}
+.ho-l{padding-top:40px}.ho-l p{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -157,31 +185,32 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <a href="index.html" style="text-decoration: none; font-weight: 600; letter-spacing: -0.01em">Jihyun Kim</a>
       <nav aria-label="Main" style="display: flex; gap: 28px">
         <a href="index.html#work" style="text-decoration: none">Work</a>
+        <a href="how-i-work.html" style="text-decoration: none">How I work</a>
         <a href="index.html#path" style="text-decoration: none">About</a>
+        <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">Email</a>
       </nav>
     </header>
   </div>
 
-  <section class="wrap" style="padding-top: 72px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 20px">
-    <a href="index.html#work" style="text-decoration: none; font-size: 15px; color: #5c5c5c">← All work</a>
-    <div style="display: flex; flex-direction: column; gap: 12px">
-      <span style="font-size: 17px; line-height: 1.4; font-weight: 500; color: #5c5c5c">Karrot</span>
-      <h1 id="overview" class="title-h" style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em">Beyond the Marketplace</h1>
-    </div>
-    <p style="margin: 0; max-width: 680px; font-size: 22px; line-height: 1.45; color: #5c5c5c; letter-spacing: -0.01em">Helping people see Karrot as more than a marketplace.</p>
-    <div class="meta" style="margin-top: 36px; padding-top: 20px; border-top: 1px solid #e6e6e3; font-size: 15px; line-height: 1.5">
+  <div class="hv mq" role="img" aria-label="Labels for the many kinds of local posts on Karrot, from a real local’s recommendation and local sharing to weekday shifts, lost dogs and road closures">
+    <div class="mq-row"><div class="mq-track mq-rev" style="animation-duration: 137s; animation-delay: -97s"><img src="assets/img/bsh-mqt1.webp" alt=""><img src="assets/img/bsh-mqt1.webp" alt=""></div></div>
+    <div class="mq-row"><div class="mq-track" style="animation-duration: 125s; animation-delay: -35s"><img src="assets/img/bsh-mqt2.webp" alt=""><img src="assets/img/bsh-mqt2.webp" alt=""></div></div>
+    <div class="mq-row"><div class="mq-track mq-rev" style="animation-duration: 126s; animation-delay: -80s"><img src="assets/img/bsh-mqt3.webp" alt=""><img src="assets/img/bsh-mqt3.webp" alt=""></div></div>
+  </div>
+
+  <section class="wrap ho">
+    <h1 id="overview">Beyond the Marketplace</h1>
+    <p>Helping people see Karrot as more than a marketplace.</p>
+  </section>
+
+  <section class="wrap hm">
+    <div class="meta">
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Role</span><span>Product designer on a company task force, then designer for the home feed and lead designer for My Karrot</span></div>
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Team</span><span>Designers, a researcher, PMs, engineers, data analysts, the CPO and CEO</span></div>
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Timeline</span><span>Nov 2022 to Mar 2023, then Feb to Dec 2024</span></div>
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Market</span><span>South Korea</span></div>
     </div>
   </section>
-
-  <div class="mq" role="img" aria-label="Labels for the many kinds of local posts on Karrot, from a real local’s recommendation and local sharing to weekday shifts, lost dogs and road closures">
-    <div class="mq-row"><div class="mq-track mq-rev" style="animation-duration: 137s; animation-delay: -97s"><img src="assets/img/bsh-mqt1.webp" alt=""><img src="assets/img/bsh-mqt1.webp" alt=""></div></div>
-    <div class="mq-row"><div class="mq-track" style="animation-duration: 125s; animation-delay: -35s"><img src="assets/img/bsh-mqt2.webp" alt=""><img src="assets/img/bsh-mqt2.webp" alt=""></div></div>
-    <div class="mq-row"><div class="mq-track mq-rev" style="animation-duration: 126s; animation-delay: -80s"><img src="assets/img/bsh-mqt3.webp" alt=""><img src="assets/img/bsh-mqt3.webp" alt=""></div></div>
-  </div>
 
   <section class="wrap" style="padding-top: 96px; display: flex; flex-direction: column; gap: 32px">
     <div class="goalbox" style="padding-top: 28px; border-top: 1px solid #141414">

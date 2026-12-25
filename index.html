@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Jihyun Kim, product designer</title>
-<meta name="description" content="Product designer at Karrot. Case studies on Buy now, Karrot Map, the SEED design system, the home feed and more.">
+<meta name="claude:search" content="Portfolio website preview for a product designer. The home page lists case studies and links to a How I work page about working with AI agents, plus full case study pages. White, plain layout with large type and app screens.">
+<meta name="description" content="Product designer at Karrot. Case studies on Buy now, Karrot Map, LINE Search, the SEED design system, the home feed and more.">
 <meta property="og:title" content="Jihyun Kim, product designer">
-<meta property="og:description" content="Product designer at Karrot. Case studies on Buy now, Karrot Map, the SEED design system, the home feed and more.">
+<meta property="og:description" content="Product designer at Karrot. Case studies on Buy now, Karrot Map, LINE Search, the SEED design system, the home feed and more.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
 <style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
@@ -45,6 +46,50 @@ a:hover{color:#5c5c5c}
 .cv-yr{grid-area:yr;color:#5c5c5c;text-align:right;font-variant-numeric:tabular-nums}
 .cv-desc{grid-area:desc;margin:4px 0 0;font-size:15px;line-height:1.55;color:#5c5c5c;text-wrap:pretty}
 @media (max-width:860px){.cv-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"co yr" "role role" "desc desc"}}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:64px 56px;border-radius:20px;background:#141414;color:#ffffff;text-decoration:none;transition:background-color .2s ease}
+.cta:hover{background:#2b2b2b;color:#ffffff}
+.cta:focus-visible{outline:2px solid #141414;outline-offset:3px}
+.cta > span{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cta-t{font-size:48px;line-height:1.1;font-weight:500;letter-spacing:-0.03em}
+.cta-s{font-size:19px;line-height:1.5;color:#c9c9c5}
+.cta svg{flex:none;width:56px;height:56px;transition:transform .2s ease}
+.cta:hover svg{transform:translateX(6px)}
+@media (prefers-reduced-motion:reduce){.cta svg{transition:none}.cta:hover svg{transform:none}}
+@media (max-width:860px){.cta{padding:40px 24px;gap:20px}.cta-t{font-size:30px}.cta-s{font-size:17px}.cta svg{width:36px;height:36px}}
+@media (prefers-reduced-motion:no-preference){
+html.sm{scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(20px)}
+.rv.rv-in{opacity:1;transform:none;transition:opacity .6s ease-out var(--rv,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--rv,0s)}
+}
+@media print{.rv{opacity:1;transform:none}}
+/* shared header and hero */
+.topbar{margin-top:30px;box-shadow:none}
+.topbar header{font-size:16px !important}
+.topbar nav{gap:32px !important}
+.topbar a{white-space:nowrap}
+.hv{margin-top:40px;overflow:hidden}
+.hv-map img{display:block;width:100%;height:clamp(280px,33.34vw,680px);object-fit:cover;object-position:46% 50%}
+.hv-g{background:#f5f5f7;display:flex;justify-content:center}
+.hv-ph{height:clamp(280px,27vw,480px);gap:clamp(14px,2vw,36px);padding-top:clamp(28px,3.4vw,56px);box-sizing:border-box}
+.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#ffffff}
+.hv-ds{gap:clamp(8px,.8vw,14px);padding:clamp(8px,.8vw,14px) 0}
+.hv-ds i{flex:none;display:block;width:clamp(220px,25vw,460px);aspect-ratio:307/297;border-radius:clamp(14px,1.2vw,20px);background-repeat:no-repeat;background-size:358.31% auto}
+.hv-fc{background:#f6f5f8;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
+.hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
+.ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#5c5c5c;text-wrap:balance}
+.ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
+.hm{padding-bottom:8px}
+.hm .meta{padding-top:24px;border-top:1px solid #e6e6e3;font-size:16px;line-height:1.5}
+.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#3d3d3d;letter-spacing:-.005em}
+@media (max-width:860px){
+.topbar{margin-top:8px}
+.topbar header{font-size:15px !important;gap:12px !important}
+.topbar nav{gap:14px !important}
+.hv{margin-top:20px}
+.ho-l{padding-top:40px}.ho-l p{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -55,22 +100,22 @@ a:hover{color:#5c5c5c}
       <a href="index.html" style="text-decoration: none; font-weight: 600; letter-spacing: -0.01em">Jihyun Kim</a>
       <nav aria-label="Main" style="display: flex; gap: 28px">
         <a href="#work" style="text-decoration: none">Work</a>
+        <a href="how-i-work.html" style="text-decoration: none">How I work</a>
         <a href="#path" style="text-decoration: none">About</a>
+        <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">Email</a>
       </nav>
     </header>
   </div>
 
-  <section class="wrap" style="padding-top: 104px; padding-bottom: 128px; display: flex; flex-direction: column; gap: 28px">
-    <h1 class="intro-h" style="margin: 0; font-size: 64px; line-height: 1.05; font-weight: 500; letter-spacing: -0.035em">Jihyun Kim, Product designer</h1>
-    <div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
-      <p class="intro-lead" style="margin: 0; font-size: 24px; line-height: 1.45; letter-spacing: -0.012em; color: #141414">I turn ambiguous problems into clear product direction and thoughtful experiences.</p>
-      <p class="intro-sub" style="margin: 0; font-size: 19px; line-height: 1.55; letter-spacing: -0.006em; color: #5c5c5c">Over the past 10 years, I’ve worked across consumer products at scale—from building design systems to shaping new product opportunities. I combine strategy, hands-on design, engineering collaboration, and AI to bring ideas into the real world.</p>
-    </div>
+  <section class="wrap ho">
+    <h1>Jihyun Kim, Product designer</h1>
+    <p>I turn ambiguous problems into clear product direction and thoughtful experiences.</p>
+    <p class="ho-s">Over the past 10 years, I’ve worked across consumer products at scale—from building design systems to shaping new product opportunities. Today I work with a team of AI agents. They do the groundwork. I set the goal and make the calls.</p>
   </section>
 
   <section id="work" class="wrap" aria-label="Work" style="display: flex; flex-direction: column; gap: 72px; padding-bottom: 144px">
 
-    <a class="card-link" href="buy-now.html" style="display: flex; flex-direction: column; gap: 20px">
+    <a class="card-link" href="buy-now.html" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 20px">
       <div class="stage-hover" style="background: #f2f2f0; border-radius: 20px; aspect-ratio: 2.1 / 1; padding: 5.5% 6% 0; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 4%; overflow: hidden; transition: background .2s ease">
         <img src="assets/img/article.webp" alt="Listing page with the shipping fee callout and a Buy now button" style="width: 27%; max-width: 280px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <img src="assets/img/checkout.webp" alt="Checkout with itemized price details" style="width: 27%; max-width: 280px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; margin-top: 6%">
@@ -84,7 +129,7 @@ a:hover{color:#5c5c5c}
     </a>
 
     <div class="work-grid">
-      <a class="card-link" href="beyond-second-hand.html" style="display: flex; flex-direction: column; gap: 18px">
+      <a class="card-link" href="beyond-second-hand.html" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px">
         <div class="stage-hover" style="background: #f2f2f0; border-radius: 20px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e6e6e3; box-sizing: border-box; transition: background .2s ease"><img src="assets/img/bsh-cardt.webp" alt="Labels for the many kinds of local posts on Karrot, from recommendations and local sharing to jobs and lost dogs" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div>
         <div style="display: flex; flex-direction: column; gap: 6px">
           <h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Beyond the Marketplace</h2>
@@ -92,15 +137,15 @@ a:hover{color:#5c5c5c}
           <span style="font-size: 14px; line-height: 1.5; color: #5c5c5c; margin-top: 4px">Karrot Korea · 2022–2024</span>
         </div>
       </a>
-      <a class="card-link" href="karrot-map.html" style="display: flex; flex-direction: column; gap: 18px">
-        <div class="stage-hover" style="background: #f2f2f0; border-radius: 20px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e6e6e3; box-sizing: border-box; transition: background .2s ease"><img src="assets/img/map-content.webp" alt="Karrot Map with store news and coupons around home" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div>
+      <a class="card-link" href="karrot-map.html" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px">
+        <div class="stage-hover" style="background: #f2f2f0; border-radius: 20px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e6e6e3; box-sizing: border-box; transition: background .2s ease"><img src="assets/m/95402df4315f.jpg" alt="Karrot Map with store news and coupons around home" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div>
         <div style="display: flex; flex-direction: column; gap: 6px">
           <h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Karrot Map: 61K → 218K Daily Users</h2>
           <p style="margin: 0; font-size: 16px; color: #5c5c5c; line-height: 1.5">Making neighbourhood discovery worth returning for</p>
           <span style="font-size: 14px; line-height: 1.5; color: #5c5c5c; margin-top: 4px">Karrot Korea · 2025</span>
         </div>
       </a>
-      <a class="card-link" href="seed-design-system.html" style="display: flex; flex-direction: column; gap: 18px">
+      <a class="card-link" href="seed-design-system.html" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px">
         <div class="stage-hover" style="background: #f2f2f0; border-radius: 20px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e6e6e3; box-sizing: border-box; transition: background .2s ease"><img src="assets/img/ds2-card.webp" alt="SEED components: buttons by importance, a dialog and filter chips" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div>
         <div style="display: flex; flex-direction: column; gap: 6px">
           <h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">SEED Design System: From Scratch to 90%+ Adoption</h2>
@@ -108,7 +153,7 @@ a:hover{color:#5c5c5c}
           <span style="font-size: 14px; line-height: 1.5; color: #5c5c5c; margin-top: 4px">Karrot Korea · 2022–2023</span>
         </div>
       </a>
-      <a class="card-link" href="feed-item-card.html" style="display: flex; flex-direction: column; gap: 18px">
+      <a class="card-link" href="feed-item-card.html" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 18px">
         <div class="stage-hover" style="background: #f2f2f0; border-radius: 20px; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #e6e6e3; box-sizing: border-box; transition: background .2s ease"><img src="assets/img/fic2-card.webp" alt="The home feed next to Feed Item Cards for second-hand, used cars and jobs" style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block"></div>
         <div style="display: flex; flex-direction: column; gap: 6px">
           <h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Feed Card System: From 3 Weeks to 3 Days</h2>
@@ -117,6 +162,26 @@ a:hover{color:#5c5c5c}
         </div>
       </a>
     </div>
+  
+    <a class="card-link" href="line-search.html" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 20px">
+      <div class="stage-hover" style="background: #f2f2f0; border-radius: 20px; aspect-ratio: 2.1 / 1; padding: 5.5% 6% 0; box-sizing: border-box; display: flex; justify-content: center; align-items: flex-start; gap: 4%; overflow: hidden; transition: background .2s ease">
+        <img src="assets/img/sr-people.jpg" alt="LINE search results for a person" loading="lazy" style="width: 27%; max-width: 280px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/sr-songs.jpg" alt="LINE search results for songs, with albums and playlists" loading="lazy" style="width: 27%; max-width: 280px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; margin-top: 6%">
+        <img src="assets/img/sr-chart.jpg" alt="LINE search results for world population, with a chart" loading="lazy" style="width: 27%; max-width: 280px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 24px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h2 style="margin: 0; font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">LINE Search: Building Search from 0 to 1</h2>
+        <p style="margin: 0; font-size: 16px; color: #5c5c5c">From 200 to over 15 million searches a day in the LINE messenger app</p>
+        <span style="font-size: 14px; line-height: 1.5; color: #5c5c5c; margin-top: 4px">LINE · 2019–2021</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="wrap" aria-label="How I work" style="padding-bottom: 144px">
+    <a class="cta" href="how-i-work.html">
+      <span><span class="cta-t">How I work</span><span class="cta-s">Me and seven AI agents</span></span>
+      <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 24H41M27 10L41 24L27 38"/></svg>
+    </a>
   </section>
 
   <section id="path" class="wrap" aria-label="My path at Karrot" style="padding-top: 56px; padding-bottom: 144px; border-top: 1px solid #e6e6e3; display: flex; flex-direction: column; gap: 48px">
@@ -182,7 +247,7 @@ a:hover{color:#5c5c5c}
         </div>
         <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
           <p style="margin: 0; color: #3d3d3d; font-size: 16px; line-height: 1.6">Built and owned SEED, Karrot’s design system, for a fast-growing product—and drove its adoption across the company. The work taught me how UI elements behave, fit together, and scale.</p>
-          <a href="seed-design-system.html" style="font-size: 15px; text-decoration: none; align-self: flex-start">SEED design system case study →</a>
+          <a href="seed-design-system.html" target="_blank" rel="noopener" style="font-size: 15px; text-decoration: none; align-self: flex-start">SEED design system case study →</a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
           <div style="display: flex; flex-direction: column; gap: 6px">
@@ -199,7 +264,7 @@ a:hover{color:#5c5c5c}
         </div>
         <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
           <p style="margin: 0; color: #3d3d3d; font-size: 16px; line-height: 1.6">Moved from designing tools for internal teams to designing Karrot’s highest-traffic surface. As the Feed team’s sole designer, I worked with PMs, data analysts, ML engineers, and product teams across the company to evolve Karrot from a marketplace into a local super app.</p>
-          <a href="feed-item-card.html" style="font-size: 15px; text-decoration: none; align-self: flex-start">Feed Item Card case study →</a>
+          <a href="feed-item-card.html" target="_blank" rel="noopener" style="font-size: 15px; text-decoration: none; align-self: flex-start">Feed Item Card case study →</a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
           <div style="display: flex; flex-direction: column; gap: 6px">
@@ -216,11 +281,11 @@ a:hover{color:#5c5c5c}
         </div>
         <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
           <p style="margin: 0; color: #3d3d3d; font-size: 16px; line-height: 1.6">Led UX for Karrot Map, the app’s third tab, and explored a new product opportunity: helping people discover their neighbourhood beyond buying and selling. I designed map-based ways to find local places, benefits, events, and posts.</p>
-          <a href="karrot-map.html" style="font-size: 15px; text-decoration: none; align-self: flex-start">Karrot Map case study →</a>
+          <a href="karrot-map.html" target="_blank" rel="noopener" style="font-size: 15px; text-decoration: none; align-self: flex-start">Karrot Map case study →</a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
           <div style="display: flex; flex-direction: column; gap: 6px">
-            <span style="font-size: 36px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap">60K → 218K</span>
+            <span style="font-size: 36px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; white-space: nowrap">61K → 218K</span>
             <span style="font-size: 14px; line-height: 1.5; color: #5c5c5c">daily active map users in six months.</span>
           </div>
         </div>
@@ -232,9 +297,9 @@ a:hover{color:#5c5c5c}
           <span style="font-size: 15px; line-height: 1.45; color: #5c5c5c">Sole product designer</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
-          <p style="margin: 0; color: #3d3d3d; font-size: 16px; line-height: 1.6">As the sole designer on a small, early-stage team with no PM or data analyst, I work across product strategy, policy, UX, UI, and data. My current focus is Buy Now, Karrot’s first payments and shipping experience in Canada.</p>
-          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: #3d3d3d; font-size: 16px; line-height: 1.55"><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: #9a9a95"></span>Wrote the PRD, policies, and specifications, and mapped the complete order journey from payment to payout.</li></ul>
-          <a href="buy-now.html" style="font-size: 15px; text-decoration: none; align-self: flex-start">Buy now case study →</a>
+          <p style="margin: 0; color: #3d3d3d; font-size: 16px; line-height: 1.6">As the sole designer on a small, early-stage team with no PM or data analyst, I work across product strategy, policy, UX, UI, and data. My current focus is Buy now, Karrot’s first payments and shipping experience in Canada.</p>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: #3d3d3d; font-size: 16px; line-height: 1.55"><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: #9a9a95"></span>Wrote the PRD, policies, and specifications, and mapped the complete order journey from payment to payout.</li><li style="padding-left: 18px; position: relative"><span aria-hidden="true" style="position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: #9a9a95"></span>Cover data analysis, research and spec work with AI agents.</li></ul>
+          <a href="buy-now.html" target="_blank" rel="noopener" style="font-size: 15px; text-decoration: none; align-self: flex-start">Buy now case study →</a>
         </div>
         <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
           <div style="display: flex; flex-direction: column; gap: 6px">
@@ -295,5 +360,19 @@ a:hover{color:#5c5c5c}
     </div>
   </footer>
 </div>
+<script>(function(){
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var els=[].slice.call(document.querySelectorAll('#work>.card-link,.work-grid>.card-link,section[aria-label="How I work"],#path>div:first-child,#path>figure,.path-row,#about .split>h2,#about .split>div>*,footer'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting&&e.boundingClientRect.top>0)return;
+  var t=e.target;io.unobserve(t);t.classList.add('rv-in');
+  setTimeout(function(){t.classList.remove('rv','rv-in');t.style.removeProperty('--rv')},1000);
+})},{rootMargin:'0px 0px -8% 0px'});
+addEventListener('load',function(){setTimeout(function(){document.documentElement.classList.add('sm')},300)});
+var h=innerHeight;
+els.forEach(function(t){if(t.getBoundingClientRect().top<h*.92)return;
+  if(t.matches('.work-grid>:nth-child(even)')&&innerWidth>860)t.style.setProperty('--rv','.09s');
+  t.classList.add('rv');io.observe(t)});
+})();</script>
 </body>
 </html>

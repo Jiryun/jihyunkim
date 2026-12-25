@@ -92,6 +92,34 @@ h1[id],h2[id]{scroll-margin-top:132px}
 @media (prefers-reduced-motion:reduce){.nx-shot img{transition:none}.nx-card:hover .nx-shot img{transform:none}}
 @media (max-width:1023px){.nx-title{font-size:21px;padding:24px 24px 0}.nx-shot{padding:22px 24px 0}}
 @media (max-width:860px){.nx-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}.nx-grid::-webkit-scrollbar{display:none}.nx-card{scroll-snap-align:start}}
+/* shared header and hero */
+.topbar{margin-top:30px;box-shadow:none}
+.topbar header{font-size:16px !important}
+.topbar nav{gap:32px !important}
+.topbar a{white-space:nowrap}
+.hv{margin-top:40px;overflow:hidden}
+.hv-map img{display:block;width:100%;height:clamp(280px,33.34vw,680px);object-fit:cover;object-position:46% 50%}
+.hv-g{background:#f5f5f7;display:flex;justify-content:center}
+.hv-ph{height:clamp(280px,27vw,480px);gap:clamp(14px,2vw,36px);padding-top:clamp(28px,3.4vw,56px);box-sizing:border-box}
+.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#ffffff}
+.hv-ds{gap:clamp(8px,.8vw,14px);padding:clamp(8px,.8vw,14px) 0}
+.hv-ds i{flex:none;display:block;width:clamp(220px,25vw,460px);aspect-ratio:307/297;border-radius:clamp(14px,1.2vw,20px);background-repeat:no-repeat;background-size:358.31% auto}
+.hv-fc{background:#f6f5f8;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
+.hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
+.ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#5c5c5c;text-wrap:balance}
+.ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
+.hm{padding-bottom:8px}
+.hm .meta{padding-top:24px;border-top:1px solid #e6e6e3;font-size:16px;line-height:1.5}
+.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#3d3d3d;letter-spacing:-.005em}
+@media (max-width:860px){
+.topbar{margin-top:8px}
+.topbar header{font-size:15px !important;gap:12px !important}
+.topbar nav{gap:14px !important}
+.hv{margin-top:20px}
+.ho-l{padding-top:40px}.ho-l p{font-size:18px}
+}
 </style>
 </head>
 <body>
@@ -128,31 +156,28 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <a href="index.html" style="text-decoration: none; font-weight: 600; letter-spacing: -0.01em">Jihyun Kim</a>
       <nav aria-label="Main" style="display: flex; gap: 28px">
         <a href="index.html#work" style="text-decoration: none">Work</a>
+        <a href="how-i-work.html" style="text-decoration: none">How I work</a>
         <a href="index.html#path" style="text-decoration: none">About</a>
+        <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">Email</a>
       </nav>
     </header>
   </div>
 
-  <section class="wrap" style="padding-top: 72px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 20px">
-    <a href="index.html#work" style="text-decoration: none; font-size: 15px; color: #5c5c5c">← All work</a>
-    <div style="display: flex; flex-direction: column; gap: 12px">
-      <span style="font-size: 17px; line-height: 1.4; font-weight: 500; color: #5c5c5c">Karrot Map</span>
-      <h1 id="overview" class="title-h" style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em">Karrot map: 61K → 218K Daily Users</h1>
-    </div>
-    <p style="margin: 0; max-width: 680px; font-size: 22px; line-height: 1.45; color: #5c5c5c; letter-spacing: -0.01em">Giving a new neighbourhood map a reason to visit.</p>
-    <div class="meta" style="margin-top: 36px; padding-top: 20px; border-top: 1px solid #e6e6e3; font-size: 15px; line-height: 1.5">
+  <div class="hv hv-map"><img src="assets/m/b15f78929972.jpg" alt="Karrot Map around home, with store news, coupons, local posts and food streets pinned on the map" width="3840" height="1280"></div>
+
+  <section class="wrap ho">
+    <h1 id="overview">Karrot map: <span style="white-space:nowrap">61K → 218K</span> Daily Users</h1>
+    <p>Giving a new neighbourhood map a reason to visit.</p>
+  </section>
+
+  <section class="wrap hm">
+    <div class="meta">
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Role</span><span>Project lead (DRI) and product designer</span></div>
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Team</span><span>PMs, frontend and backend engineers, cartographers</span></div>
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Timeline</span><span>7 months in 2025</span></div>
       <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Market</span><span>South Korea</span></div>
     </div>
   </section>
-
-  <div class="wrap">
-    <figure style="margin: 0">
-      <img src="assets/img/map-content.webp" alt="Karrot Map around home, with store news, coupons, local posts and food streets pinned on the map" style="width: 100%; height: auto; display: block; border-radius: 20px; border: 1px solid #e6e6e3; box-sizing: border-box; background: #ffffff">
-    </figure>
-  </div>
 
   <section class="wrap" style="padding-top: 96px; display: flex; flex-direction: column; gap: 32px">
     <div class="goalbox" style="padding-top: 28px; border-top: 1px solid #141414">
@@ -164,7 +189,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
         <span style="font-size: 15px; color: #5c5c5c">Key metric</span>
         <span style="font-size: 17px; font-weight: 500">Daily map active users</span>
         <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; padding-top: 6px">+257%</span>
-        <span style="font-size: 15px; line-height: 1.5; color: #5c5c5c; font-variant-numeric: tabular-nums">60,933 → 217,672 people a day taking an action in the tab</span>
+        <span style="font-size: 15px; line-height: 1.5; color: #5c5c5c; font-variant-numeric: tabular-nums">61K → 218K people a day taking an action in the tab</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 15px; color: #5c5c5c">Key metric</span>
@@ -449,27 +474,27 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0">
         <span style="font-size: 15px; font-weight: 600; width: 100%; max-width: 340px">Before</span>
         <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; max-width: 340px">
-          <img src="assets/img/km-sr-asis-image.webp" alt="Search result before: name, owner’s description, tags and a row of photos" loading="lazy" style="width: 100%; aspect-ratio: 390 / 291; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
+          <img src="assets/m/93bb6320673f.webp" alt="Search result before: name, owner’s description, tags and a row of photos" loading="lazy" style="width: 100%; aspect-ratio: 390 / 291; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
           <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c"><span style="color: #141414; font-weight: 500">Photo-led.</span> The owner’s description, tags, then photos.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; max-width: 340px">
-          <img src="assets/img/km-sr-asis-default.webp" alt="Search result before: name, owner’s description and a single thumbnail" loading="lazy" style="width: 100%; aspect-ratio: 390 / 159; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
+          <img src="assets/m/852e23015007.webp" alt="Search result before: name, owner’s description and a single thumbnail" loading="lazy" style="width: 100%; aspect-ratio: 390 / 159; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
           <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c"><span style="color: #141414; font-weight: 500">Default.</span> One thumbnail beside the description.</p>
         </div>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0">
         <span style="font-size: 15px; font-weight: 600; width: 100%; max-width: 340px">After</span>
         <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; max-width: 340px">
-          <img src="assets/img/km-sr-tobe-benefit.webp" alt="Search result after: rating, a benefit, photos and a neighbour’s review" loading="lazy" style="width: 100%; aspect-ratio: 390 / 352; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
+          <img src="assets/m/25d9e133ee8a.webp" alt="Search result after: rating, a benefit, photos and a neighbour’s review" loading="lazy" style="width: 100%; aspect-ratio: 390 / 352; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
           <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c"><span style="color: #141414; font-weight: 500">Benefit and review.</span> A 15% pickup discount, photos, and a neighbour’s review.</p>
         </div>
         <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0; width: 100%; max-width: 340px">
-          <img src="assets/img/km-sr-tobe-cta.webp" alt="Search result after, for a cleaning service: photos, a review and a request-a-quote button" loading="lazy" style="width: 100%; aspect-ratio: 390 / 353; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
+          <img src="assets/m/e54dc557e246.webp" alt="Search result after, for a cleaning service: photos, a review and a request-a-quote button" loading="lazy" style="width: 100%; aspect-ratio: 390 / 353; display: block; border-radius: 14px; border: 1px solid rgba(0,0,0,0.06); background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08)">
           <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c"><span style="color: #141414; font-weight: 500">With an action.</span> For services, a button to request a quote.</p>
         </div>
       </div>
     </div>
-    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c">Search results from the Korean app.</p>
+    <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c">Search results from the Korean app, shown in English.</p>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 32px">
       <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Results</h3>
     </div>
@@ -566,8 +591,8 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="results" style="row-gap: 48px">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #e6e6e3">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">217,672</span>
-        <span style="font-size: 15px; line-height: 1.4; color: #141414; font-variant-numeric: tabular-nums">from 60,933 · +257%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">218K</span>
+        <span style="font-size: 15px; line-height: 1.4; color: #141414; font-variant-numeric: tabular-nums">from 61K · +257%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #5c5c5c">daily map active users, people who took an action in the tab. Key metric.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #e6e6e3">
