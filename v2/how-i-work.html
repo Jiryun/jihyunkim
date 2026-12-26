@@ -169,6 +169,22 @@ h2{font-size:28px}
 @media (max-width:860px){.topbar{--nav-side:12px}}
 .hv-g{background:#0b0b0b}
 .ag .agent-i{box-sizing:border-box;width:72px;height:72px;padding:9px;border-radius:16px;background:#f5f5f5}
+
+/* Cowork: both chats side by side */
+.chats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.chat{background:#1a1a1a;border-radius:28px;padding:0 0 28px;overflow:hidden}
+.chat h3{padding:20px 28px;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:0;border-bottom:1px solid #333333}
+.chat .thread{max-width:none;margin:0;padding:24px 24px 0;gap:14px}
+.chat .thread li.r + li.r{margin-top:-8px}
+.chat .thread li.sys{margin-bottom:6px;font-size:13.5px}
+.chat .who,.chat .seen{font-size:12.5px;padding:0 6px}
+.chat .b{max-width:86%;padding:9px 16px;font-size:15.5px;line-height:1.45;box-sizing:border-box}
+/* In practice: quiet tile */
+.cta{background:#1a1a1a;color:#f5f5f5;border-radius:28px}
+.cta:hover{background:#242424;color:#f5f5f5}
+.cta-s{color:#a6a6a6}
+@media (max-width:860px){.chats{grid-template-columns:minmax(0,1fr)}.chat{border-radius:24px}.chat h3{padding:16px 20px}.chat .thread{padding:20px 16px 0}.cta{border-radius:24px}}
+@media (prefers-reduced-motion:reduce){.cta{transition:none}}
 </style>
 </head>
 <body>
@@ -226,12 +242,9 @@ h2{font-size:28px}
   </section>
 
   <section class="wrap sec">
-    <div class="panel">
-      <div class="tabbar"><h2>Cowork</h2><div class="tabs" role="tablist" aria-label="Loop">
-        <button role="tab" id="t-new" aria-selected="true" aria-controls="p-new">New feature</button>
-        <button role="tab" id="t-iter" aria-selected="false" aria-controls="p-iter" tabindex="-1">Iteration</button>
-      </div></div>
-      <div role="tabpanel" id="p-new" aria-labelledby="t-new"><ol class="thread">
+    <div class="head"><h2>Cowork</h2></div>
+    <div class="chats">
+      <div class="chat"><h3>New feature</h3><ol class="thread">
         <li class="sys">Jihyun invited Researcher agent, PM agent and 5 others</li>
         <li class="r"><span class="sr">Me</span><div class="b">Set the goal and target launch date</div><span class="seen">Team read ✅</span></li>
         <li><span class="who">Researcher agent</span><div class="b">Ran market research</div></li>
@@ -243,7 +256,7 @@ h2{font-size:28px}
         <li><span class="who">UX writer agent</span><div class="b">Copy is ready for every state</div></li>
         <li class="r"><span class="sr">Me</span><div class="b">Finalized spec, policy, UX, metrics and guardrails</div><span class="seen">Team read 🎉</span></li>
       </ol></div>
-      <div role="tabpanel" id="p-iter" aria-labelledby="t-iter" hidden><ol class="thread">
+      <div class="chat"><h3>Iteration</h3><ol class="thread">
         <li class="sys">Jihyun invited Researcher agent, PM agent and 5 others</li>
         <li><span class="who">Data analyst agent</span><div class="b">Pulled the data. Here’s where users drop off</div></li>
         <li><span class="who">Researcher agent</span><div class="b">Investigated the current UX</div></li>
@@ -269,16 +282,6 @@ h2{font-size:28px}
   <span class="name">Jihyun Kim</span>
   <div><a href="mailto:lalala9216@gmail.com">lalala9216@gmail.com</a><a href="https://www.linkedin.com/in/journy/" target="_blank" rel="noopener">LinkedIn</a></div>
 </footer>
-<script>
-(function(){
-  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
-  function pick(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})}
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){pick(t)});
-    t.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var n=tabs[(i+1)%tabs.length];pick(n);n.focus()}});
-  });
-})();
-</script>
 <script>
 /* Hand-drawn outlines: each line is drawn as a slightly uneven stroke. */
 (function(){
