@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Buy now · Interactive prototype</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#f5f5f5; --ink-2:#d2d2d2; --muted:#a6a6a6; --faint:#8f8f8f;
@@ -17,7 +14,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
   body{
-    font-family:'Instrument Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','SF Pro',system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
     color:var(--ink); background:var(--bg);
     -webkit-font-smoothing:antialiased;
   }
@@ -173,7 +170,7 @@ const PRIMARY = [16, 750, 358, 52];     // full-width bottom button on 844pt scr
 const S = {
   /* ---------------- Buyer ---------------- */
   'b-listing': {
-    img:'b-listing.jpg', h:1427, bot:137, title:'Listing · Shipping available',
+    img:'b-listing.webp', h:1427, bot:137, title:'Listing · Shipping available',
     hs:[
       {r:[0,528,390,62], to:'b-guide'},
       {r:[0,1158,390,84], to:'b-fee'},
@@ -181,15 +178,15 @@ const S = {
     ]
   },
   'b-guide': {
-    img:'b-guide.jpg', h:1225, top:98, title:'How Buy now works',
+    img:'b-guide.webp', h:1225, top:98, title:'How Buy now works',
     hs:[{r:BACK, back:true, fixed:'top'}]
   },
   'b-fee': {
-    overlay:'sheet', img:'b-fee-sheet.jpg', crop:[0,416,390,428], title:'Buyer protection fee',
+    overlay:'sheet', img:'b-fee-sheet.webp', crop:[0,416,390,428], title:'Buyer protection fee',
     hs:[{r:[16,750,358,52], back:true},{r:[340,436,40,40], back:true}]
   },
   'b-checkout': {
-    img:'b-checkout.jpg', h:1131, top:98, bot:116, title:'Check out',
+    img:'b-checkout.webp', h:1131, top:98, bot:116, title:'Check out',
     hs:[
       {r:BACK, back:true, fixed:'top'},
       {r:[16,718,180,28], to:'b-fee'},
@@ -197,7 +194,7 @@ const S = {
     ]
   },
   'b-meetup': {
-    img:'b-listing-meetup.jpg', h:1340, bot:108, title:'Listing · Meetup only',
+    img:'b-listing-meetup.webp', h:1340, bot:108, title:'Listing · Meetup only',
     hs:[]
   },
 
@@ -346,7 +343,7 @@ function render(id, dir){
   if(s.overlay){
     // overlays sit on top of whatever base screen is showing
     if(!phone.querySelector('.screen')) {
-      const base = S[id].img === 'b-fee-sheet.jpg' ? 'b-listing' : 'b-listing';
+      const base = S[id].img === 'b-fee-sheet.webp' ? 'b-listing' : 'b-listing';
       stack.splice(stack.length-1, 0, base);
       phone.appendChild(mount(base));
     }
@@ -397,7 +394,7 @@ function back(){
 function jump(id){
   const s = S[id];
   if(s.overlay){
-    const base = s.img === 'b-fee-sheet.jpg' ? 'b-listing' : 'b-listing';
+    const base = s.img === 'b-fee-sheet.webp' ? 'b-listing' : 'b-listing';
     stack = [base];
     render(base, 'fade');
     stack.push(id);
