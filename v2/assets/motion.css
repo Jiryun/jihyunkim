@@ -13,8 +13,8 @@ mo-l{display:inline-block;clip-path:inset(-.12em -.12em -.02em)}mo-i{display:inl
 @keyframes mo-set{from{opacity:0;scale:.94}}
 /* page to page: the old page steps back and fades, then the next one comes up; the menu stays where it is */
 ::view-transition{background:#0b0b0b}
-::view-transition-old(root){animation:mo-leave .32s var(--mo-out) both;mix-blend-mode:normal}
-::view-transition-new(root){animation:mo-come .5s ease-out .24s both;mix-blend-mode:normal}
-::view-transition-group(mo-nav){animation-duration:.32s}
+::view-transition-old(root){animation:mo-leave .18s var(--mo-out) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:mo-come .3s ease-out .08s both;mix-blend-mode:normal}
+::view-transition-group(mo-nav){animation-duration:.18s}
 @keyframes mo-leave{to{opacity:0;transform:scale(.96)}}
 @keyframes mo-come{from{opacity:0}}
