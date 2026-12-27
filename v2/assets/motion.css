@@ -1,0 +1,20 @@
+/* Shared motion. One rhythm on every page: things arrive in about 1s with a soft landing, leave sooner than they came, and nothing moves for people who ask for less motion. */
+:root{--mo-in:cubic-bezier(.22,1,.36,1);--mo-out:cubic-bezier(.4,0,1,1)}
+.mo-w{opacity:0!important}
+mo-l{display:inline-block;clip-path:inset(-.12em -.12em -.02em)}mo-i{display:inline-block}
+@media print{.mo-w{opacity:1!important}}
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.mo .hello .intro>*,.mo .container.ho>:not(.ln){opacity:0}
+.mo .hv{animation:mo-set 1.2s var(--mo-in) backwards}
+.mo .wrap.ho>*{animation:mo-rise 1s var(--mo-in) .12s backwards}.mo .wrap.ho>:nth-child(2){animation-delay:.2s}.mo .wrap.ho>:nth-child(n+3){animation-delay:.28s}
+}
+@keyframes mo-rise{from{opacity:0;translate:0 40px}}
+@keyframes mo-set{from{opacity:0;scale:.94}}
+/* page to page: the old page steps back and fades, then the next one comes up; the menu stays where it is */
+::view-transition{background:#0b0b0b}
+::view-transition-old(root){animation:mo-leave .32s var(--mo-out) both;mix-blend-mode:normal}
+::view-transition-new(root){animation:mo-come .5s ease-out .24s both;mix-blend-mode:normal}
+::view-transition-group(mo-nav){animation-duration:.32s}
+@keyframes mo-leave{to{opacity:0;transform:scale(.96)}}
+@keyframes mo-come{from{opacity:0}}
