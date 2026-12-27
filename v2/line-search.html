@@ -5,16 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>LINE Search · Jihyun Kim</title>
-<meta name="description" content="Building search results inside the LINE messenger app from 0 to 1, from 200 to over 15 million searches a day.">
+<meta name="description" content="Building search results inside the LINE messenger app from 0 to 1.">
 <meta property="og:title" content="LINE Search · Jihyun Kim">
-<meta property="og:description" content="Building search results inside the LINE messenger app from 0 to 1, from 200 to over 15 million searches a day.">
+<meta property="og:description" content="Building search results inside the LINE messenger app from 0 to 1.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
-<style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
 <style>
-body{margin:0;background:#0b0b0b}
-a{color:#f5f5f5}
-a:hover{color:#a6a6a6}
+body{margin:0;background:#ffffff}
+a{color:#141414}
+a:hover{color:#5c5c5c}
 .wrap{max-width:1120px;margin-left:auto;margin-right:auto;padding-left:40px;padding-right:40px;box-sizing:content-box}
 .meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
@@ -46,101 +45,21 @@ a:hover{color:#a6a6a6}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 h1[id],h2[id]{scroll-margin-top:132px}
-.toc{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:50}
-.toc-rail{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:14px 6px}
-.toc-dash{display:block;width:12px;height:2px;border-radius:2px;background:#444444;transition:width .2s ease,background-color .2s ease}
-.toc-dash.is-active{width:20px;background:#f5f5f5}
-.toc:hover .toc-dash{background:#6e6e6e}
-.toc:hover .toc-dash.is-active{background:#f5f5f5}
-.toc-panel{position:absolute;right:0;top:50%;width:248px;max-height:min(70vh,560px);overflow-y:auto;box-sizing:border-box;padding:8px;display:flex;flex-direction:column;gap:2px;background:#0b0b0b;border:1px solid #2e2e2e;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,0.04),0 12px 32px rgba(0,0,0,0.10);opacity:0;pointer-events:none;transform:translate(8px,-50%);transition:opacity .18s ease,transform .18s ease}
-.toc:hover .toc-panel,.toc:focus-within .toc-panel{opacity:1;pointer-events:auto;transform:translate(0,-50%)}
-.toc-title{padding:6px 10px 8px;font-size:12px;line-height:1.3;letter-spacing:0.02em;color:#8f8f8f}
-.toc-link{display:block;padding:7px 10px;border-radius:8px;font-size:14px;line-height:1.35;color:#a6a6a6;text-decoration:none}
-.toc-link:hover{background:#1a1a1a;color:#f5f5f5}
-.toc-link:focus-visible{outline:2px solid #f5f5f5;outline-offset:-2px}
-.toc-link.is-active{color:#f5f5f5;font-weight:500}
-@media (max-width:1199px){.toc{display:none}}
-.topbar{position:sticky;top:0;z-index:60;background:rgba(11,11,11,.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.topbar{background:#0b0b0b}}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,0.88);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);box-shadow:0 1px 0 rgba(20,20,20,0.06)}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.topbar{background:#ffffff}}
 .nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.nx-card{display:flex;flex-direction:column;aspect-ratio:11 / 12;background:#1a1a1a;border-radius:24px;overflow:hidden;text-decoration:none;color:#f5f5f5;transition:background-color .2s ease}
-.nx-card:hover{background:#2a2a2a;color:#f5f5f5}
-.nx-card:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
+.nx-card{display:flex;flex-direction:column;aspect-ratio:11 / 12;background:#f2f2f0;border-radius:24px;overflow:hidden;text-decoration:none;color:#141414;transition:background-color .2s ease}
+.nx-card:hover{background:#ebebe8;color:#141414}
+.nx-card:focus-visible{outline:2px solid #141414;outline-offset:3px}
 .nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
 .nx-shot{display:block;flex:1;min-height:0;padding:28px 32px 0}
-.nx-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,0.05),0 16px 40px rgba(0,0,0,0.08);background:#0b0b0b;transition:transform .3s ease}
+.nx-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:1px solid rgba(0,0,0,0.06);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,0.05),0 16px 40px rgba(0,0,0,0.08);background:#ffffff;transition:transform .3s ease}
 .nx-card:hover .nx-shot img{transform:translateY(-6px)}
 @media (prefers-reduced-motion:reduce){.nx-shot img{transition:none}.nx-card:hover .nx-shot img{transform:none}}
 @media (max-width:1023px){.nx-title{font-size:21px;padding:24px 24px 0}.nx-shot{padding:22px 24px 0}}
 @media (max-width:860px){.nx-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 8px;scroll-padding-left:20px;scrollbar-width:none}.nx-grid::-webkit-scrollbar{display:none}.nx-card{scroll-snap-align:start}}
-.cap{margin:0;font-size:15px;line-height:1.5;color:#a6a6a6}
-.lk{display:flex;justify-content:center;padding:clamp(16px,2.4vw,40px) 0 0}
-.lk-g{display:block;width:clamp(180px,17vw,250px);height:clamp(180px,17vw,250px)}
-@media (prefers-reduced-motion:no-preference){
-.lk-t{animation:lk-in .7s .2s cubic-bezier(.2,0,0,1) both}
-@keyframes lk-in{from{opacity:0;transform:translateY(16px)}}
-}
-.toc{transition:opacity .2s ease,visibility .2s}.toc.away{opacity:0;visibility:hidden}
-.cl{--p:max(40px,calc((100vw - 1120px)/2));list-style:none;margin:48px 0 0;padding:0 var(--p);display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 var(--p);scrollbar-width:none}
-.cl::-webkit-scrollbar{display:none}
-.cl:focus-visible,.ca button:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
-.cs{flex:none;width:380px;box-sizing:border-box;scroll-snap-align:start;display:flex;flex-direction:column;background:#0b0b0b}
-.cs-y{margin:0 0 14px;font-size:15px;line-height:1.4;color:#a6a6a6}
-.cs-n{display:flex;gap:32px}
-.cs-n p{margin:0;display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.4;color:#a6a6a6;white-space:nowrap}
-.cs-n b{font-size:32px;line-height:1.1;font-weight:500;letter-spacing:-0.03em;color:#f5f5f5}
-.cs-d{margin:18px 0 28px;font-size:16px;line-height:1.5;color:#d2d2d2}
-.cs img{display:block;width:100%;height:auto;margin-top:auto}
-.lg{margin:0;padding:28px 28px 24px;background:#1a1a1a;border-radius:24px}
-.lg-p{position:relative;height:240px;margin:20px 148px 0 12px;border-bottom:1px solid #3a3a3a}
-.lg-p svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.lg-p svg path{vector-effect:non-scaling-stroke}
-.lg i{position:absolute;width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;box-shadow:0 0 0 2px #1a1a1a;background:#f5f5f5}
-.lg i.u{background:#2a86ea}
-.lg-p span{position:absolute;font-size:15px;line-height:1.3;white-space:nowrap;color:#f5f5f5;font-weight:500;font-variant-numeric:tabular-nums}
-.lg-p span.e{left:calc(100% + 16px);transform:translateY(50%)}
-.lg-p span small{display:block;font-size:14px;font-weight:400;color:#a6a6a6}
-.lg-x{position:relative;height:20px;margin:10px 148px 0 12px;font-size:14px;line-height:20px;color:#a6a6a6}
-.lg-x span{position:absolute;transform:translateX(-50%)}
-.lg-h{position:absolute;top:0;bottom:0;width:33.333%;margin-left:-16.666%}
-.lg-h::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#6e6e6e;opacity:0}
-.lg-p .lg-h span{left:50%;top:0;transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:#f5f5f5;color:#0b0b0b;font-size:14px;opacity:0;pointer-events:none;z-index:2}
-.lg-h:hover::before,.lg-p .lg-h:hover span{opacity:1}
-.ca{display:flex;gap:8px;justify-content:flex-end;margin-top:24px}
-.ca button{width:44px;height:44px;padding:0;display:grid;place-items:center;color:#f5f5f5;background:#1a1a1a;border:0;border-radius:999px;cursor:pointer}
-.ca button:hover{background:#2e2e2e}
-.ca button:disabled{opacity:.35;cursor:default;background:#1a1a1a}
-.ca svg{width:20px;height:20px}
-@media (max-width:860px){
-.cl{--p:20px;gap:20px;margin-top:36px}
-.cs{width:280px}
-.lg{padding:22px 20px 20px}
-.lg-p{height:190px}.lg-p,.lg-x{margin-left:14px;margin-right:108px}
-.lg-p span,.lg-p span small{font-size:13px}.lg-p span.e{left:calc(100% + 12px)}
-}
-.fds{display:flex;flex-direction:column;gap:24px}
-.fd{display:grid;grid-template-columns:47.5% minmax(0,1fr);align-items:stretch;border:1px solid #3a3a3a;border-radius:20px;overflow:hidden}
-.fd-v{background:#1a1a1a;padding:32px;min-height:304px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
-.fd-t{padding:32px 40px;display:flex;flex-direction:column;justify-content:center}
-.fd-t>*{max-width:440px}
-.fd-t h3{margin:6px 0 10px;font-size:24px;line-height:1.3;font-weight:500;letter-spacing:-0.02em}
-.fd-t p{margin:0;font-size:17px;line-height:1.6;color:#d2d2d2}
-.rk{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
-.rk li{display:flex;align-items:center;gap:16px;background:#0b0b0b;border-radius:12px;padding:12px 18px}
-.rk b{width:14px;font-size:20px;font-weight:500}
-.rk span{font-size:17px;line-height:1.35;font-weight:500}
-.rk small{display:block;font-size:14px;font-weight:400;color:#a6a6a6}
-.big{margin:8px 0 0;font-size:56px;line-height:1.05;font-weight:500;letter-spacing:-0.035em}
-.sc{height:28px;margin-top:28px;border-radius:6px;background:#3a3a3a;overflow:hidden}
-.sc i{display:block;width:1%;min-width:4px;height:100%;background:#f5f5f5}
-@media (max-width:860px){
-.fd{grid-template-columns:minmax(0,1fr)}
-.fds{gap:16px}
-.fd-t{padding:24px 20px 28px}
-.fd-v{padding:24px 20px;min-height:0}
-.big{font-size:44px}
-}
-.dk{background:#0b0b0b;color:#ffffff;margin-top:136px}
+.cap{margin:0;font-size:15px;line-height:1.5;color:#5c5c5c}
+.dk{background:#000;color:#ffffff;margin-top:136px}
 .dk a{color:#ffffff}.dk a:hover{color:#b5b5b1}
 .dk [style*="color: #3d3d3d"]{color:#c6c6c2 !important}
 .dk [style*="color: #5c5c5c"]{color:#a3a39f !important}
@@ -149,7 +68,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .dk .nx-card:focus-visible{outline-color:#ffffff}
 .dk .nx-shot img{border-color:rgba(255,255,255,.08)}
 .topbar{transition:background-color .25s ease}.topbar a{transition:color .25s ease}
-.topbar.dark{background:rgba(11,11,11,.88);box-shadow:0 1px 0 rgba(255,255,255,.1)}
+.topbar.dark{background:rgba(0,0,0,.88);box-shadow:0 1px 0 rgba(255,255,255,.1)}
 .topbar.dark a{color:#ffffff}.topbar.dark a:hover{color:#b5b5b1}
 .toc.dark .toc-dash,.toc.dark:hover .toc-dash{background:#4c4c4c}
 .toc.dark .toc-dash.is-active,.toc.dark:hover .toc-dash.is-active{background:#ffffff}
@@ -159,7 +78,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 /* Showcases. The scroll only picks a step; each step then plays on its own and rests on a still screen. */
 .st{margin-top:56px;color:#ffffff}
 .sg{padding:40px 0}
-.st.on{height:calc(100vh + var(--n)*80vh);height:calc(100svh + var(--n)*80svh)}
+.st.on{height:calc(100vh + var(--n)*60vh);height:calc(100svh + var(--n)*60svh)}
 .st.on .sg{position:sticky;top:0;height:100vh;height:100svh;padding:0;overflow:hidden;--e:cubic-bezier(.22,.8,.24,1);--cl:max(40px,calc(50vw - 560px))}
 .cp{margin:0 auto 28px;max-width:680px;padding:0 20px;box-sizing:border-box;font-size:28px;line-height:1.28;font-weight:500;letter-spacing:-.02em;text-align:center;text-wrap:pretty}
 .cp b{display:block;font-weight:500;color:#06c755}
@@ -191,14 +110,14 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .nk-c+.nk-c{margin-top:88px}
 .nk-p{position:relative;width:260px;min-width:0;aspect-ratio:770/1555;--r:15.6%/7.73%;--fa:60%;--fb:94%}
 .nk-two .nk-p{--fa:72%;--fb:102%}
-.nk-f{position:absolute;inset:0;overflow:hidden;border-radius:var(--r);background:linear-gradient(#2a2929 var(--fa),#0b0b0b var(--fb))}
+.nk-f{position:absolute;inset:0;overflow:hidden;border-radius:var(--r);background:linear-gradient(#2a2929 var(--fa),#000 var(--fb))}
 .nk-f img{display:block;width:100%;height:100%}
-.nk-f::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,11,11,0) var(--fa),#0b0b0b var(--fb))}
-.on.nk .sg{perspective:1500px;perspective-origin:calc(50% + min(260px,19vw)) 50%;--L:calc(var(--cl) + 340px);--R:min(calc(100vw - 40px),calc(50vw + 680px));--cy:calc(50% + 31px)}
+.nk-f::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) var(--fa),#000 var(--fb))}
+.on.nk .sg{perspective:1500px;perspective-origin:calc(50% + min(260px,19vw)) 50%;--L:calc(var(--cl) + 360px);--R:min(calc(100vw - 40px),calc(50vw + 680px));--cy:calc(50% + 31px)}
 .on .nk-c,.on .nk-g{display:contents}
 .on .nk-p{--w:min(calc((var(--R) - var(--L))/(1 + (var(--m) - 1)*var(--gap))),calc((100svh - 142px)*.4952),375px);--gap:1.08;position:absolute;width:var(--w);left:calc((var(--L) + var(--R))/2 - var(--w)/2 + var(--d)*var(--w)*var(--gap));top:calc(var(--cy) - var(--w)*1.0097);z-index:var(--z,1);visibility:hidden;transform-style:preserve-3d;translate:0 110svh;rotate:y -45deg;transition:translate .5s ease-in,rotate 0s .5s,visibility 0s .5s}
 .on .nk-c.out .nk-p{translate:0 -110svh;rotate:y 0deg}
-.on .nk-c.is .nk-p{visibility:visible;translate:0 var(--y,0px);rotate:y 0deg;transition:translate .9s var(--e) calc(.15s + var(--j)*.1s),rotate 1.1s var(--e) calc(.4s + var(--j)*.12s),visibility 0s}
+.on .nk-c.is .nk-p{visibility:visible;translate:0 var(--y,0px);rotate:y 0deg;transition:translate .7s var(--e) calc(.08s + var(--j)*.08s),rotate .9s var(--e) calc(.25s + var(--j)*.1s),visibility 0s}
 .on .nk-p:nth-child(1){--j:0;--d:calc((1 - var(--m))/2)}.on .nk-p:nth-child(2){--j:1;--d:calc((3 - var(--m))/2)}.on .nk-p:nth-child(3){--j:2;--d:calc((5 - var(--m))/2)}
 .on [data-g="0"] .nk-p{--y:-14px}.on [data-g="0"] .nk-p:nth-child(2){--y:22px}
 .on .nk-f{transform:translateZ(calc(var(--w)*.052))}
@@ -231,7 +150,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .tw .nk-s{padding:72px 0}
 .tw .nk-t{box-sizing:border-box;max-width:680px;margin:0 auto 32px;padding:0 20px;font-size:28px;line-height:1.3;font-weight:500;letter-spacing:-.02em;text-align:center;text-wrap:pretty}
 .tw .nk-t b{display:block;font-weight:500;color:#06c755}
-.tw.on{height:calc(100vh + 7*75vh);height:calc(100svh + 7*75svh)}
+.tw.on{height:calc(100vh + 7*56vh);height:calc(100svh + 7*56svh)}
 .tw.on .nk-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--h:min(calc(100svh - 150px),780px)}
 .tw.on .nk-t{position:absolute;z-index:20;left:max(40px,calc(50% - 560px));top:calc(50% + 30px);width:min(400px,calc(50% + min(260px,19vw) - var(--h)*.2476 - 76px));margin:0;padding:0;font-size:32px;line-height:1.28;text-align:left;opacity:0}
 .tw .tw-f,.tw .tw-n,.tw .tw-p,.tw .tw-b,.tw .tw-h{display:none}
@@ -269,12 +188,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .tw .tw-w img.cv{height:100%;object-fit:cover}
 @media (max-width:860px){
 .tw .nk-t{font-size:22px}
-.tw.on .nk-s::before{content:"";position:absolute;z-index:15;left:0;right:0;top:0;height:204px;opacity:var(--m,1);background:linear-gradient(#0b0b0b 88%,rgba(11,11,11,0))}
+.tw.on .nk-s::before{content:"";position:absolute;z-index:15;left:0;right:0;top:0;height:204px;opacity:var(--m,1);background:linear-gradient(#000 88%,rgba(0,0,0,0))}
 .tw.on .nk-t{left:20px;right:20px;top:82px;width:auto;font-size:20px;text-align:center;transform:none}
 }
 /* headings on black */
 .dh{margin:0;font-size:clamp(40px,6vw,80px);line-height:1.06;font-weight:600;letter-spacing:-.035em;text-wrap:balance}
-.dh+p{max-width:680px;margin-top:12px !important}
+.dh+p{max-width:680px;margin-top:18px !important}
+.dk .st,.dk .tw{margin-top:96px}
+.on .cp b,.tw.on .nk-t b{margin-bottom:30px}
+@media (max-width:860px){.dk .st,.dk .tw{margin-top:60px}.on .cp b,.tw.on .nk-t b{margin-bottom:10px}}
 .dh~p{max-width:680px;font-size:clamp(18px,1.6vw,21px);line-height:1.5}
 .dh-s{margin:0;font-size:clamp(28px,3vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
 /* topics and searches open their own screen */
@@ -293,20 +215,20 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .topbar a{white-space:nowrap}
 .hv{margin-top:40px;overflow:hidden}
 .hv-map img{display:block;width:100%;height:clamp(280px,33.34vw,680px);object-fit:cover;object-position:46% 50%}
-.hv-g{background:#1a1a1a;display:flex;justify-content:center}
+.hv-g{background:#f5f5f7;display:flex;justify-content:center}
 .hv-ph{height:clamp(280px,27vw,480px);gap:clamp(14px,2vw,36px);padding-top:clamp(28px,3.4vw,56px);box-sizing:border-box}
-.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#0b0b0b}
+.hv-ph img{flex:none;display:block;width:clamp(180px,20vw,340px);height:auto;align-self:flex-start;border-radius:clamp(20px,2.4vw,36px);box-shadow:0 0 0 1px rgba(0,0,0,.06),0 16px 40px rgba(0,0,0,.08);background:#ffffff}
 .hv-ds{gap:clamp(8px,.8vw,14px);padding:clamp(8px,.8vw,14px) 0}
 .hv-ds i{flex:none;display:block;width:clamp(220px,25vw,460px);aspect-ratio:307/297;border-radius:clamp(14px,1.2vw,20px);background-repeat:no-repeat;background-size:358.31% auto}
-.hv-fc{background:#1a1a1a;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
+.hv-fc{background:#f6f5f8;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
 .hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
 .ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
 .ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
-.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#a6a6a6;text-wrap:balance}
+.ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#5c5c5c;text-wrap:balance}
 .ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
 .hm{padding-bottom:8px}
-.hm .meta{padding-top:24px;border-top:1px solid #2e2e2e;font-size:16px;line-height:1.5}
-.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#d2d2d2;letter-spacing:-.005em}
+.hm .meta{padding-top:24px;border-top:1px solid #e6e6e3;font-size:16px;line-height:1.5}
+.ho-l{padding-top:64px}.ho-l p{margin:0;max-width:720px;font-size:20px;line-height:1.55;color:#3d3d3d;letter-spacing:-.005em}
 @media (max-width:860px){
 .topbar{margin-top:8px}
 .topbar header{font-size:15px !important;gap:12px !important}
@@ -314,8 +236,122 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .hv{margin-top:20px}
 .ho-l{padding-top:40px}.ho-l p{font-size:18px}
 }
+/* one black page; green is the only accent */
+html,body{background:#000;color-scheme:dark}
+body{color:#fff}
+.dk{margin-top:0;background:#000}
+.dk [style*="border-top"]{border-top:0 !important}
+.topbar,.topbar.dark{margin-top:0;background:rgba(0,0,0,.5);-webkit-backdrop-filter:saturate(160%) blur(22px);backdrop-filter:saturate(160%) blur(22px);box-shadow:none}
+.topbar a{color:#fff}.topbar a:hover{color:#b5b5b1}
+a:focus-visible{outline:2px solid #06c755;outline-offset:4px;border-radius:4px}
+.dk .nx-card:focus-visible{outline-color:#06c755;border-radius:24px}
+.ph{background:#1c1c1e;box-shadow:0 30px 90px rgba(255,255,255,.05)}
+.sec{padding-top:clamp(120px,14vw,200px);text-align:center}
+.sec .dh+p{margin-left:auto;margin-right:auto;margin-bottom:0;color:#a3a39f}
+.dk .st,.dk .tw{margin-top:40px}
+/* opening: the screens come up out of the dark and into focus */
+.hr{--w:min(21vw,300px,calc((100svh - 120px)*.44))}
+.hr-g{padding:120px 0 60px;overflow:hidden}
+.hr-t{text-align:center;padding:0 20px}
+.hr h1{margin:0;font-size:clamp(52px,11.4vw,184px);line-height:.95;font-weight:500;letter-spacing:-.055em}
+.hr-t p{margin:22px 0 0;font-size:clamp(19px,1.7vw,24px);line-height:1.4;color:#a3a39f}
+.hr-r{display:flex;justify-content:center;gap:20px;margin-top:60px}
+.hr-r .ph{flex:none}
+.on.hr{height:270svh;margin-top:-62px}
+.on .hr-g{position:sticky;top:0;height:100svh;padding:0}
+.on .hr-t{position:absolute;left:0;right:0;top:21svh;will-change:transform,filter}
+.on .hr-r{display:block;margin:0}
+.on .hr-r .ph{position:absolute;left:calc(50% - var(--w)/2);top:calc(50% + 28px - var(--w)*1.013);will-change:transform,filter}
+.hm{padding-top:40px}.hm .meta{padding-top:0;border:0}
+.hm .meta span:first-child{color:#8f8f8a !important}
+/* years: each page passes through focus */
+.yr{margin-top:24px}
+.yr-s{display:flex;gap:20px;justify-content:center;padding:0 20px}
+.yr-s img{display:block;min-width:0;width:240px;height:auto;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.yr-l{list-style:none;max-width:680px;margin:0 auto;padding:24px 20px}
+.yr-l h3{margin:0;font-size:clamp(44px,5vw,76px);line-height:1;font-weight:500;letter-spacing:-.045em}
+.yr-l p{margin:16px 0 0;font-size:19px;line-height:1.5;color:#a3a39f}
+.yr-n{display:flex;gap:32px;margin-top:22px}
+.yr-l .yr-n p{margin:0;font-size:16px;line-height:1.4;white-space:nowrap}
+.yr-n b{display:block;font-size:clamp(30px,2.9vw,42px);line-height:1.15;font-weight:500;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums}
+.on.yr{height:420svh}
+.on .yr-g{position:sticky;top:0;height:100svh;overflow:hidden;--w:min(400px,calc((100svh - 130px)/1.625))}
+.on .yr-s{display:block;padding:0}
+.on .yr-s img{position:absolute;width:var(--w);left:calc(50% + min(260px,19vw) - var(--w)/2);top:calc(50% + 31px - var(--w)*.8126);will-change:transform,filter,opacity}
+.on .yr-l{position:absolute;z-index:3;left:max(40px,calc(50vw - 560px));top:calc(50% + 31px);width:min(360px,34vw);margin:0;padding:0;display:grid;transform:translateY(-50%)}
+.on .yr-l li{grid-area:1/1;align-self:center}
+/* prototypes: the page scroll types, opens, scrolls and taps */
+.pr{margin-top:40px;--w:min(395px,calc((100svh - 110px)*.4748))}
+.pr-g{padding:60px 20px}
+.pr-p{margin:0 auto}
+.pr-v{position:relative;width:100%;height:100%;overflow:hidden;border-radius:calc(var(--w)*.111);background:#fbfbfb}
+.pr-l{position:absolute;inset:0;overflow:hidden;background:#fbfbfb;visibility:hidden}.pr-l:first-child{visibility:visible}
+.pr-l img{position:absolute;left:0;top:0;width:100%;height:auto;border-radius:0;object-fit:fill}
+.pr-l i{position:absolute;left:0;right:0;top:0;aspect-ratio:375/94;background-size:100% auto}
+.pr-t{position:absolute;left:0;top:0;width:calc(var(--w)*.15);height:calc(var(--w)*.15);margin:calc(var(--w)*-.075) 0 0 calc(var(--w)*-.075);border-radius:50%;background:rgba(6,199,85,.38);box-shadow:0 0 0 calc(var(--w)*.012) rgba(6,199,85,.22);opacity:0;pointer-events:none}
+.pr-q{display:flex;align-items:center;gap:14px;box-sizing:border-box;width:min(400px,100%);height:72px;margin:28px auto 0;padding:0 26px;border-radius:999px;color:#fff;font-size:clamp(20px,1.7vw,24px);letter-spacing:-.015em;white-space:pre;background:rgba(40,40,42,.62);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 0 24px rgba(255,255,255,.07),0 24px 70px rgba(0,0,0,.55)}
+.pr-q svg{flex:none;width:24px;height:24px;color:#06c755}
+.pr-q em{width:2px;height:28px;margin-left:-11px;border-radius:2px;background:#06c755;opacity:0}
+.pr-c{max-width:400px;margin:20px auto}
+.pr-c p{margin:0 0 10px;font-size:clamp(24px,2.3vw,32px);line-height:1.25;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.on.pr{height:calc(100svh + var(--len)*46svh)}
+.on .pr-g{position:sticky;top:0;height:100svh;padding:0;overflow:hidden}
+.on .pr-p{position:absolute;left:calc(50% + min(200px,14vw) - var(--w)/2);top:calc(50% + 31px - var(--w)*1.053)}
+.on .pr-v{will-change:filter}
+.on .pr-q{position:absolute;z-index:4;left:max(40px,calc(50vw - 560px));top:calc(50% - 40px);width:min(400px,36vw);margin:0;will-change:transform}
+.on .pr-c{position:absolute;z-index:3;left:max(40px,calc(50vw - 560px));top:calc(50% + 62px);width:min(360px,32vw);margin:0;padding-left:26px;display:grid}
+.on .pr-c p{grid-area:1/1;margin:0;opacity:0;filter:blur(8px);transition:opacity .3s ease,filter .3s ease}
+.on .pr-c p.is{opacity:1;filter:none}
+.on .sr-p .ph{background:linear-gradient(#000,#000) content-box,#1c1c1e}
+@media (min-width:861px){#pm .pr-p{left:calc(50% - min(260px,18vw) - var(--w)/2)}#pm .pr-q{left:calc(50% + min(130px,8vw))}#pm .pr-c{left:calc(50% + min(130px,8vw))}}
+/* searches and 3D phones now follow the scroll position itself */
+.on .sr-p img{opacity:1;transform:none;transition:none;visibility:hidden;will-change:transform}
+.on .sr-p img.is{transition:none}
+.sr-q button{background:rgba(36,36,38,.6);border-color:transparent;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sr-q button.is{background:rgba(78,78,82,.72);border-color:transparent;box-shadow:inset 0 0 24px rgba(255,255,255,.08),0 18px 50px rgba(0,0,0,.6)}
+.sr-q button.is svg{color:#06c755}
+.on.nk .nk-p,.on.nk .nk-c.is .nk-p,.on.nk .nk-c.out .nk-p{transition:none;will-change:transform}
+.on.nk .cp{transition:none;opacity:0;visibility:hidden}
+.tw.on .tw-n span{color:#a3a39f}.tw.on .tw-n span::before{display:none}
+.tw-w b{box-shadow:none}
+.tw.on .tw-g::before{background:#1c1c1e;box-shadow:0 30px 90px rgba(255,255,255,.05)}
+/* results: three numbers at a glance */
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.rs-i{padding:36px 32px 40px;border-radius:24px;background:#111}
+.rs-i b{display:block;font-size:clamp(56px,7vw,100px);line-height:1;font-weight:500;letter-spacing:-.04em}
+.rs-i p{margin:28px 0 0;font-size:17px;line-height:1.5;color:#a3a39f}
+@media (max-width:860px){.rs{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:40px}.rs-i{padding:24px}.rs-i b{font-size:60px}.rs-i p{margin-top:12px}}
+@media (max-width:360px){.rs-i{padding:18px 20px}.rs-i b{font-size:48px}.rs-i p{margin-top:8px;font-size:16px;line-height:1.4}}
+.aw{padding-top:clamp(140px,18vw,260px);padding-bottom:clamp(140px,18vw,260px);text-align:center}
+.aw p{margin:0 auto;max-width:900px;font-size:clamp(30px,4.6vw,64px);line-height:1.1;font-weight:500;letter-spacing:-.04em;text-wrap:balance}
+.aw a,.aw a:hover{color:#06c755;text-decoration:none}.aw a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.dk .nx-card{background:#111}.dk .nx-card:hover{background:#1a1a1b}
+@media (max-width:860px){
+.hr{--w:min(52vw,calc((100svh - 150px)*.42))}
+.on .hr-t{top:19svh}
+.on .yr-g{--w:min(66vw,calc((100svh - 400px)/1.5))}
+.on .yr-s img{left:calc(50% - var(--w)/2);top:auto;bottom:-10px}
+.on .yr-l{left:20px;right:20px;top:92px;width:auto;transform:none;text-align:center}.on .yr-l li{align-self:start}
+.yr-l p{margin-top:10px;font-size:17px;line-height:1.45}.yr-n{justify-content:center;margin-top:10px}.yr-l .yr-n p{font-size:15px}
+.pr{--w:min(82vw,calc((100svh - 268px)*.4748))}
+.on .pr-p{left:calc(50% - var(--w)/2);top:auto;bottom:20px}
+.on .pr-q{left:20px;right:20px;top:80px;width:auto;height:56px;padding:0 20px;font-size:18px}
+.pr-q svg{width:20px;height:20px}.pr-q em{height:22px}
+.on .pr-c{left:20px;right:20px;top:152px;width:auto;padding:0;text-align:center}.on .pr-c p{font-size:19px;line-height:1.3}
+}
+@media (max-width:360px){.topbar header{gap:12px !important;font-size:14px !important}.topbar nav{gap:11px !important}}
+@media (prefers-reduced-motion:reduce){.on .pr-c p{transition:none;filter:none}}
+.sec .dh+p{text-wrap:balance}
+/* SF Pro is already tight at display sizes: ease the tracking set for the old face */
+.hr h1{letter-spacing:-.045em;font-weight:600}
+.yr-l h3{letter-spacing:-.03em;font-weight:600}.yr-n b{letter-spacing:-.02em}
+.pr-c p,.on .cp,.tw.on .nk-t{letter-spacing:-.015em}
+.rs-i b{letter-spacing:-.03em;font-weight:600}
+.aw p{letter-spacing:-.028em;font-weight:600}
+.dh{letter-spacing:-.028em}.dh-s,.nx-title{letter-spacing:-.018em}
+.pg{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','SF Pro',system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 </style>
-<style>html{color-scheme:dark;background:#0b0b0b}
+<style>/* the menu shared by every Version B page */
 :root{--nav-bg:rgba(20,20,20,.6);--nav-line:rgba(255,255,255,.14);--nav-ink:#f5f5f5;--nav-on:#0b0b0b;--nav-hover:rgba(255,255,255,.1)}
 .topbar,.topbar.dark{position:sticky;top:16px;z-index:60;margin:16px 0 0;padding:0 var(--nav-side);background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;pointer-events:none}
 .topbar header.cap{pointer-events:auto;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px !important;max-width:var(--nav-max);height:56px;margin:0 auto;padding:0 8px 0 24px;border:1px solid var(--nav-line);border-radius:999px;background:var(--nav-bg);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);font-size:15px !important;line-height:1.4}
@@ -336,214 +372,145 @@ h1[id],h2[id]{scroll-margin-top:132px}
 @media (max-width:359px){.topbar header.cap{font-size:13px !important;gap:0 !important;padding-left:12px}.topbar .cap nav a{padding:8px 3px}.topbar .cap>.mail{padding:0 8px}}
 .topbar{--nav-side:40px;--nav-max:1120px}
 @media (max-width:860px){.topbar{--nav-side:12px}}
-.hv-g{background:#0b0b0b}
+.on.hr{margin-top:-72px}
+@media (max-width:860px){.on.hr{margin-top:-64px}}
 </style>
+<link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
 <body>
-<div style="font-family: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
-
-  <nav class="toc" aria-label="On this page">
-    <div class="toc-rail" aria-hidden="true">
-      <span class="toc-dash" data-toc="overview"></span>
-      <span class="toc-dash" data-toc="context"></span>
-      <span class="toc-dash" data-toc="data"></span>
-      <span class="toc-dash" data-toc="template"></span>
-      <span class="toc-dash" data-toc="answers"></span>
-      <span class="toc-dash" data-toc="screens"></span>
-      <span class="toc-dash" data-toc="results"></span>
-    </div>
-    <div class="toc-panel">
-      <span class="toc-title">On this page</span>
-      <a class="toc-link" data-toc="overview" href="#overview">Overview</a>
-      <a class="toc-link" data-toc="context" href="#context">Context</a>
-      <a class="toc-link" data-toc="data" href="#data">What the data said</a>
-      <a class="toc-link" data-toc="template" href="#template">One template</a>
-      <a class="toc-link" data-toc="answers" href="#answers">Answers</a>
-      <a class="toc-link" data-toc="screens" href="#screens">New kinds of results</a>
-      <a class="toc-link" data-toc="results" href="#results">Results</a>
-    </div>
-  </nav>
-
+<div class="pg dk" id="top">
   <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
-  <div>
-    <div class="hv lk"><canvas class="lk-g" id="lk-g" width="640" height="640" role="img" aria-label="Spinning globe"></canvas></div>
-    <section class="wrap ho">
-      <h1 id="overview">LINE SEARCH</h1>
-      <p>Building Search from 0 to 1</p>
-    </section>
+  <section class="hr" id="hr"><div class="hr-g">
+    <div class="hr-t"><h1 id="overview">LINE SEARCH</h1><p>Building Search from 0 to 1</p></div>
+    <div class="hr-r">
+      <div class="ph"><img src="assets/img/tw-film.webp" alt="Search result for a film"></div>
+      <div class="ph"><img src="assets/img/sr-song.webp" alt="Search result for a song"></div>
+      <div class="ph"><img src="assets/img/sr-people.webp" alt="Search result for “Google ceo”"></div>
+      <div class="ph"><img src="assets/img/sr-pictures.webp" alt="Search result for famous landmarks"></div>
+      <div class="ph"><img src="assets/img/tw-manga.webp" alt="Search result for a manga series"></div>
+    </div>
+  </div></section>
   <section class="wrap hm">
     <div class="meta">
-      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Company</span><span>LINE, a messenger app</span></div>
-      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Role</span><span>Product designer, Platform Design Team</span></div>
-      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Scope</span><span>Mobile and web search, components and templates</span></div>
-      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Timeline</span><span>2019 to 2021</span></div>
-      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #a6a6a6">Award</span><a href="https://www.red-dot.org/project/line-search-61143" target="_blank" rel="noopener">Red Dot Award 2022</a></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Company</span><span>LINE, a messenger app</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Role</span><span>Product designer, Platform Design Team</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Scope</span><span>Mobile and web search, components and templates</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Timeline</span><span>2019 to 2021</span></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5c5c5c">Award</span><a href="https://www.red-dot.org/project/line-search-61143" target="_blank" rel="noopener">Red Dot Award 2022</a></div>
     </div>
   </section>
-  </div>
-
-
-  <section class="wrap" style="padding-top: 120px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="context" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Context</h2>
-      <p style="margin: 0; color: #d2d2d2">LINE Search opened in 2018 with only the basics. I joined in 2019, and over three years we built the results page up from there.</p>
-    </div>
-    <figure class="lg"><figcaption class="cap">Searches a day and daily users</figcaption>
-      <div role="img" aria-label="Line graph. Searches a day: 200 in 2018, 1.28 million in 2019, 6.9 million in 2020, 15.33 million in 2021. Daily users: 560 thousand in 2019, 3.08 million in 2020, 6.7 million in 2021.">
-      <div class="lg-p"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path stroke="#2a86ea" d="M33.333 96.5L66.667 80.75L100 58.12"/><path stroke="#f5f5f5" d="M0 100.0L33.333 92.0L66.667 56.87L100 4.19"/></svg><i class="u" style="left:33.333%;bottom:3.5%"></i><i class="u" style="left:66.667%;bottom:19.25%"></i><i class="u" style="left:100%;bottom:41.88%"></i><i style="left:0%;bottom:0.0%"></i><i style="left:33.333%;bottom:8.0%"></i><i style="left:66.667%;bottom:43.13%"></i><i style="left:100%;bottom:95.81%"></i>
-        <span style="left:-5px;bottom:12px">200</span><span style="right:66.667%;bottom:calc(8.0% + 10px)">1.28M</span><span style="right:calc(33.333% + 4px);bottom:calc(43.13% + 8px)">6.9M</span><span style="left:calc(66.667% + 4px);bottom:calc(19.25% - 28px)">3.08M</span>
-        <span class="e" style="bottom:95.81%">15.33M<small>searches a day</small></span><span class="e" style="bottom:41.88%">6.7M<small>daily users</small></span>
-        <div class="lg-h" style="left:0%"><span>200 searches a day</span></div><div class="lg-h" style="left:33.333%"><span>1.28M searches a day<br>560K daily users</span></div><div class="lg-h" style="left:66.667%"><span>6.9M searches a day<br>3.08M daily users</span></div><div class="lg-h" style="left:100%"><span>15.33M searches a day<br>6.7M daily users</span></div></div>
-      <div class="lg-x"><span style="left:0%">2018</span><span style="left:33.333%">2019</span><span style="left:66.667%">2020</span><span style="left:100%">2021</span></div></div>
-    </figure>
+  <section class="wrap sec">
+    <h2 id="context" class="dh">Context</h2>
+    <p>LINE Search opened in 2018 with only the basics. I joined in 2019, and over three years we built the results page up from there.</p>
   </section>
-  <ol class="cl" id="cl" tabindex="0" aria-label="LINE Search by year, scroll sideways">
-    <li class="cs">
-      <p class="cs-y">2018</p>
-      <div class="cs-n"><p><b>200</b><span>searches a day</span></p></div>
-      <p class="cs-d">News, official accounts and shopping. The stage where the basic structure and data took shape.</p>
-      <img src="../assets/img/ls-2018.jpg" alt="2018 results page: a plain list of news links" width="632" height="942">
-    </li>
-    <li class="cs">
-      <p class="cs-y">2019</p>
-      <div class="cs-n"><p><b>1.28M</b><span>searches a day</span></p><p><b>560K</b><span>daily users</span></p></div>
-      <p class="cs-d">Results grouped like content instead of a dry list, built around news, people and LINE’s own services.</p>
-      <img src="../assets/img/ls-2019.jpg" alt="2019 results page: news grouped in a card" width="632" height="942">
-    </li>
-    <li class="cs">
-      <p class="cs-y">2020</p>
-      <div class="cs-n"><p><b>6.9M</b><span>searches a day</span></p><p><b>3.08M</b><span>daily users</span></p></div>
-      <p class="cs-d">More kinds of results: video, images, people, films and TV. People could share a group of results to a chat and search again from there.</p>
-      <img src="../assets/img/ls-2020.jpg" alt="2020 results page: news cards with related stories" width="632" height="942">
-    </li>
-    <li class="cs">
-      <p class="cs-y">2021</p>
-      <div class="cs-n"><p><b>15.33M</b><span>searches a day</span></p><p><b>6.7M</b><span>daily users</span></p></div>
-      <p class="cs-d">Web pages joined the results. The order changes with each search, and shorter groups help people find the answer on the first screen.</p>
-      <img src="../assets/img/ls-2021.jpg" alt="2021 results page: top news carousel followed by web pages" width="632" height="942">
-    </li>
-  </ol>
-  <div class="wrap ca"><button type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5L8 12L15 19"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L16 12L9 19"/></svg></button></div>
-
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="data" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">What the data said</h2>
-      <p style="margin: 0; color: #d2d2d2">Before redesigning the results page in 2021, I looked at what people searched for and how they used the results.</p>
-    </div>
-    <div class="fds">
-      <div class="fd">
-        <div class="fd-v"><p class="cap">What people search for most</p>
-          <ol class="rk"><li><b>1</b><span>Social issues<small>COVID-19, elections</small></span></li><li><b>2</b><span>People in the news<small>BTS, politicians</small></span></li><li><b>3</b><span>Websites and brands<small>YouTube, Zoom, Uniqlo</small></span></li></ol></div>
-        <div class="fd-t"><span class="cap">Takeaway</span><h3>Start from what people look for, not what we want to show</h3><p>Yet searches for big issues and well-known people often had little useful to show, or the same screen every time.</p></div>
-      </div>
-      <div class="fd">
-        <div class="fd-v"><p class="cap">People who scroll three times or more</p>
-          <p class="big">Under 1%</p><div class="sc" aria-hidden="true"><i></i></div></div>
-        <div class="fd-t"><span class="cap">Takeaway</span><h3>The first screen has to do the work</h3><p>People don’t stay on one page. They search again until they find it. Our groups were too tall, and the buttons under them wasted space.</p></div>
-      </div>
-    </div>
+  <div class="yr" id="yr"><div class="yr-g">
+    <div class="yr-s"><img src="assets/img/yr-2018.webp" alt="2018 results page: a plain list of news links" width="570" height="924"><img src="assets/img/yr-2019.webp" alt="2019 results page: news grouped in a card" width="570" height="924"><img src="assets/img/yr-2020.webp" alt="2020 results page: news cards with related stories" width="570" height="924"><img src="assets/img/yr-2021.webp" alt="2021 results page: top news carousel followed by web pages" width="570" height="924"></div>
+    <ol class="yr-l">
+      <li><h3>2018</h3><div class="yr-n"><p><b>200</b> searches a day</p></div><p>News, official accounts and shopping. The stage where the basic structure and data took shape.</p></li>
+      <li><h3>2019</h3><div class="yr-n"><p><b>1.28M</b> searches a day</p><p><b>560K</b> daily users</p></div><p>Results grouped like content instead of a dry list, built around news, people and LINE’s own services.</p></li>
+      <li><h3>2020</h3><div class="yr-n"><p><b>6.9M</b> searches a day</p><p><b>3.08M</b> daily users</p></div><p>More kinds of results: video, images, people, films and TV. People could share a group of results to a chat and search again from there.</p></li>
+      <li><h3>2021</h3><div class="yr-n"><p><b>15.33M</b> searches a day</p><p><b>6.7M</b> daily users</p></div><p>Web pages joined the results. The order changes with each search, and shorter groups help people find the answer on the first screen.</p></li>
+    </ol>
+  </div></div>
+  <section class="wrap sec">
+    <h2 id="template" class="dh">One template, many topics</h2>
+    <p>Designing every topic from scratch would have been slow. I standardized the components, in light and dark, and built answer templates on top of them.</p>
   </section>
-
-  <div class="dk" id="dk">
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <h2 id="template" class="dh">One template, many topics</h2>
-      <p style="margin: 0; color: #d2d2d2">Designing every topic from scratch would have been slow. I standardized the components, in light and dark, and built answer templates on top of them.</p>
-    </div>
-  </section>
-
   <div class="tw" id="tw"><div class="nk-s">
     <p class="nk-t"><b>Answer template.</b> Built on top of the components.</p>
     <p class="nk-t"><b>One template.</b> <span class="tw-l"><button type="button">People</button> <button type="button">TV shows</button> <button type="button">Films</button> <button type="button">Manga</button> <button type="button">Encyclopedia</button></span></p>
-    <div class="tw-f" aria-hidden="true"><div class="tw-w"><span><b style="background:#ffffff"><img src="../assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="../assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="../assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="../assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="../assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="../assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="../assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span>
-      <span><b style="background:#1f1f1f"><img src="../assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="../assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="../assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="../assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="../assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="../assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="../assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
-      <span><b style="background:#ffffff"><img src="../assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="../assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="../assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
-      <span><b style="background:#ffffff"><img src="../assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="../assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="../assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="../assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="../assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="../assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="../assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span>
-      <span><b style="background:#1f1f1f"><img src="../assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="../assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="../assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="../assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="../assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="../assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="../assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
-      <span><b style="background:#ffffff"><img src="../assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="../assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="../assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
-      <span><b style="background:#ffffff"><img src="../assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="../assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="../assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="../assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="../assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="../assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="../assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span>
-      <span><b style="background:#1f1f1f"><img src="../assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="../assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="../assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="../assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="../assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="../assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="../assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="../assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="../assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="../assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="../assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="../assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span></div></div>
+    <div class="tw-f" aria-hidden="true"><div class="tw-w"><span><b style="background:#ffffff"><img src="assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span>
+      <span><b style="background:#1f1f1f"><img src="assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
+      <span><b style="background:#ffffff"><img src="assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
+      <span><b style="background:#ffffff"><img src="assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span>
+      <span><b style="background:#1f1f1f"><img src="assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
+      <span><b style="background:#ffffff"><img src="assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span>
+      <span><b style="background:#ffffff"><img src="assets/img/cp-search.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-titles.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-ddate.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#fafafa"><img src="assets/img/cp-cards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span>
+      <span><b style="background:#1f1f1f"><img src="assets/img/cp-dmenu.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#111111"><img src="assets/img/cp-dsearch.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#111111"><img src="assets/img/cp-dtabs.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#181818"><img src="assets/img/cp-dplace.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-place.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#111111"><img src="assets/img/cp-dkeys.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#fafafa"><img src="assets/img/cp-opt.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#ffffff"><img src="assets/img/cp-filter.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-pager.jpg" alt="" loading="lazy" decoding="async"></b><u><b style="background:#ffffff"><img src="assets/img/cp-send.jpg" alt="" loading="lazy" decoding="async"></b><b style="background:#ffffff"><img src="assets/img/cp-keys.jpg" alt="" loading="lazy" decoding="async"></b></u><b style="background:#fafafa"><img src="assets/img/cp-tabs.jpg" alt="" loading="lazy" decoding="async"></b></span><span><b style="background:#ffffff"><img src="assets/img/cp-date.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span><span><b style="background:#1f1f1f"><img src="assets/img/cp-dcards.jpg" alt="" loading="lazy" decoding="async" class="cv"></b></span></div></div>
     <div class="tw-g"><div class="tw-v">
-      <div class="tw-b"></div><img class="tw-h" src="../assets/img/tw-people.jpg" alt="" aria-hidden="true" loading="lazy">
-      <img class="tw-p" src="../assets/img/tp-head.jpg" alt="" width="375" height="81" loading="lazy" data-y="0">
-      <img class="tw-p" src="../assets/img/tp-tab.jpg" alt="" width="375" height="37" loading="lazy" data-y="95">
-      <img class="tw-p" src="../assets/img/tp-img.jpg" alt="" width="355" height="170" loading="lazy" data-y="146">
-      <img class="tw-p" src="../assets/img/tp-body.jpg" alt="" width="355" height="262" loading="lazy" data-y="330">
-      <img class="tw-p" src="../assets/img/tp-share.jpg" alt="" width="355" height="61" loading="lazy" data-y="606">
-      <img class="tw-i" src="../assets/img/tw-people.jpg" alt="Search result for a person, on the shared template" width="375" height="780" loading="lazy" decoding="async">
-      <img class="tw-i" src="../assets/img/tw-tv.jpg" alt="Search result for a TV show, on the shared template" width="375" height="780" loading="lazy" decoding="async">
-      <img class="tw-i" src="../assets/img/tw-film.jpg" alt="Search result for a film, on the shared template" width="375" height="780" loading="lazy" decoding="async">
-      <img class="tw-i" src="../assets/img/tw-manga.jpg" alt="Search result for a manga series, on the shared template" width="375" height="780" loading="lazy" decoding="async">
-      <img class="tw-i" src="../assets/img/tw-wiki.jpg" alt="Search result for an encyclopedia entry, on the shared template" width="375" height="780" loading="lazy" decoding="async">
+      <div class="tw-b"></div><img class="tw-h" src="assets/img/tw-people.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="tw-p" src="assets/img/tp-head.jpg" alt="" width="375" height="81" loading="lazy" data-y="0">
+      <img class="tw-p" src="assets/img/tp-tab.jpg" alt="" width="375" height="37" loading="lazy" data-y="95">
+      <img class="tw-p" src="assets/img/tp-img.jpg" alt="" width="355" height="170" loading="lazy" data-y="146">
+      <img class="tw-p" src="assets/img/tp-body.webp" alt="" width="355" height="262" loading="lazy" data-y="330">
+      <img class="tw-p" src="assets/img/tp-share.jpg" alt="" width="355" height="61" loading="lazy" data-y="606">
+      <img class="tw-i" src="assets/img/tw-people.webp" alt="Search result for a person, on the shared template" width="375" height="780" loading="lazy" decoding="async">
+      <img class="tw-i" src="assets/img/tw-tv.webp" alt="Search result for a TV show, on the shared template" width="375" height="780" loading="lazy" decoding="async">
+      <img class="tw-i" src="assets/img/tw-film.webp" alt="Search result for a film, on the shared template" width="375" height="780" loading="lazy" decoding="async">
+      <img class="tw-i" src="assets/img/tw-manga.webp" alt="Search result for a manga series, on the shared template" width="375" height="780" loading="lazy" decoding="async">
+      <img class="tw-i" src="assets/img/tw-wiki.webp" alt="Search result for an encyclopedia entry, on the shared template" width="375" height="780" loading="lazy" decoding="async">
     </div></div>
     <div class="tw-n" aria-hidden="true"><span data-i="0" data-y="39">Header</span><span data-i="1" data-y="18">Sub tab</span><span data-i="2" data-y="89">Image</span><span data-i="3" data-y="50">Information summary</span><span data-i="3" data-y="152">Description</span><span data-i="3" data-y="228">Sub link</span><span data-i="4" data-y="31">Share button</span></div>
   </div></div>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <h2 id="answers" class="dh">Answers, right in the results</h2>
-      <p style="margin: 0; color: #d2d2d2">Each answer gives the facts first, names its source, and links to related searches so people can keep going.</p>
-    </div>
+  <section class="wrap sec">
+    <h2 id="answers" class="dh">Answers, right in the results</h2>
+    <p>Each answer gives the facts first, names its source, and links to related searches so people can keep going.</p>
   </section>
+  <section class="pr" id="pa" aria-label="Search for Google ceo"><div class="pr-g">
+    <div class="pr-p ph"><div class="pr-v"><div class="pr-l" data-h="1413"><img src="assets/img/proto/spo-default.webp" alt="Answer for “Google ceo”: Sundar pichai" width="750" height="2826"><i style="background-image:url(assets/img/proto/spo-default.webp)"></i></div><div class="pr-l" data-h="1484"><img src="assets/img/proto/spo-more.webp" alt="Full profile of Sundar pichai" width="750" height="2968"><i style="background-image:url(assets/img/proto/spo-more.webp)"></i></div><div class="pr-l" data-h="1009"><img src="assets/img/proto/spo-google.webp" alt="Answer for Google, the company" width="750" height="2018"><i style="background-image:url(assets/img/proto/spo-google.webp)"></i></div><b class="pr-t"></b></div></div>
+    <div class="pr-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Google ceo</span><em></em></div>
+    <div class="pr-c"><p>The answer comes first, then people also searched for.</p><p>“More about” opens the full profile.</p><p>A related search opens its own answer.</p></div>
+  </div></section>
+  <section class="pr" id="pm" aria-label="Search for a song"><div class="pr-g">
+    <div class="pr-p ph"><div class="pr-v"><div class="pr-l" data-h="1223"><img src="assets/img/proto/music-lyrics.webp" alt="Music result with video and lyrics" width="750" height="2446"><i style="background-image:url(assets/img/sr-song.webp)"></i></div><div class="pr-l" data-h="1588"><img src="assets/img/proto/music-playlist.webp" alt="Music result with playlists" width="750" height="3176"><i style="background-image:url(assets/img/sr-song.webp)"></i></div><b class="pr-t"></b></div></div>
+    <div class="pr-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Dua lipa - don’t start now</span><em></em></div>
+    <div class="pr-c"><p>The video, lyrics and playlists in one card.</p><p>Playlists are one tap away from the lyrics.</p></div>
+  </div></section>
   <div class="st sr" id="sr" data-n="6"><div class="sg"><div class="wrap sr-w">
     <div class="sr-l">
-      <div class="sr-q"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Google ceo</span><small>People</small></button>
-      <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Dua lipa - don’t start now</span><small>Song</small></button>
-      <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>blackpink songs</span><small>Music list</small></button>
+      <div class="sr-q"><button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>blackpink songs</span><small>Music list</small></button>
       <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Parasite awards</span><small>Answer list</small></button>
       <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Famous landmarks in the world</span><small>Pictures</small></button>
       <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>World population</span><small>Chart</small></button></div>
-      <div class="sr-c"><p>The answer comes first, then people also searched for.</p><p>The video, lyrics and playlists in one card.</p><p>Songs, albums and playlists, one tap apart.</p><p>When a question has several answers, they come as a list.</p><p>A broad search gets a set of pictures to pick from.</p><p>A number that changes over time comes with a chart.</p></div>
+      <div class="sr-c"><p>Songs, albums and playlists, one tap apart.</p><p>When a question has several answers, they come as a list.</p><p>A broad search gets a set of pictures to pick from.</p><p>A number that changes over time comes with a chart.</p></div>
     </div>
-    <div class="sr-p"><div class="ph"><img src="../assets/img/sr-people.jpg" alt="Results for “Google ceo”" width="750" height="1624" loading="lazy" decoding="async">
-      <img src="../assets/img/sr-song.jpg" alt="Results for “Dua lipa - don’t start now”" width="750" height="1624" loading="lazy" decoding="async">
-      <img src="../assets/img/sr-songs.jpg" alt="Results for “blackpink songs”" width="750" height="1624" loading="lazy" decoding="async">
-      <img src="../assets/img/sr-list.jpg" alt="Results for “Parasite awards”" width="750" height="1624" loading="lazy" decoding="async">
-      <img src="../assets/img/sr-pictures.jpg" alt="Results for “Famous landmarks in the world”" width="750" height="1624" loading="lazy" decoding="async">
-      <img src="../assets/img/sr-chart.jpg" alt="Results for “World population”" width="750" height="1624" loading="lazy" decoding="async"></div></div>
+    <div class="sr-p"><div class="ph"><img src="assets/img/sr-songs.webp" alt="Results for “blackpink songs”" width="750" height="1624" loading="lazy" decoding="async">
+      <img src="assets/img/sr-list.webp" alt="Results for “Parasite awards”" width="750" height="1624" loading="lazy" decoding="async">
+      <img src="assets/img/sr-pictures.webp" alt="Results for “Famous landmarks in the world”" width="750" height="1624" loading="lazy" decoding="async">
+      <img src="assets/img/sr-chart.webp" alt="Results for “World population”" width="750" height="1624" loading="lazy" decoding="async"></div></div>
   </div></div></div>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <h2 id="screens" class="dh">New kinds of results</h2>
-      <p style="margin: 0; color: #d2d2d2">Some searches need more than a list of links. I designed the UX flow and UI for these.</p>
-    </div>
+  <section class="wrap sec">
+    <h2 id="screens" class="dh">New kinds of results</h2>
+    <p>Some searches need more than a list of links. I designed the UX flow and UI for these.</p>
   </section>
-
+  <section class="pr" id="pi" aria-label="Search for influencers"><div class="pr-g">
+    <div class="pr-p ph"><div class="pr-v"><div class="pr-l" data-h="1395"><img src="assets/img/proto/inf-col.webp" alt="Influencers for “illustrator”, shown as a collection" width="750" height="2790"><i style="background-image:url(assets/img/proto/inf-col.webp)"></i></div><div class="pr-l" data-h="1314"><img src="assets/img/proto/inf-tab.webp" alt="Influencer tab for “jingoo”" width="750" height="2628"><i style="background-image:url(assets/img/proto/inf-tab.webp)"></i></div><b class="pr-t"></b></div></div>
+    <div class="pr-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>illustrator</span><em></em></div>
+    <div class="pr-c"><p>Search a topic and see influencers as a collection.</p><p>Search a name and see the Influencer tab.</p></div>
+  </div></section>
   <div class="st nk" id="nk" data-n="3"><div class="sg">
     <div class="nk-c" data-g="0" style="--m:3">
       <p class="cp"><b>Sports search.</b> Clubs, players, scores and match schedules.</p>
-      <div class="nk-g"><div class="nk-p"><div class="nk-f"><img src="../assets/img/nk-club.jpg" alt="FC Barcelona club profile with facts, links and players" width="770" height="1555" loading="lazy" decoding="async"></div></div>
-        <div class="nk-p"><div class="nk-f"><img src="../assets/img/nk-scores.jpg" alt="La Liga matches with scores and kick-off times" width="770" height="1555" loading="lazy" decoding="async"></div></div>
-        <div class="nk-p"><div class="nk-f"><img src="../assets/img/nk-rounds.jpg" alt="La Liga matches by round" width="770" height="1555" loading="lazy" decoding="async"></div></div></div>
+      <div class="nk-g"><div class="nk-p"><div class="nk-f"><img src="assets/img/nk-club.webp" alt="FC Barcelona club profile with facts, links and players" width="770" height="1555" loading="lazy" decoding="async"></div></div>
+        <div class="nk-p"><div class="nk-f"><img src="assets/img/nk-scores.webp" alt="La Liga matches with scores and kick-off times" width="770" height="1555" loading="lazy" decoding="async"></div></div>
+        <div class="nk-p"><div class="nk-f"><img src="assets/img/nk-rounds.webp" alt="La Liga matches by round" width="770" height="1555" loading="lazy" decoding="async"></div></div></div>
     </div>
     <div class="nk-c" data-g="1" style="--m:2">
       <p class="cp"><b>Influencer search.</b> People who are popular on YouTube, Instagram and Twitter, searchable by name or topic.</p>
-      <div class="nk-g"><div class="nk-p"><div class="nk-f"><img src="../assets/img/nk-profile.jpg" alt="Influencer profile for tamburinsofficial with photos, channels and related accounts" width="770" height="1555" loading="lazy" decoding="async"></div></div>
-        <div class="nk-p"><div class="nk-f"><img src="../assets/img/nk-channel.jpg" alt="Influencer profile for BANGTANTV with videos, channels and related accounts" width="770" height="1555" loading="lazy" decoding="async"></div></div></div>
+      <div class="nk-g"><div class="nk-p"><div class="nk-f"><img src="assets/img/nk-profile.webp" alt="Influencer profile for tamburinsofficial with photos, channels and related accounts" width="770" height="1555" loading="lazy" decoding="async"></div></div>
+        <div class="nk-p"><div class="nk-f"><img src="assets/img/nk-channel.webp" alt="Influencer profile for BANGTANTV with videos, channels and related accounts" width="770" height="1555" loading="lazy" decoding="async"></div></div></div>
     </div>
     <div class="nk-c" data-g="2" style="--m:2">
       <p class="cp"><b>Everyday tools.</b> A calendar, a D-day calculator and a percentage calculator, right in the results.</p>
-      <div class="nk-g nk-two"><div class="nk-p"><div class="nk-f"><img src="../assets/img/nk-calendar.jpg" alt="Calendar in the results" width="770" height="1555" loading="lazy" decoding="async"></div></div>
-        <div class="nk-p"><div class="nk-f"><img src="../assets/img/nk-dday.jpg" alt="D-day calculator in the results" width="770" height="1555" loading="lazy" decoding="async"></div></div></div>
+      <div class="nk-g nk-two"><div class="nk-p"><div class="nk-f"><img src="assets/img/nk-calendar.webp" alt="Calendar in the results" width="770" height="1555" loading="lazy" decoding="async"></div></div>
+        <div class="nk-p"><div class="nk-f"><img src="assets/img/nk-dday.webp" alt="D-day calculator in the results" width="770" height="1555" loading="lazy" decoding="async"></div></div></div>
     </div>
   </div></div>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px; padding-bottom: 152px">
-    <div style="display: flex; flex-direction: column; gap: 14px">
-      <h2 id="results" class="dh">Results</h2>
-      <p style="margin: 0; color: #d2d2d2">Search kept growing after the 2021 redesign, and people used the new results more.</p>
-      <p style="margin: 0; color: #d2d2d2">LINE Search also won a <a href="https://www.red-dot.org/project/line-search-61143" target="_blank" rel="noopener">Red Dot Award in 2022</a>, in Brands &amp; Communication Design.</p>
-    </div>
-    <div class="results" style="padding-top: 28px; border-top: 1px solid #2e2e2e">
-      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em">2×</span><span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">daily searches, from 6.9 million to 15.3 million. Daily users grew from 3 million to 6.7 million. Yearly averages.</span></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em">+60%</span><span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">unique searches, on a yearly average.</span></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em">+51%</span><span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">clicks on music results, on a 25-day average. Video clicks rose 47%.</span></div>
-    </div>
+  <section class="wrap sec">
+    <h2 id="results" class="dh">Results</h2>
+    <p>Search kept growing after the 2021 redesign, and people used the new results more.</p>
   </section>
-
-  <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 28px">
+  <div class="wrap rs" id="rs">
+    <div class="rs-i"><b>2×</b><p>daily searches, from 6.9 million to 15.3 million. Daily users grew from 3 million to 6.7 million. Yearly averages.</p></div>
+    <div class="rs-i"><b>+60%</b><p>unique searches, on a yearly average.</p></div>
+    <div class="rs-i"><b>+51%</b><p>clicks on music results, on a <span style="white-space:nowrap">25-day</span> average. Video clicks rose 47%.</p></div>
+  </div>
+  <section class="wrap aw"><p data-r>LINE Search also won a <a href="https://www.red-dot.org/project/line-search-61143" target="_blank" rel="noopener">Red Dot Award in 2022</a>, in Brands &amp; Communication Design.</p></section>
+  <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #e6e6e3; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
       <h2 id="more-work" class="dh-s">More work</h2>
       <a href="index.html#work" style="text-decoration: none; font-size: 15px">All work</a>
@@ -551,20 +518,20 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <div class="nx-grid">
       <a class="nx-card" href="buy-now.html">
         <span class="nx-title">Buy now: Selling Nationwide</span>
-        <span class="nx-shot"><img src="../assets/img/article.webp" alt="" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/article.webp" alt="" loading="lazy"></span>
       </a>
       <a class="nx-card" href="karrot-map.html">
         <span class="nx-title">Karrot Map: 61K → 218K Daily Users</span>
-        <span class="nx-shot"><img src="../assets/img/km-ux-store.webp" alt="" width="780" height="1688" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/km-ux-store.webp" alt="" width="780" height="1688" loading="lazy"></span>
       </a>
       <a class="nx-card" href="seed-design-system.html">
         <span class="nx-title">SEED Design System: From Scratch to 90%+ Adoption</span>
-        <span class="nx-shot"><img src="../assets/img/ds-buttons-panel.webp" alt="" width="984" height="1124" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/ds-buttons-panel.webp" alt="" width="984" height="1124" loading="lazy"></span>
       </a>
     </div>
   </section>
 
-  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
+  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #e6e6e3; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
     <span style="font-weight: 600">Jihyun Kim</span>
     <div style="display: flex; gap: 28px; flex-wrap: wrap">
       <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">lalala9216@gmail.com</a>
@@ -572,68 +539,6 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </footer>
 </div>
-</div>
-<script>(function(){var l=[].slice.call(document.querySelectorAll(".toc [data-toc]"));if(!l.length)return;var ids=[];l.forEach(function(a){var i=a.getAttribute("data-toc");if(ids.indexOf(i)<0)ids.push(i)});function u(){var c=ids[0];ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.getBoundingClientRect().top<=160)c=i});l.forEach(function(a){a.classList.toggle("is-active",a.getAttribute("data-toc")===c)})}window.addEventListener("scroll",u,{passive:true});u()})();</script>
-<script>(function(){
-var c=document.getElementById('lk-g');if(!c||!c.getContext)return;
-var x=c.getContext('2d'),S=640,C=S/2,R=291,T=46,N=72,vis=true;
-var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function seg(p,w,s){x.lineWidth=w;x.strokeStyle=s;x.beginPath();p.forEach(function(q,i){i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke()}
-function shine(p){for(var i=1;i<p.length;i++){var a=p[i-1],b=p[i];if(b[2]<0)continue;
-  var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;if(nx*.55-ny*.83<0){nx=-nx;ny=-ny}
-  var u=(b[0]-C)/R,v=(b[1]-C)/R,g=Math.exp(-(Math.pow(u-.3,2)*3+Math.pow(v+.5,2)*7));
-  if(g>.04)seg([[a[0]+nx*8,a[1]+ny*8],[b[0]+nx*8,b[1]+ny*8]],5,'rgba(255,255,255,'+(g*.55).toFixed(3)+')')}}
-function draw(t){x.clearRect(0,0,S,S);x.lineCap='round';x.lineJoin='round';var rings=[];
-  for(var k=0;k<4;k++){var a=t+k*Math.PI/4,p=[],d=Math.cos(a)<0?-1:1;for(var i=0;i<=N;i++){var f=d*i/N*Math.PI;p.push([C+R*Math.sin(f)*Math.sin(a),C-R*Math.cos(f),Math.sin(f)*Math.cos(a)])}rings.push(p)}
-  rings.forEach(function(p){seg(p,T,'#f5f5f5')});x.lineWidth=T;x.strokeStyle='#f5f5f5';x.beginPath();x.arc(C,C,R,0,Math.PI*2);x.stroke();seg([[C-R+T/2,C],[C+R-T/2,C]],T,'#f5f5f5');
-  rings.forEach(shine);
-  var g=x.createLinearGradient(C,0,C+R*.8,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.35,'rgba(255,255,255,.4)');g.addColorStop(1,'rgba(255,255,255,0)');seg([[C,C-10],[C+R*.8,C-10]],4,g)}
-function ease(v){return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2}
-if(still){draw(0);return}
-var D=2600,t0=performance.now();
-function loop(n){if(!vis)return;var e=n-t0,k=Math.floor(e/D),f=Math.min(1,(e%D)/1700);draw((k+ease(f))*Math.PI/2);requestAnimationFrame(loop)}
-new IntersectionObserver(function(s){var v=s[0].isIntersecting;if(v&&!vis){vis=true;requestAnimationFrame(loop)}else vis=v}).observe(c);
-requestAnimationFrame(loop)})();</script>
-<script>(function(){
-var l=document.getElementById('cl'),s=[].slice.call(l.children),b=document.querySelectorAll('.ca button');
-var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function at(i){return s[i].offsetLeft-s[0].offsetLeft}
-function go(d){var x=l.scrollLeft,m=l.scrollWidth-l.clientWidth,t=d>0?m:0,i;
-  if(d>0){for(i=0;i<s.length;i++)if(at(i)>x+8){t=at(i);break}}else{for(i=s.length-1;i>=0;i--)if(at(i)<x-8){t=at(i);break}}
-  l.scrollTo({left:Math.min(t,m),behavior:calm?'auto':'smooth'})}
-function u(){b[0].disabled=l.scrollLeft<4;b[1].disabled=l.scrollLeft>l.scrollWidth-l.clientWidth-4}
-b[0].addEventListener('click',function(){go(-1)});b[1].addEventListener('click',function(){go(1)});
-l.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});
-l.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('load',u);u();
-var n=document.querySelector('.toc'),on=[];if(n&&window.IntersectionObserver){var o=new IntersectionObserver(function(e){e.forEach(function(x){on=on.filter(function(y){return y!==x.target});if(x.isIntersecting)on.push(x.target)});n.classList.toggle('away',on.length>0)},{rootMargin:'-30% 0px -30% 0px'});o.observe(l);o.observe(document.getElementById('nk'));o.observe(document.getElementById('tw'));o.observe(document.getElementById('sr'))}})();</script>
-<script>(function(){
-/* The page turns black from the template down: the bar and the side index follow. */
-var d=document.getElementById('dk'),b=document.querySelector('.topbar'),n=document.querySelector('.toc');
-function u(){var t=d.getBoundingClientRect().top;b.classList.toggle('dark',t<31);n.classList.toggle('dark',t<innerHeight/2)}
-addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();
-})();</script>
-<script>(function(){
-if(!window.CSS||!CSS.supports('height','100svh')||!CSS.supports('rotate','y 1deg'))return;
-/* the side of each phone: thin slices behind the screen */
-document.querySelectorAll('#nk .nk-p').forEach(function(e){var M=22;for(var j=0;j<M;j++){var z=.052-.104*(j+1)/M,q=Math.abs(z)/.052,c=q>.45?(q-.45)/.55:0,n=(1-Math.sqrt(1-c*c))*1.9,g=Math.round(52+128*Math.exp(-Math.pow((z/.052-.25)*2.1,2))),l=document.createElement('i');
-  l.className='nk-l';l.style.cssText='inset:'+(n*.4952).toFixed(2)+'% '+n.toFixed(2)+'%;transform:translateZ(calc(var(--w)*'+z.toFixed(4)+'));background:linear-gradient(rgb('+g+','+g+','+(g+2)+') var(--fa),#0b0b0b var(--fb))';e.insertBefore(l,e.firstChild)}
-  var b=document.createElement('i');b.className='nk-b';e.appendChild(b);[[12,4],[19.5,7.5],[29,7.5]].forEach(function(v){var x=document.createElement('i');x.className='nk-b l';x.style.top=v[0]+'%';x.style.height=v[1]+'%';e.appendChild(x)})});
-var show={
- sr:function(k,i){k.querySelectorAll('.sr-q button').forEach(function(e,j){var d=Math.abs(j-i);e.classList.toggle('is',!d);e.style.zIndex=10-d;e.setAttribute('aria-current',d?'false':'true');e.style.transform=d?'scale('+(1-Math.min(d,4)*.022).toFixed(3)+')':'';});
-  k.querySelectorAll('.sr-c p,.sr-p img').forEach(function(e){e.classList.toggle('is',[].indexOf.call(e.parentNode.children,e)===i)});},
- nk:function(k,i){k.querySelectorAll('.nk-c').forEach(function(e,j){e.classList.toggle('is',j===i);e.classList.toggle('out',j<i);e.querySelector('.cp').classList.toggle('is',j===i)})}};
-var list=[].map.call(document.querySelectorAll('.st'),function(k){return {k:k,n:+k.getAttribute('data-n'),i:-1,g:k.firstElementChild}}),wait=0;
-list.forEach(function(x){x.k.style.setProperty('--n',x.n);x.k.classList.add('on')});
-/* a step changes only once the scroll is clearly past it, so small moves do nothing */
-function tick(){wait=0;list.forEach(function(x){var b=x.k.getBoundingClientRect(),q=-b.top/((x.k.offsetHeight-x.g.clientHeight)/x.n),i=x.i;
-  if(i<0||q>i+1.12||q<i-.12)i=Math.max(0,Math.min(x.n-1,Math.floor(q)));
-  if(i!==x.i){x.i=i;x.k.setAttribute('data-s',i);show[x.k.id](x.k,i)}})}
-function ask(){if(!wait)wait=requestAnimationFrame(tick)}
-addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);tick();
-document.querySelectorAll('#sr .sr-q button').forEach(function(b,i){b.addEventListener('click',function(){var x=list.filter(function(y){return y.k.id==='sr'})[0];
-  scrollTo({top:scrollY+x.k.getBoundingClientRect().top+(i+.5)*(x.k.offsetHeight-x.g.clientHeight)/x.n,behavior:'instant'});tick()})});
-if(window.IntersectionObserver){var o=new IntersectionObserver(function(e){e.forEach(function(y){if(y.isIntersecting){y.target.querySelectorAll('img').forEach(function(m){m.loading='eager'});o.unobserve(y.target)}})},{rootMargin:'150% 0px'});list.forEach(function(x){o.observe(x.k)})}
-})();</script>
 <script>(function(){
 /* Components float in, settle into the answer template, then the same template takes five topics. */
 var k=document.getElementById('tw'),calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -644,15 +549,11 @@ function sm(a,b,x){x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
 function mix(a,b,t){return a+(b-a)*t}
 /* still screens: components, named template, then each topic */
 var R=[.5,2.13,3.65,4.5,5.35,6.2,7.05],step=-1,pos=.5,from=.5,to=.5,t0=0,len=0,run=0,skip=null;
-function look(){wait=0;var q=-k.getBoundingClientRect().top/((k.offsetHeight-st.clientHeight)/7),i=step;
-  if(i<0||q>i+1.12||q<i-.12)i=Math.max(0,Math.min(6,Math.floor(q)));
-  if(i!==step){var first=step<0;if(skip){pos=R[step];skip=null}step=i;from=pos;to=R[i];t0=performance.now();len=first?1:Math.min(1500,Math.max(600,Math.abs(to-from)*850));if(!run)run=requestAnimationFrame(play)}}
-function play(n){var x=Math.max(0,Math.min(1,(n-t0)/len));pos=from+(to-from)*(x<.5?2*x*x:1-2*(1-x)*(1-x));if(x>=1&&skip){skip=null;pos=R[step]}draw();run=x<1?requestAnimationFrame(play):0}
+function look(){}
+window.twDraw=function(v){pos=v;draw()};
 D.forEach(function(b,n){b.addEventListener('click',function(){
   if(calm.matches){S[n].scrollIntoView({block:'center'});return}
-  var a=step,i=n+2;
-  if(a>=2&&a!==i){skip=[Math.min(a,i)-2,Math.max(a,i)-2];step=i;from=i>a?R[i]-.85:R[a];to=i>a?R[i]:R[a]-.85;pos=from;t0=performance.now();len=600;if(!run)run=requestAnimationFrame(play)}
-  scrollTo({top:scrollY+k.getBoundingClientRect().top+(i+.5)*(k.offsetHeight-st.clientHeight)/7,behavior:'instant'})})});
+  if(window.twJump)twJump(n)})});
 function draw(){var W=st.clientWidth,H=st.clientHeight,small=innerWidth<=860,q=pos;
   
   var cx=W/2+(small?0:Math.min(260,W*.19)),cy=small?204+(H-224)/2:H/2+30,room=small?H-224:H-120,s1=Math.min(room/800,(W-40)/395,1),s0=small?Math.min(room/760,(W-160)/377):Math.min(room/760,1,(W-340)/552),
@@ -682,5 +583,91 @@ function set(){var y=calm.matches;k.classList.toggle('on',!y);if(y){[g,v,B,C].co
 new IntersectionObserver(function(e){near=e[0].isIntersecting;if(near){A('img').forEach(function(i){i.loading='eager'});if(!calm.matches)look()}},{rootMargin:'150% 0px'}).observe(k);
 addEventListener('scroll',function(){if(!calm.matches)ask()},{passive:true});addEventListener('resize',function(){if(!calm.matches){draw();ask()}});
 calm.addEventListener('change',set);set()})();</script>
+<script>(function(){
+/* One scroll position drives every scene. Nothing plays by itself; scrolling back plays it in reverse. */
+if(!window.CSS||!CSS.supports('height','100svh')||!CSS.supports('rotate','y 1deg'))return;
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function cl(x){return x<0?0:x>1?1:x}
+function sm(a,b,x){x=cl((x-a)/(b-a));if(calm)return x<.5?0:1;return x*x*(3-2*x)}
+function out(a,b,x){x=cl((x-a)/(b-a));if(calm)return x<.5?0:1;return 1-Math.pow(1-x,3)}
+function mix(a,b,t){return a+(b-a)*t}
+function blur(v){return v>.15&&!calm?'blur('+v.toFixed(1)+'px)':'none'}
+var list=[],raf=0,last=0;
+function scene(el,draw,free){var x={el:el,draw:draw,free:free,p:null,near:false};list.push(x);
+  new IntersectionObserver(function(e){x.near=e[0].isIntersecting;if(x.near){$('img',el).forEach(function(i){i.loading='eager'});ask()}},{rootMargin:'60% 0px'}).observe(el);return x}
+/* p: 0 when the scene locks to the screen, 1 when it lets go */
+function where(x){var b=x.el.getBoundingClientRect();return x.free?(innerHeight-b.top)/innerHeight:-b.top/(b.height-innerHeight)}
+function frame(t){raf=0;var k=calm?1:1-Math.exp(-Math.min(50,t-last||16)/70),more=false;last=t;list.forEach(function(x){if(!x.near)return;var g=where(x),first=x.p===null;x.p=first||Math.abs(g-x.p)>.6?g:x.p+(g-x.p)*k;if(Math.abs(g-x.p)<.0002)x.p=g;else more=true;x.draw(x.p)});if(more)raf=requestAnimationFrame(frame)}
+function ask(){if(!raf){last=performance.now()-16;raf=requestAnimationFrame(frame)}}
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',function(){list.forEach(function(x){x.p=null});ask()});
+function jump(x,p){scrollTo({top:scrollY+x.el.getBoundingClientRect().top+p*(x.el.offsetHeight-innerHeight),behavior:calm?'auto':'smooth'})}
+
+/* headings come out of blur */
+$('.dh,.dh+p,[data-r]').forEach(function(e){scene(e,function(p){var t=out(.02,.34,p);e.style.opacity=t;e.style.filter=blur((1-t)*14);e.style.transform='translateY('+((1-t)*40).toFixed(1)+'px)'},true)});
+
+/* opening */
+(function(){var k=document.getElementById('hr'),t=k.querySelector('.hr-t'),P=$('.ph',k);k.classList.add('on');
+scene(k,function(p){p=cl(p);var a=sm(0,.3,p),r=out(.02,.5,p),s=sm(.36,.82,p),W=P[0].offsetWidth,H=innerHeight,small=innerWidth<861;
+  t.style.opacity=1-a;t.style.filter=blur(a*22);t.style.transform='translateY('+(-a*H*.1).toFixed(1)+'px) scale('+(1+a*.06).toFixed(3)+')';
+  P.forEach(function(e,i){var d=i-2,n=Math.abs(d),gap=small?W*1.09:Math.min(W*1.09,(innerWidth-72)/5),end=small?1:Math.min(1,gap/(W*1.07));
+    var x=mix(d*W*.62,d*gap,s),y=mix(H*(small?.44:.47)+n*H*.07,0,r),z=mix(1-n*.13,end,s),b=mix(n*5,0,s);
+    e.style.zIndex=5-n;e.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+z.toFixed(3)+')';e.style.filter=(n&&s<1?'brightness('+mix(1-n*.3,1,s).toFixed(2)+') ':'')+(blur(b)==='none'?'':blur(b))||'none'})})})();
+
+/* years */
+(function(){var k=document.getElementById('yr'),I=$('.yr-s img',k),L=$('.yr-l li',k),N=L.map(function(e){return $('b',e)}),X=[[200,0],[1280000,560000],[6900000,3080000],[15330000,6700000]],Z=N.map(function(a){return a.map(function(b){return b.textContent})});k.classList.add('on');
+function say(v){return v<1e3?''+Math.round(v):v<1e6?Math.round(v/1e3)+'K':(v/1e6).toFixed(2)+'M'}
+scene(k,function(p){p=cl(p)*4;var i=Math.min(3,Math.floor(p)),f=p-i,u=i>=3?3:i+sm(.4,1,f),W=I[0].offsetWidth;
+  I.forEach(function(e,j){var d=j-u,n=Math.abs(d);e.style.transform='translateX('+(d*W*.94).toFixed(1)+'px) scale('+(1-Math.min(n,2)*.14).toFixed(3)+')';e.style.filter=blur(Math.min(n,1.5)*12);e.style.opacity=(1-cl(n*(d<0?1.05:.62))).toFixed(3);e.style.zIndex=10-Math.round(n*2);e.style.visibility=n<1.6?'visible':'hidden'});
+  L.forEach(function(e,j){N[j].forEach(function(b,m){var c=j&&u<j?cl((u-j+.42)/.4):1;b.textContent=c>=1||calm?Z[j][m]:say(mix(X[j-1][m],X[j][m],c))});var o=1-cl(Math.abs(j-u)*2.4);e.style.opacity=o;e.style.filter=blur((1-o)*10);e.style.transform='translateY('+((j-u)*36).toFixed(1)+'px)'})})})();
+
+/* results: the grid comes into focus, card after card */
+(function(){var k=document.getElementById('rs'),I=$('.rs-i',k);
+I.forEach(function(e,j){scene(e,function(p){var d=innerWidth<861?0:j*.05,t=out(.02+d,.3+d,p);e.style.opacity=t;e.style.filter=blur((1-t)*14);e.style.transform='translateY('+((1-t)*48).toFixed(1)+'px)';},true)})})();
+
+/* prototypes: a list of beats, each a stretch of scroll */
+function proto(id,beats){var k=document.getElementById(id),V=k.querySelector('.pr-v'),L=$('.pr-l',k),T=k.querySelector('.pr-t'),Q=k.querySelector('.pr-q'),q=Q.querySelector('span'),em=Q.querySelector('em'),C=$('.pr-c p',k),ph=k.querySelector('.pr-p'),len=beats.reduce(function(a,b){return a+b.w},0);
+  Q.setAttribute('role','img');Q.setAttribute('aria-label','Search: '+beats.filter(function(b){return b.k==='type'}).map(function(b){return b.q}).join(', then '));
+  k.style.setProperty('--len',len);k.classList.add('on');
+scene(k,function(p){var u=cl(p)*len,a=0,cur=0,y={},tap=null,o=0,rev=1,txt='',caret=0,cap=-1,tr=null;
+  beats.forEach(function(b){var t=(u-a)/b.w;a+=b.w;if(t<0)return;t=cl(t);if(b.c!=null&&t>(b.at||0))cap=b.c;
+    if(b.k==='type'){var up=b.first?1:sm(0,.24,t),dn=out(.66,1,t),n=cl((t-(b.first?.04:.26))/(b.first?.54:.34));o=up*(1-dn);rev=b.first?dn:1-up+dn;if(!b.first&&t<.24)txt=txt;else{txt=b.q.slice(0,Math.round(n*b.q.length));caret=1-dn}if(t>.6||b.first){cur=b.s}if(b.first&&t<.66)cap=-1}
+    if(b.k==='scroll')y[cur]=mix(b.from||0,b.to,t);
+    if(b.k==='tap')tap=t<1?{x:b.x,y:b.y,t:t}:null;
+    if(b.k==='go'){if(b.y!=null)y[b.s]=b.y;var g=sm(0,.8,t);if(g<1)tr={a:cur,b:b.s,t:g,back:b.back,fade:b.fade};else tr=null;if(t>=.8)cur=b.s}});
+  var S=V.clientWidth/375;
+  L.forEach(function(e,j){var on=j===cur||tr&&(j===tr.b||j===tr.a);e.style.visibility=on?'visible':'hidden';if(!on)return;e.firstChild.style.transform='translateY('+(-(y[j]||0)*S).toFixed(1)+'px)';
+    var x=0,op=1,z=1;if(tr&&j===tr.b){z=2;if(tr.fade)op=tr.t;else if(tr.back){z=1;x=-(1-tr.t)*28}else x=(1-tr.t)*100}else if(tr&&j===tr.a){if(!tr.fade)x=tr.back?tr.t*100:-tr.t*28;if(tr.back)z=3}
+    if(calm)x=0;e.style.zIndex=z;e.style.opacity=op;e.style.transform=x?'translateX('+x.toFixed(2)+'%)':'none';e.style.boxShadow=x>0?'0 0 60px rgba(0,0,0,.35)':'none'});
+  V.style.filter=rev<1?(blur((1-rev)*26)==='none'?'':blur((1-rev)*26)+' ')+'brightness('+mix(.32,1,rev).toFixed(3)+')':'none';
+  if(tap){var on=out(0,.4,tap.t)*(1-sm(.82,1,tap.t));T.style.opacity=on;T.style.transform='translate('+(tap.x*S).toFixed(1)+'px,'+(tap.y*S).toFixed(1)+'px) scale('+(1.5-.5*out(0,.4,tap.t)-.24*sm(.45,.68,tap.t)).toFixed(3)+')'}else T.style.opacity=0;
+  q.textContent=txt;em.style.opacity=caret>.02?caret:0;
+  var dx=ph.offsetLeft+ph.offsetWidth/2-Q.offsetLeft-Q.offsetWidth/2,dy=ph.offsetTop+ph.offsetHeight/2-Q.offsetTop-Q.offsetHeight/2;
+  Q.style.transform='translate('+(dx*o).toFixed(1)+'px,'+(dy*o).toFixed(1)+'px) scale('+(1+(innerWidth<861?.04:.16)*o).toFixed(3)+')';
+  C.forEach(function(e,j){e.classList.toggle('is',j===cap)})})}
+proto('pa',[{k:'type',w:1.7,first:1,s:0,q:'Google ceo',c:0,at:.7},{k:'hold',w:.5},{k:'tap',w:.6,x:187,y:542},{k:'go',w:.8,s:1,c:1,at:.4},{k:'scroll',w:1.6,to:420},{k:'scroll',w:.7,from:420,to:0},{k:'tap',w:.5,x:20,y:66},{k:'go',w:.8,s:0,back:1,c:0,at:.4},{k:'scroll',w:.9,to:230},{k:'tap',w:.6,x:62,y:458},{k:'go',w:.8,s:2,c:2,at:.4},{k:'scroll',w:.9,to:197},{k:'hold',w:.5}]);
+proto('pm',[{k:'type',w:1.7,first:1,s:0,q:'Dua lipa - don’t start now',c:0,at:.7},{k:'hold',w:.4},{k:'scroll',w:1.1,to:240},{k:'tap',w:.6,x:272,y:310},{k:'go',w:.6,s:1,y:240,fade:1,c:1,at:.4},{k:'scroll',w:1.7,from:240,to:690},{k:'hold',w:.5}]);
+proto('pi',[{k:'type',w:1.7,first:1,s:0,q:'illustrator',c:0,at:.7},{k:'hold',w:.3},{k:'scroll',w:1.9,to:583},{k:'type',w:2,s:1,q:'jingoo',c:1,at:.7},{k:'hold',w:.3},{k:'scroll',w:1.6,to:502},{k:'hold',w:.4}]);
+
+/* one template: the old timed steps, now tied to the scroll */
+if(!calm){var tw=scene(document.getElementById('tw'),function(p){var R=[.5,2.13,3.65,4.5,5.35,6.2,7.05],u=cl(p)*7,i=Math.min(6,Math.floor(u)),f=u-i;window.twDraw(i===6?R[6]:mix(R[i]-(i?0:.3*(1-cl(f/.35))),R[i+1],sm(.3,1,f)))});window.twJump=function(i){jump(tw,(i+2.12)/7)}}
+
+/* searches */
+(function(){var k=document.getElementById('sr'),N=4,B=$('.sr-q button',k),C=$('.sr-c p',k),I=$('.sr-p img',k);k.style.setProperty('--n',N);k.classList.add('on');
+var x=scene(k,function(p){var v=cl(p)*N,i=Math.min(N-1,Math.floor(v)),u=i>=N-1?N-1:i+sm(.5,1,v-i),a=Math.round(u);
+  B.forEach(function(e,j){var d=Math.abs(j-u);e.classList.toggle('is',j===a);e.setAttribute('aria-current',j===a?'true':'false');e.style.zIndex=10-Math.round(d);e.style.transform='scale('+(1-Math.min(d,4)*.03).toFixed(3)+')'});C.forEach(function(e,j){e.classList.toggle('is',j===a)});
+  I.forEach(function(e,j){var d=j-u;e.style.visibility=d<1&&d>-1?'visible':'hidden';e.style.zIndex=j+1;e.style.transform=d>0?'translateY('+(d*104).toFixed(2)+'%)':'scale('+(1+d*.08).toFixed(3)+')';e.style.clipPath=d>0?'inset(0 0 '+(d*104).toFixed(2)+'% 0)':'none';e.style.filter=d<0?'brightness('+(1+d*.6).toFixed(2)+')':'none'})});
+B.forEach(function(b,i){b.addEventListener('click',function(){jump(x,(i+.2)/N)})})})();
+
+/* 3D phones: turn to face you as they arrive, keep turning a little while you scroll */
+(function(){var k=document.getElementById('nk');
+$('.nk-p',k).forEach(function(e){var M=22;for(var j=0;j<M;j++){var z=.052-.104*(j+1)/M,q=Math.abs(z)/.052,c=q>.45?(q-.45)/.55:0,n=(1-Math.sqrt(1-c*c))*1.9,g=Math.round(52+128*Math.exp(-Math.pow((z/.052-.25)*2.1,2))),l=document.createElement('i');
+  l.className='nk-l';l.style.cssText='inset:'+(n*.4952).toFixed(2)+'% '+n.toFixed(2)+'%;transform:translateZ(calc(var(--w)*'+z.toFixed(4)+'));background:linear-gradient(rgb('+g+','+g+','+(g+2)+') var(--fa),#000 var(--fb))';e.insertBefore(l,e.firstChild)}
+  var b=document.createElement('i');b.className='nk-b';e.appendChild(b);[[12,4],[19.5,7.5],[29,7.5]].forEach(function(v){var x=document.createElement('i');x.className='nk-b l';x.style.top=v[0]+'%';x.style.height=v[1]+'%';e.appendChild(x)})});
+k.style.setProperty('--n',4);k.classList.add('on');var G=$('.nk-c',k),Y=[[-14,22,0],[0,0],[0,0]];
+scene(k,function(p){var u=Math.max(-.5,Math.min(1,p))*3;G.forEach(function(g,j){var x=u-j,end=j===2,ex=end?0:sm(.74,1.04,x);
+  $('.nk-p',g).forEach(function(e,i){var en=out(-.3+i*.07,.22+i*.07,x),y=(1-en)*112-ex*118;e.style.visibility=en>0&&ex<1?'visible':'hidden';e.style.translate='0 calc('+Y[j][i]+'px + '+y.toFixed(2)+'svh)';if(j<2)e.style.rotate='y '+(calm?0:mix(-52,0,en)+(cl(x)-.45)*-16*en).toFixed(2)+'deg';else if(!calm)e.style.scale=(1+(cl(x)-.5)*.06).toFixed(3)});
+  var c=g.querySelector('.cp'),o=sm(-.02,.2,x)*(end?1:1-sm(.68,.86,x));c.style.opacity=o;c.style.visibility=o>0?'visible':'hidden';c.style.filter=blur((1-o)*10)})})})();
+ask();
+})();</script>
 </body>
 </html>

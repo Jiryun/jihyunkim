@@ -10,7 +10,7 @@
 <meta property="og:description" content="One card system for the home feed, built on a design system.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
-<style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
+<style></style>
 <style>
 body{margin:0;background:#0b0b0b}
 a{color:#f5f5f5}
@@ -53,7 +53,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .nx-card{display:flex;flex-direction:column;aspect-ratio:11 / 12;background:#1a1a1a;border-radius:24px;overflow:hidden;text-decoration:none;color:#f5f5f5;transition:background-color .2s ease}
 .nx-card:hover{background:#2a2a2a;color:#f5f5f5}
 .nx-card:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
-.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
+.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.014em;text-wrap:balance}
 .nx-shot{display:block;flex:1;min-height:0;padding:28px 32px 0}
 .nx-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,0.05),0 16px 40px rgba(0,0,0,0.08);background:#0b0b0b;transition:transform .3s ease}
 .nx-card:hover .nx-shot img{transform:translateY(-6px)}
@@ -75,7 +75,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .hv-fc{background:#1a1a1a;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
 .hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
 .ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.0245em;text-wrap:balance}
 .ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#a6a6a6;text-wrap:balance}
 .ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
 .hm{padding-bottom:8px}
@@ -113,9 +113,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .hv-g{background:#0b0b0b}
 .hv-fc i{border-radius:clamp(14px,1.4vw,24px)}
 </style>
+<link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
 <body>
-<div style="font-family: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
+<div style="font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','SF Pro',system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
 
   <nav class="toc" aria-label="On this page">
     <div class="toc-rail" aria-hidden="true">
@@ -143,7 +144,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 
   <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
-  <div class="hv hv-g hv-fc" role="img" aria-label="Three Feed Item Cards on one layout: second-hand, used cars and jobs"><i style="background-image:url(../assets/img/fic-hero-v3.webp);background-position:71.73% 5.02%"></i><i style="background-image:url(../assets/img/fic-hero-v3.webp);background-position:71.73% 49.41%"></i><i style="background-image:url(../assets/img/fic-hero-v3.webp);background-position:71.73% 93.79%"></i></div>
+  <div class="hv hv-g hv-fc" role="img" aria-label="Three Feed Item Cards on one layout: second-hand, used cars and jobs"><i style="background-image:url(assets/img/fic-hero-v3.webp);background-position:71.73% 5.02%"></i><i style="background-image:url(assets/img/fic-hero-v3.webp);background-position:71.73% 49.41%"></i><i style="background-image:url(assets/img/fic-hero-v3.webp);background-position:71.73% 93.79%"></i></div>
 
   <section class="wrap ho">
     <h1 id="overview">From 3 Weeks to 3 Days</h1>
@@ -173,7 +174,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
   <div class="wrap" style="padding-top: 56px">
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
       <div style="background: #1a1a1a; border-radius: 24px; padding: 24px 5% 0; box-sizing: border-box; display: flex; justify-content: center; overflow: hidden">
-        <img src="../assets/img/fic2-before-b.webp" alt="The home feed before: each card labelled with the data provider behind it, such as General Overview, Fleamarket Overview, General Business Overview and Ad Business Overview" loading="lazy" style="width: 100%; max-width: 560px; height: auto; aspect-ratio: 1400 / 1934; display: block">
+        <img src="assets/img/fic2-before-b.webp" alt="The home feed before: each card labelled with the data provider behind it, such as General Overview, Fleamarket Overview, General Business Overview and Ad Business Overview" loading="lazy" style="width: 100%; max-width: 560px; height: auto; aspect-ratio: 1400 / 1934; display: block">
       </div>
       <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Before: one home feed, with each card type coming from a different data provider.</figcaption>
     </figure>
@@ -198,11 +199,11 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-      <img src="../assets/img/fic2-anatomy.webp" alt="Anatomy of a Feed Item Card: thumbnail, title, description, info, price, footnote, options and footer, each slot labelled" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2020 / 980; display: block; border-radius: 24px; background: #f5f5f7">
+      <img src="assets/img/fic2-anatomy.webp" alt="Anatomy of a Feed Item Card: thumbnail, title, description, info, price, footnote, options and footer, each slot labelled" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2020 / 980; display: block; border-radius: 24px; background: #f5f5f7">
       <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Every slot has a name and a rule, on iOS and Android.</figcaption>
     </figure>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-      <img src="../assets/img/fic2-services.webp" alt="The same Feed Item Card used for second-hand, used cars, property, jobs, groups and giveaways" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2024 / 799; display: block; border-radius: 24px; background: #f5f5f7">
+      <img src="assets/img/fic2-services.webp" alt="The same Feed Item Card used for second-hand, used cars, property, jobs, groups and giveaways" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2024 / 799; display: block; border-radius: 24px; background: #f5f5f7">
       <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">One card for every service on the home feed.</figcaption>
     </figure>
   </section>
@@ -214,7 +215,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <p style="margin: 0; color: #d2d2d2">Big layout changes are locked. Small ones, like thumbnail size or whether body text shows, are open, so teams can run controlled tests without breaking the feed. That made the home feed experiments on used cars, property and store news possible.</p>
     </div>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-      <img src="../assets/img/fic-flex-v2.webp" alt="Nine Feed Item Cards with placeholder content in one fixed layout, each with different parts switched on: a two-line title, a status, a thumbnail badge, a description, a footnote, a call to action, a footer and a video thumbnail" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2024 / 1343; display: block; border-radius: 24px; background: #f5f5f7">
+      <img src="assets/img/fic-flex-v2.webp" alt="Nine Feed Item Cards with placeholder content in one fixed layout, each with different parts switched on: a two-line title, a status, a thumbnail badge, a description, a footnote, a call to action, a footer and a video thumbnail" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2024 / 1343; display: block; border-radius: 24px; background: #f5f5f7">
       <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">One fixed layout, with small parts left open: a status, a thumbnail badge, a description, a footnote, a call to action, a footer or a video thumbnail.</figcaption>
     </figure>
   </section>
@@ -233,15 +234,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="results" style="padding-top: 28px; border-top: 1px solid #2e2e2e">
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">3 weeks → 3 days</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">3 weeks → 3 days</span>
         <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">to roll out a feed change, 80% faster.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">100%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">100%</span>
         <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">adoption of design system foundations and icons.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">90%+</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">90%+</span>
         <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">adoption of components, mainly buttons and navigation.</span>
       </div>
     </div>
@@ -263,15 +264,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <div class="nx-grid">
       <a class="nx-card" href="buy-now.html">
         <span class="nx-title">Selling Nationwide</span>
-        <span class="nx-shot"><img src="../assets/img/article.webp" alt="" width="390" height="844" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/article.webp" alt="" width="390" height="844" loading="lazy"></span>
       </a>
       <a class="nx-card" href="beyond-second-hand.html">
         <span class="nx-title">Beyond the Marketplace</span>
-        <span class="nx-shot"><img src="../assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
       </a>
       <a class="nx-card" href="karrot-map.html">
         <span class="nx-title">Karrot Map: 61K → 218K Daily Users</span>
-        <span class="nx-shot"><img src="../assets/img/km-ux-store.webp" alt="" width="780" height="1688" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/km-ux-store.webp" alt="" width="780" height="1688" loading="lazy"></span>
       </a>
     </div>
   </section>

@@ -10,7 +10,7 @@
 <meta property="og:description" content="Testing a new growth lever for Karrot in Canada, from kickoff to launch in six weeks.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
-<style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
+<style></style>
 <style>
 body{margin:0;background:#0b0b0b}
 a{color:#f5f5f5}
@@ -69,7 +69,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .nx-card{display:flex;flex-direction:column;aspect-ratio:11 / 12;background:#1a1a1a;border-radius:24px;overflow:hidden;text-decoration:none;color:#f5f5f5;transition:background-color .2s ease}
 .nx-card:hover{background:#2a2a2a;color:#f5f5f5}
 .nx-card:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
-.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
+.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.014em;text-wrap:balance}
 .nx-shot{display:block;flex:1;min-height:0;padding:28px 32px 0}
 .nx-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,0.05),0 16px 40px rgba(0,0,0,0.08);background:#0b0b0b;transition:transform .3s ease}
 .nx-card:hover .nx-shot img{transform:translateY(-6px)}
@@ -91,7 +91,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .hv-fc{background:#1a1a1a;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
 .hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
 .ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.0245em;text-wrap:balance}
 .ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#a6a6a6;text-wrap:balance}
 .ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
 .hm{padding-bottom:8px}
@@ -128,9 +128,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
 @media (max-width:860px){.topbar{--nav-side:12px}}
 .hv-g{background:#0b0b0b}
 </style>
+<link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
 <body>
-<div style="font-family: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
+<div style="font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','SF Pro',system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
 
   <nav class="toc" aria-label="On this page">
     <div class="toc-rail" aria-hidden="true">
@@ -166,7 +167,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 
   <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
-  <div class="hv hv-g hv-ph"><img src="../assets/img/bn-fr-home-first.webp" alt="Home feed with a card that tells the seller their item sold"><img src="prototype/screens/b-checkout.jpg" alt="Checkout with itemized price details"><img src="prototype/screens/b-listing.jpg" alt="Listing page with shipping available"><img src="prototype/screens/b-guide.jpg" alt="How Buy now works, step by step"><img src="../assets/img/bn-final-size.webp" alt="Choosing a package size"></div>
+  <div class="hv hv-g hv-ph"><img src="assets/img/bn-fr-home-first.webp" alt="Home feed with a card that tells the seller their item sold"><img src="prototype/screens/b-checkout.webp" alt="Checkout with itemized price details"><img src="prototype/screens/b-listing.webp" alt="Listing page with shipping available"><img src="prototype/screens/b-guide.webp" alt="How Buy now works, step by step"><img src="assets/img/bn-final-size.webp" alt="Choosing a package size"></div>
 
   <section class="wrap ho">
     <h1 id="overview">Buy now: Selling Nationwide</h1>
@@ -364,19 +365,19 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="stage4 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; gap: 40px 3%; justify-items: center; align-items: start">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/fee-sheet.webp" alt="Sheet explaining the shipping fee and the Buyer Protection Fee, with a 48-hour window to report problems" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/fee-sheet.webp" alt="Sheet explaining the shipping fee and the Buyer Protection Fee, with a 48-hour window to report problems" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Fees, explained.</span> Tapping the fee on a listing explains shipping and the Buyer Protection Fee.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/checkout.webp" alt="Checkout with shipping address, card and itemized price details" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/checkout.webp" alt="Checkout with shipping address, card and itemized price details" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Checkout.</span> Address, card and an itemized total on one page.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/order.webp" alt="Order details: your item is on its way, with Paid, Shipped and Delivered steps and Canada Post tracking" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/order.webp" alt="Order details: your item is on its way, with Paid, Shipped and Delivered steps and Canada Post tracking" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Order details.</span> Paid, Shipped and Delivered, with Canada Post tracking.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/inspect-nudge.webp" alt="Confirm order with a quick check: confirm to pay the seller instantly, or report an issue by the deadline" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/inspect-nudge.webp" alt="Confirm order with a quick check: confirm to pay the seller instantly, or report an issue by the deadline" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">A quick check.</span> Confirm to pay the seller now, or report a problem. Otherwise payment releases on its own.</p>
       </div>
     </div>
@@ -386,19 +387,19 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="stage4 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; gap: 40px 3%; justify-items: center; align-items: start">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/setup-sheet.webp" alt="We need a few more details: add a package size and sender info to enable shipping, in about 3 minutes" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/setup-sheet.webp" alt="We need a few more details: add a package size and sender info to enable shipping, in about 3 minutes" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Two details.</span> A package size and sender info are all shipping needs.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/setup-estimating.webp" alt="Estimating your package size: analyzing your listing details to recommend a size" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/setup-estimating.webp" alt="Estimating your package size: analyzing your listing details to recommend a size" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">The LLM estimates.</span> It reads the listing details and recommends a size.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/setup-recommended.webp" alt="Complete your shipping setup, with package size Medium marked as recommended" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/setup-recommended.webp" alt="Complete your shipping setup, with package size Medium marked as recommended" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Recommended.</span> The suggested size is already filled in.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/bn-choose-package-size.webp" alt="Choose a package size: M, about the size of a shoebox, is recommended, with S, L and XL below, each compared to an everyday object" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/bn-choose-package-size.webp" alt="Choose a package size: M, about the size of a shoebox, is recommended, with S, L and XL below, each compared to an everyday object" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Easy to check.</span> Each size compares to something familiar, like a shoebox, so the seller can confirm the pick or change it.</p>
       </div>
     </div>
@@ -408,19 +409,19 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="stage4 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; gap: 40px 3%; justify-items: center; align-items: start">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/chat-seller-sold.webp" alt="Seller chat: Your item sold! Ready to ship it? Pack it and ship within 5 days." style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/chat-seller-sold.webp" alt="Seller chat: Your item sold! Ready to ship it? Pack it and ship within 5 days." style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Item sold.</span> A message in chat with 5 days to ship and one button to start.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/seller-order.webp" alt="Seller order details: the buyer has paid, ship by Jun 30, with package size, drop-off and the shipping label" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/seller-order.webp" alt="Seller order details: the buyer has paid, ship by Jun 30, with package size, drop-off and the shipping label" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Order details.</span> The ship-by date, shipping details and the label in one place.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/ship-steps.webp" alt="Get ready to ship: pack securely, take photos, print your shipping label, drop off at Canada Post" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/ship-steps.webp" alt="Get ready to ship: pack securely, take photos, print your shipping label, drop off at Canada Post" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Four steps to ship.</span> Pack, take photos, print the label, drop off at Canada Post.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; min-width: 0">
-        <img src="../assets/img/resolve.webp" alt="Seller screen: how would you like to resolve? Partial refund, full refund or dispute" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <img src="assets/img/resolve.webp" alt="Seller screen: how would you like to resolve? Partial refund, full refund or dispute" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
         <p style="margin: 0; width: 100%; max-width: 240px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">The seller responds.</span> A partial refund, a full refund, or a dispute for Karrot to decide.</p>
       </div>
     </div>
@@ -443,7 +444,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 16px">
       <div class="stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 40px 4%; box-sizing: border-box">
-        <img src="../assets/img/bn-package-drafts.webp" alt="Package drafts: weight ranges each anchored to one object such as a 4 L jug of milk, a list of common item weights, a quick way to measure a box, and a size and weight table" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 3440 / 2354; display: block">
+        <img src="assets/img/bn-package-drafts.webp" alt="Package drafts: weight ranges each anchored to one object such as a 4 L jug of milk, a list of common item weights, a quick way to measure a box, and a size and weight table" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 3440 / 2354; display: block">
       </div>
       <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Drafts.</span> Weight ranges anchored to one object, like a 4 L jug of milk. A list of common item weights. A quick way to measure a box. A size and weight table.</figcaption>
     </figure>
@@ -452,15 +453,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="stage3 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 72px 6% 56px; box-sizing: border-box; gap: 40px 4%; justify-items: center; align-items: start">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0">
-        <img src="../assets/img/bn-final-size.webp" alt="Final: choose a package size, with M recommended as about the size of a shoebox, then S, L and XL, each compared to an everyday object" loading="lazy" style="width: 100%; max-width: 260px; height: auto; display: block; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; aspect-ratio: 780 / 2616">
+        <img src="assets/img/bn-final-size.webp" alt="Final: choose a package size, with M recommended as about the size of a shoebox, then S, L and XL, each compared to an everyday object" loading="lazy" style="width: 100%; max-width: 260px; height: auto; display: block; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; aspect-ratio: 780 / 2616">
         <p style="margin: 0; width: 100%; max-width: 260px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Package size.</span> Four sizes, each one thing people own. The likely size comes first, already selected.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0">
-        <img src="../assets/img/bn-final-measure.webp" alt="Final: how to quickly measure your box, with printer paper, a thumb and a shake test" loading="lazy" style="width: 100%; max-width: 260px; height: auto; display: block; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; aspect-ratio: 780 / 1688">
+        <img src="assets/img/bn-final-measure.webp" alt="Final: how to quickly measure your box, with printer paper, a thumb and a shake test" loading="lazy" style="width: 100%; max-width: 260px; height: auto; display: block; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; aspect-ratio: 780 / 1688">
         <p style="margin: 0; width: 100%; max-width: 260px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">No ruler needed.</span> Printer paper for length and width, a thumb for height, and a shake test for padding.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0">
-        <img src="../assets/img/bn-final-weight.webp" alt="Final: how heavy is your item, with lighter than 5 kg recommended, then 5 to 10 kg and 10 to 15 kg, each shown with real items" loading="lazy" style="width: 100%; max-width: 260px; height: auto; display: block; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; aspect-ratio: 780 / 2862">
+        <img src="assets/img/bn-final-weight.webp" alt="Final: how heavy is your item, with lighter than 5 kg recommended, then 5 to 10 kg and 10 to 15 kg, each shown with real items" loading="lazy" style="width: 100%; max-width: 260px; height: auto; display: block; border-radius: 24px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff; aspect-ratio: 780 / 2862">
         <p style="margin: 0; width: 100%; max-width: 260px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Package weight.</span> Each range shows real items, like a cast iron skillet or a PS5. Heavier ranges open on request.</p>
       </div>
     </div>
@@ -479,17 +480,17 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <div class="results" style="padding-top: 28px; border-top: 1px solid #2e2e2e">
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 15px; color: #a6a6a6">Supply</span>
-          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em">4 in 5</span>
+          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em">4 in 5</span>
           <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">shipping setups were finished once a seller opened them. But sellers had to turn shipping on listing by listing, and most didn’t.</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 15px; color: #a6a6a6">What sells</span>
-          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em">2×</span>
+          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em">2×</span>
           <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">the median item price, compared with a single-item meetup sale. Most orders were electronics, women’s fashion, and games and hobbies.</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 15px; color: #a6a6a6">Cancellations</span>
-          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em">~1 in 3</span>
+          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em">~1 in 3</span>
           <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">orders were cancelled. Most cancellations came from the seller side, not the buyer.</span>
         </div>
     </div>
@@ -554,15 +555,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
       <div class="stage3 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 44px; box-sizing: border-box; gap: 36px 4%; justify-items: center; align-items: start">
         <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-          <img src="../assets/img/bn-fr-home-first.webp" alt="Home feed with a card at the top: Your item sold! We’ll show you how to ship it, step by step. Ship by Nov 9, with a See how shipping works button" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+          <img src="assets/img/bn-fr-home-first.webp" alt="Home feed with a card at the top: Your item sold! We’ll show you how to ship it, step by step. Ship by Nov 9, with a See how shipping works button" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
           <p style="margin: 0; width: 100%; max-width: 230px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">Home.</span> A sold item sits at the top of the feed. A first-time seller is offered the steps, a repeat seller goes straight to shipping.</p>
         </div>
         <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-          <img src="../assets/img/bn-fr-mykarrot-todo.webp" alt="My Karrot with a To do card: Zara Cashmere Sweater, Ship by Nov 9, Prepare shipment, above Purchases in progress" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+          <img src="assets/img/bn-fr-mykarrot-todo.webp" alt="My Karrot with a To do card: Zara Cashmere Sweater, Ship by Nov 9, Prepare shipment, above Purchases in progress" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
           <p style="margin: 0; width: 100%; max-width: 230px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">My Karrot.</span> A To do list for what the seller owes, next to purchases still on their way.</p>
         </div>
         <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-          <img src="../assets/img/p2-qr.webp" alt="Step 3, get your QR code: a prepaid label to show at a Canada Post counter, with printing as the fallback" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+          <img src="assets/img/p2-qr.webp" alt="Step 3, get your QR code: a prepaid label to show at a Canada Post counter, with printing as the fallback" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid rgba(255,255,255,.08); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
           <p style="margin: 0; width: 100%; max-width: 230px; font-size: 14px; line-height: 1.5; color: #a6a6a6"><span style="color: #f5f5f5; font-weight: 500">A QR code before a printer.</span> Sellers show a code at the counter. Printing becomes the fallback.</p>
         </div>
       </div>
@@ -584,15 +585,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <div class="nx-grid">
       <a class="nx-card" href="beyond-second-hand.html">
         <span class="nx-title">Beyond the Marketplace</span>
-        <span class="nx-shot"><img src="../assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
       </a>
       <a class="nx-card" href="karrot-map.html">
         <span class="nx-title">Karrot Map: 61K → 218K Daily Users</span>
-        <span class="nx-shot"><img src="../assets/img/km-ux-store.webp" alt="" width="780" height="1688" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/km-ux-store.webp" alt="" width="780" height="1688" loading="lazy"></span>
       </a>
       <a class="nx-card" href="seed-design-system.html">
         <span class="nx-title">SEED Design System: From Scratch to 90%+ Adoption</span>
-        <span class="nx-shot"><img src="../assets/img/ds-buttons-panel.webp" alt="" width="984" height="1124" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/ds-buttons-panel.webp" alt="" width="984" height="1124" loading="lazy"></span>
       </a>
     </div>
   </section>

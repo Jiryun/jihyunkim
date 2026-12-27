@@ -10,7 +10,7 @@
 <meta property="og:description" content="Building Karrot’s design system from scratch, and getting the whole company to use it.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23141414%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Helvetica,Arial,sans-serif%22 font-size=%2217%22 font-weight=%22600%22 fill=%22white%22 text-anchor=%22middle%22%3EJ%3C/text%3E%3C/svg%3E">
-<style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/fonts/instrument-sans-600.woff2) format('woff2')}</style>
+<style></style>
 <style>
 body{margin:0;background:#0b0b0b}
 a{color:#f5f5f5}
@@ -74,7 +74,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .nx-card{display:flex;flex-direction:column;aspect-ratio:11 / 12;background:#1a1a1a;border-radius:24px;overflow:hidden;text-decoration:none;color:#f5f5f5;transition:background-color .2s ease}
 .nx-card:hover{background:#2a2a2a;color:#f5f5f5}
 .nx-card:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}
-.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.02em;text-wrap:balance}
+.nx-title{display:block;padding:32px 32px 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-.014em;text-wrap:balance}
 .nx-shot{display:block;flex:1;min-height:0;padding:28px 32px 0}
 .nx-shot img{display:block;width:100%;height:auto;border-radius:28px 28px 0 0;border:1px solid rgba(255,255,255,.08);border-bottom:0;box-shadow:0 1px 2px rgba(0,0,0,0.05),0 16px 40px rgba(0,0,0,0.08);background:#0b0b0b;transition:transform .3s ease}
 .nx-card:hover .nx-shot img{transform:translateY(-6px)}
@@ -96,7 +96,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .hv-fc{background:#1a1a1a;gap:clamp(20px,2.4vw,44px);padding:clamp(40px,4.6vw,84px) 0;align-items:flex-start}
 .hv-fc i{flex:none;display:block;width:clamp(290px,29vw,540px);aspect-ratio:382/190;background-repeat:no-repeat;background-size:287.96% auto}
 .ho{padding-top:clamp(56px,6.4vw,96px);padding-bottom:clamp(48px,6vw,88px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.035em;text-wrap:balance}
+.ho h1{margin:0;font-size:clamp(40px,5vw,76px);line-height:1.06;font-weight:500;letter-spacing:-.0245em;text-wrap:balance}
 .ho p{margin:0;max-width:760px;font-size:clamp(19px,1.7vw,24px);line-height:1.4;letter-spacing:-.01em;color:#a6a6a6;text-wrap:balance}
 .ho p.ho-s{max-width:720px;font-size:clamp(17px,1.3vw,19px);line-height:1.55;letter-spacing:-.005em;text-wrap:pretty}
 .hm{padding-bottom:8px}
@@ -134,9 +134,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .hv-g{background:#0b0b0b}
 img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
 </style>
+<link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
 <body>
-<div style="font-family: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
+<div style="font-family: -apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','SF Pro',system-ui,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; color: #f5f5f5; background: #0b0b0b; font-size: 17px; line-height: 1.65; -webkit-font-smoothing: antialiased">
 
   <nav class="toc" aria-label="On this page">
     <div class="toc-rail" aria-hidden="true">
@@ -168,7 +169,7 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
 
   <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
-  <div class="hv hv-g hv-ds" role="img" aria-label="SEED components at a glance: buttons by importance, a dialog, switches, checkboxes and radios, filter chips, a text field and a snackbar"><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:98.61% 96.32%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:98.61% 3.32%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:9.84% 50.12%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:58.51% 3.32%"></i><i style="background-image:url(../assets/img/ds2-hero.webp);background-position:58.51% 96.32%"></i></div>
+  <div class="hv hv-g hv-ds" role="img" aria-label="SEED components at a glance: buttons by importance, a dialog, switches, checkboxes and radios, filter chips, a text field and a snackbar"><i style="background-image:url(assets/img/ds2-hero.webp);background-position:98.61% 96.32%"></i><i style="background-image:url(assets/img/ds2-hero.webp);background-position:98.61% 3.32%"></i><i style="background-image:url(assets/img/ds2-hero.webp);background-position:9.84% 50.12%"></i><i style="background-image:url(assets/img/ds2-hero.webp);background-position:58.51% 3.32%"></i><i style="background-image:url(assets/img/ds2-hero.webp);background-position:58.51% 96.32%"></i></div>
 
   <section class="wrap ho">
     <h1 id="overview">Design system: From Scratch to 90%+ Adoption</h1>
@@ -188,18 +189,18 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
     <div class="goalbox" style="padding-top: 28px; border-top: 1px solid #f5f5f5">
       <div style="display: flex; flex-direction: column; gap: 12px">
         <span style="font-size: 15px; color: #a6a6a6">The goal</span>
-        <p style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -0.02em">Give every Karrot team one design language, so they stop rebuilding the same UI and ship faster.</p>
+        <p style="margin: 0; font-size: 28px; line-height: 1.25; font-weight: 500; letter-spacing: -.014em">Give every Karrot team one design language, so they stop rebuilding the same UI and ship faster.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 15px; color: #a6a6a6">Adoption</span>
         <span style="font-size: 17px; font-weight: 500">Foundations and icons</span>
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; padding-top: 6px">100%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums; padding-top: 6px">100%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">used across the app</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 15px; color: #a6a6a6">Adoption</span>
         <span style="font-size: 17px; font-weight: 500">Core components</span>
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; padding-top: 6px">90%+</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums; padding-top: 6px">90%+</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">mainly buttons and navigation</span>
       </div>
     </div>
@@ -217,11 +218,11 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
     </div>
     <div class="results4" style="max-width: 760px; grid-template-columns: repeat(2, minmax(0, 1fr))">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">~60%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">~60%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">of components and templates, built by me</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">~75%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">~75%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">of guidelines, written by me</span>
       </div>
     </div>
@@ -309,7 +310,7 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
       </div>
       <div class="wcard" style="background: #0b0b0b; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 16px; min-width: 0; gap: 8px">
         <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><span style="font-size: 17px; font-weight: 600">Icons</span><span style="font-size: 13px; color: #a6a6a6">Thin, regular and fill</span></div>
-        <img src="../assets/img/ds-icons.webp" alt="SEED icons in thin, regular and fill weights: heart, chat, comment, write, profile, settings, notification, clock, grid, filter, close, retry, add, info, arrow, more, calendar, chevron and check" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2272 / 455; display: block">
+        <img src="assets/img/ds-icons.webp" alt="SEED icons in thin, regular and fill weights: heart, chat, comment, write, profile, settings, notification, clock, grid, filter, close, retry, add, info, arrow, more, calendar, chevron and check" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2272 / 455; display: block">
       </div>
     </div>
   </section>
@@ -321,18 +322,18 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
       <p style="margin: 0; color: #d2d2d2">The old components had a variant for every type, colour and shape, so designers swapped between hundreds of them to get one button right. In SEED you swap only between the big forms, such as basic, text and icon buttons. Everything else is set in the properties panel.</p>
     </div>
     <div style="display: flex; flex-direction: column; border-top: 1px solid #2e2e2e; max-width: 760px">
-      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap">1,130 → 352</span><span style="color: #d2d2d2">Button variants</span></div>
-      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap">287 → 98</span><span style="color: #d2d2d2">Text field variants</span></div>
-      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap">290 → 28</span><span style="color: #d2d2d2">List variants</span></div>
+      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -.014em; font-variant-numeric: tabular-nums; white-space: nowrap">1,130 → 352</span><span style="color: #d2d2d2">Button variants</span></div>
+      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -.014em; font-variant-numeric: tabular-nums; white-space: nowrap">287 → 98</span><span style="color: #d2d2d2">Text field variants</span></div>
+      <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -.014em; font-variant-numeric: tabular-nums; white-space: nowrap">290 → 28</span><span style="color: #d2d2d2">List variants</span></div>
     </div>
     <div class="two" style="align-items: stretch; padding-top: 8px">
       <div style="background: #1a1a1a; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
-        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #a6a6a6">Before</span><span style="font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">1,130</span><span style="font-size: 15px; line-height: 1.45; color: #d2d2d2">button variants in the old library</span></div>
-        <img src="../assets/img/ds2-before.webp" alt="A crowded corner of the old button library, with near-identical buttons for every type, colour, shape and state" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 1600 / 1200; display: block; border-radius: 14px; background: #ffffff">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #a6a6a6">Before</span><span style="font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">1,130</span><span style="font-size: 15px; line-height: 1.45; color: #d2d2d2">button variants in the old library</span></div>
+        <img src="assets/img/ds2-before.webp" alt="A crowded corner of the old button library, with near-identical buttons for every type, colour, shape and state" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 1600 / 1200; display: block; border-radius: 14px; background: #ffffff">
       </div>
       <div style="background: #1a1a1a; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 20px; min-width: 0">
-        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #a6a6a6">After</span><span style="font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">352</span><span style="font-size: 15px; line-height: 1.45; color: #d2d2d2">button variants in SEED, grouped by importance and size</span></div>
-        <img src="../assets/img/ds2-after.webp" alt="The SEED button library: primary, primary low and secondary buttons in four sizes, plus text buttons" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 1600 / 1200; display: block; border-radius: 14px; background: #ffffff">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 15px; color: #a6a6a6">After</span><span style="font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">352</span><span style="font-size: 15px; line-height: 1.45; color: #d2d2d2">button variants in SEED, grouped by importance and size</span></div>
+        <img src="assets/img/ds2-after.webp" alt="The SEED button library: primary, primary low and secondary buttons in four sizes, plus text buttons" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 1600 / 1200; display: block; border-radius: 14px; background: #ffffff">
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 8px">
@@ -340,7 +341,7 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
       <p style="margin: 0; color: #d2d2d2">Lists got one structure: a prefix, the item text and an action, with every action on the right.</p>
     </div>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-      <img src="../assets/img/ds2-library.webp" alt="The SEED component library in Figma: alert dialog, action sheet, avatar, bottom sheet, buttons, callouts, checkbox, chips, divider, floating buttons, help bubble, inline alert, radio, select box, sliders, snackbar, spinner, switch, tabs and text field" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2352 / 1584; display: block; border-radius: 24px; box-sizing: border-box; background: #f5f5f7">
+      <img src="assets/img/ds2-library.webp" alt="The SEED component library in Figma: alert dialog, action sheet, avatar, bottom sheet, buttons, callouts, checkbox, chips, divider, floating buttons, help bubble, inline alert, radio, select box, sliders, snackbar, spinner, switch, tabs and text field" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2352 / 1584; display: block; border-radius: 24px; box-sizing: border-box; background: #f5f5f7">
       <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">The App Components library. Every component shown here also exists in code.</figcaption>
     </figure>
   </section>
@@ -352,7 +353,7 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
       <p style="margin: 0; color: #d2d2d2">Consistency is solved in patterns. We rebuilt every existing pattern on the shared components, so most Karrot screens could be made from patterns alone. Version 1.0 added button groups for the bottom of the screen, a tool bar and a reply bar, and a list pattern that stacks up to ten items.</p>
     </div>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
-      <img src="../assets/img/ds2-patterns.webp" alt="SEED patterns: bars, banner, button group, bottom sheet, chips, completion, empty and error, navigation, numeric field and section header" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2352 / 966; display: block; border-radius: 24px; box-sizing: border-box; background: #f5f5f7">
+      <img src="assets/img/ds2-patterns.webp" alt="SEED patterns: bars, banner, button group, bottom sheet, chips, completion, empty and error, navigation, numeric field and section header" loading="lazy" style="width: 100%; height: auto; aspect-ratio: 2352 / 966; display: block; border-radius: 24px; box-sizing: border-box; background: #f5f5f7">
       <figcaption style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Patterns in the App Pattern file.</figcaption>
     </figure>
   </section>
@@ -382,20 +383,20 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
     </div>
     <div class="results4">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">100%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">100%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">adoption of foundations and icons</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">90%+</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">90%+</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">adoption of core components, mainly buttons and navigation</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">69%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">69%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">1,130 → 352</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">fewer button variants</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">90%</span>
+        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">90%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">290 → 28</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">fewer list variants</span>
       </div>
@@ -437,15 +438,15 @@ img[src*="ds-icons"]{filter:invert(1);mix-blend-mode:screen}
     <div class="nx-grid">
       <a class="nx-card" href="feed-item-card.html">
         <span class="nx-title">Feed Card System: From 3 Weeks to 3 Days</span>
-        <span class="nx-shot"><img src="../assets/img/bsh-home-2024-top-v2.webp" alt="" width="750" height="1624" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/bsh-home-2024-top-v2.webp" alt="" width="750" height="1624" loading="lazy"></span>
       </a>
       <a class="nx-card" href="buy-now.html">
         <span class="nx-title">Selling Nationwide</span>
-        <span class="nx-shot"><img src="../assets/img/article.webp" alt="" width="390" height="844" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/article.webp" alt="" width="390" height="844" loading="lazy"></span>
       </a>
       <a class="nx-card" href="beyond-second-hand.html">
         <span class="nx-title">Beyond the Marketplace</span>
-        <span class="nx-shot"><img src="../assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
+        <span class="nx-shot"><img src="assets/img/bsh-mk-exp2.webp" alt="" width="750" height="1624" loading="lazy"></span>
       </a>
     </div>
   </section>
