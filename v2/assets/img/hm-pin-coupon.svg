@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="37" viewBox="0 0 36 37"><svg x="3" y="3" preserveAspectRatio="none" overflow="visible" width="30" height="34" viewBox="0 0 30 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Normal">
+<g id="body bg" filter="url(#filter0_d_0_81)">
+<path d="M13.4045 30.2062C13.7825 30.7062 14.3731 31 14.9998 31C15.6266 31 16.2171 30.7062 16.5951 30.2062C18.0193 28.3227 19.6692 26.6868 21.9634 25.0704C22.7025 24.5497 23.3827 23.9866 23.9995 23.3813C26.3845 21.0929 27.9019 17.8971 27.9954 14.348C27.997 14.3008 27.9983 14.2536 27.9994 14.2063L27.9998 14.1855L28 14.1592L27.9998 14.0791L28 14C28 6.82033 22.1797 1.00005 15.0001 1C7.82046 1.00005 2 6.82029 2 14L2.00024 14.0791L2 14.1592C2 14.1749 2.00018 14.1906 2.00055 14.2063C2.00167 14.2536 2.00301 14.3009 2.00458 14.3481C2.09814 17.8971 3.6155 21.0929 6.00046 23.3813C6.61725 23.9866 7.2975 24.5497 8.03663 25.0704C10.3307 26.6868 11.9803 28.3226 13.4045 30.2062Z" fill="#1b1f26"/>
+</g>
+<circle id="body fg" cx="15" cy="14" r="11" fill="url(#paint0_linear_0_81)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_81" x="0" y="0" width="30" height="34" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="1"/>
+<feGaussianBlur stdDeviation="1"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_81"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_81" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_0_81" x1="15" y1="3" x2="15" y2="25" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8738"/>
+<stop offset="1" stop-color="#FF5736"/>
+</linearGradient>
+</defs>
+</svg><svg x="11" y="10" preserveAspectRatio="none" overflow="visible" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Monochrome Icons">
+<g id="Vector">
+<path d="M1.53125 2.92236C1.53125 1.95587 2.31475 1.17236 3.28125 1.17236C4.24775 1.17236 5.03125 1.95587 5.03125 2.92236C5.03125 3.88886 4.24775 4.67236 3.28125 4.67236C2.31475 4.67236 1.53125 3.88886 1.53125 2.92236Z" fill="white"/>
+<path d="M9.11458 10.5057C9.11458 9.5392 9.89809 8.7557 10.8646 8.7557C11.8311 8.7557 12.6146 9.5392 12.6146 10.5057C12.6146 11.4722 11.8311 12.2557 10.8646 12.2557C9.89809 12.2557 9.11458 11.4722 9.11458 10.5057Z" fill="white"/>
+<path d="M12.1606 3.06172C12.5593 2.66306 12.5593 2.01671 12.1606 1.61805C11.762 1.21939 11.1156 1.21939 10.717 1.61805L1.96696 10.368C1.5683 10.7667 1.5683 11.4131 1.96696 11.8117C2.36562 12.2104 3.01198 12.2104 3.41064 11.8117L12.1606 3.06172Z" fill="white"/>
+</g>
+</g>
+</svg></svg>
