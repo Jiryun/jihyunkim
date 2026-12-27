@@ -144,6 +144,10 @@
       <p class="eyebrow">Interactive prototype</p>
       <h1 class="title">Buy now</h1>
     </div>
+    <div class="tabs" role="tablist" aria-label="Journey">
+      <button role="tab" id="tab-buyer" aria-selected="true" data-journey="buyer">Buyer</button>
+      <button role="tab" id="tab-seller" aria-selected="false" data-journey="seller">Seller</button>
+    </div>
     <p class="desc" id="desc"></p>
     <ol class="steps" id="steps"></ol>
     <p class="hint">Tap the screen like you would on a phone. Tap an empty spot to see where you can tap.</p>
@@ -198,6 +202,98 @@ const S = {
     hs:[]
   },
 
+  /* ---------------- Seller ---------------- */
+  's-home': {
+    img:'s-home-sold.webp', h:844, title:'Home · Item sold',
+    hs:[
+      {r:[33,427,324,37], to:'s-guide'},
+      {r:[232,752,60,60], to:'s-chat'},
+      {r:[296,752,66,60], to:'s-todo'},
+    ]
+  },
+  's-todo': {
+    img:'s-todo.webp', h:844, title:'My Karrot · To do',
+    hs:[
+      {r:[32,297,326,40], to:'s-size'},
+      {r:[30,752,62,60], to:'s-home'},
+      {r:[232,752,60,60], to:'s-chat'},
+    ]
+  },
+  's-chat': {
+    img:'s-chat-first-sale.webp', h:922, top:244, bot:97, title:'Chat · First sale',
+    hs:[
+      {r:BACK, back:true, fixed:'top'},
+      {r:[0,203,390,41], to:'s-order', fixed:'top'},
+      {r:[38,726,212,36], to:'s-guide'},
+      {r:[38,770,212,36], to:'s-order'},
+    ]
+  },
+  's-guide': {
+    img:'s-guide.webp', h:1613, top:98, bot:123, title:'How shipping works',
+    hs:[
+      {r:BACK, back:true, fixed:'top'},
+      {r:[13,1516,364,52], to:'s-size', fixed:'bot'},
+    ]
+  },
+  's-order': {
+    img:'s-order-paid.webp', h:1950, top:98, title:'Order details · Paid',
+    hs:[
+      {r:BACK, back:true, fixed:'top'},
+      {r:[32,317,158,36], to:'s-chat'},
+      {r:[76,594,268,40], to:'s-size'},
+    ]
+  },
+  's-size': {
+    img:'s-package-size.webp', h:844, title:'Package size',
+    hs:[{r:BACK, back:true},{r:PRIMARY, to:'s-from'}]
+  },
+  's-from': {
+    img:'s-ship-from.webp', h:844, title:'Ship-from address', form:true,
+    hs:[{r:BACK, back:true},{r:[16,300,358,370], fill:true},{r:PRIMARY, to:'s-pack', needs:'filled'}]
+  },
+  's-pack': {
+    img:'s-pack.webp', h:844, title:'Pack your item',
+    hs:[{r:BACK, back:true},{r:PRIMARY, to:'s-photos'}]
+  },
+  's-photos': {
+    img:'s-photos.webp', h:844, title:'Take photos',
+    hs:[{r:BACK, back:true},{r:PRIMARY, to:'s-qr'}]
+  },
+  's-qr': {
+    img:'s-qr.webp', h:844, title:'Get your QR code',
+    hs:[{r:BACK, back:true},{r:PRIMARY, to:'s-ship'}]
+  },
+  's-ship': {
+    img:'s-ship.webp', h:844, title:'Ship your item',
+    hs:[{r:BACK, back:true},{r:PRIMARY, to:'s-dropped'}]
+  },
+  's-dropped': {
+    img:'s-chat-dropped.webp', h:844, title:'Chat · Dropped off', end:'seller',
+    hs:[{r:BACK, back:true}]
+  },
+
+  /* Day 2 reminder & cancel */
+  's-reminder': {
+    img:'s-chat-reminder.webp', h:844, title:'Chat · Day 2 reminder',
+    hs:[
+      {r:BACK, back:true},
+      {r:[0,203,390,41], to:'s-order'},
+      {r:[38,509,212,36], to:'s-size'},
+      {r:[38,553,212,36], to:'s-confirm'},
+    ]
+  },
+  's-confirm': {
+    overlay:'dialog', img:'s-cant-ship.webp', crop:[59,335,272,174], title:'Cancel this order?',
+    hs:[{r:[79,448,112,40], back:true},{r:[199,448,112,40], to:'s-reason', replace:true}]
+  },
+  's-reason': {
+    img:'s-cancel-reason.webp', h:844, title:'Cancellation reason', radios:[192,240,288,336,384,432,480],
+    hs:[{r:BACK, back:true},{r:PRIMARY, to:'s-cancelled', needs:'radio'}]
+  },
+  's-cancelled': {
+    img:'s-chat-cancelled.webp', h:844, title:'Chat · Cancelled by seller', end:'cancel',
+    hs:[{r:BACK, back:true}]
+  },
 };
 
 const JOURNEYS = {
@@ -209,12 +305,28 @@ const JOURNEYS = {
       {label:'Compare', steps:['b-meetup']},
     ]
   },
+  seller:{
+    desc:'A seller gets their first shipping sale, adds shipping info, packs the item, gets a prepaid QR code and drops it off at Canada Post.',
+    start:'s-home',
+    groups:[
+      {label:'First sale with shipping', steps:['s-home','s-todo','s-chat','s-guide','s-order','s-size','s-from','s-pack','s-photos','s-qr','s-ship','s-dropped']},
+      {label:'Day 2 reminder and cancel', steps:['s-reminder','s-confirm','s-reason','s-cancelled']},
+    ]
+  }
 };
 
 const ENDS = {
   buyer:{
-    text:'<strong>End of the buyer flow.</strong> After payment, the seller takes over.',
-    actions:[['Restart', ()=>restart(), true]]
+    text:'<strong>End of the buyer flow.</strong> After payment, the seller takes over. See what they do next.',
+    actions:[['See the seller journey', ()=>setJourney('seller'), true],['Restart', ()=>restart()]]
+  },
+  seller:{
+    text:'<strong>End of the shipping flow.</strong> The package is dropped off. You can also see what happens if the seller doesn’t ship on time.',
+    actions:[['See the Day 2 reminder', ()=>jump('s-reminder'), true],['Restart', ()=>restart()]]
+  },
+  cancel:{
+    text:'<strong>End of the cancel flow.</strong> The order is cancelled and the listing goes back to Active.',
+    actions:[['Restart seller journey', ()=>restart(), true],['See the buyer journey', ()=>setJourney('buyer')]]
   }
 };
 
@@ -343,7 +455,7 @@ function render(id, dir){
   if(s.overlay){
     // overlays sit on top of whatever base screen is showing
     if(!phone.querySelector('.screen')) {
-      const base = S[id].img === 'b-fee-sheet.webp' ? 'b-listing' : 'b-listing';
+      const base = S[id].img === 'b-fee-sheet.webp' ? 'b-listing' : 's-reminder';
       stack.splice(stack.length-1, 0, base);
       phone.appendChild(mount(base));
     }
@@ -394,7 +506,7 @@ function back(){
 function jump(id){
   const s = S[id];
   if(s.overlay){
-    const base = s.img === 'b-fee-sheet.webp' ? 'b-listing' : 'b-listing';
+    const base = s.img === 'b-fee-sheet.webp' ? 'b-listing' : 's-reminder';
     stack = [base];
     render(base, 'fade');
     stack.push(id);
@@ -493,7 +605,8 @@ document.addEventListener('keydown', e => {
 });
 
 fit();
-setJourney('buyer');
+const qj = new URLSearchParams(location.search).get('journey');
+setJourney(qj === 'seller' ? 'seller' : 'buyer');
 </script>
 </body>
 </html>
