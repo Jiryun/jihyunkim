@@ -25,7 +25,7 @@ e.animate([{opacity:0},{opacity:1}],{duration:600,delay:wait||0,easing:'ease-out
 $('.hello .intro,.container.ho').forEach(function(b){[].slice.call(b.children).filter(function(e){return !e.classList.contains('ln')}).forEach(function(e,i){if(scrollY>40){e.style.opacity=1;return}if(!i&&!e.childElementCount)lines(e,0);else{e.style.opacity=1;rise(e,80+i*60)}})});
 
 /* 3. everything further down arrives when it is 15% into the screen; neighbours follow 60ms apart */
-var vh=innerHeight,SKIP='.ho,.hv,.hello,.room,.me,.way,.toc,.topbar,.ln,.foot,.hr,.yr,.tw,.pr,.wait,script,style,[hidden]',units=[],big=[];
+var vh=innerHeight,SKIP='.fan,.mycall,.cta-b,.trail,.fork,.ho,.hv,.hello,.room,.me,.way,.toc,.topbar,.ln,.foot,.hr,.yr,.tw,.pr,.wait,script,style,[hidden]',units=[],big=[];
 function solid(e,c){return c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='transparent'||parseFloat(c.borderTopWidth)>0&&parseFloat(c.borderLeftWidth)>0||c.boxShadow!=='none'}
 function text(e){return [].some.call(e.childNodes,function(n){return n.nodeType===3&&n.data.trim()})}
 function walk(e,out){if(e.matches(SKIP))return;var r=e.getBoundingClientRect(),c=getComputedStyle(e);if(!r.width||c.position==='fixed'||c.position==='absolute'||c.visibility==='hidden')return;

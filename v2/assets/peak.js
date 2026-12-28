@@ -1,8 +1,9 @@
-/* Home hero: scattered parts gather into a mountain while one point finds the way up. Plays once; still for people who ask for less motion. */
+/* Home hero: scattered parts gather into a mountain while one point finds the way up. Plays once, then the point travels on with the scroll; still for people who ask for less motion. */
 (function () {
 if (!window.IntersectionObserver) return;
+const END = 5;
 class Peak {
-  constructor(cv) { this.cv = cv; this.hero = cv.closest('.hello'); this.accent = getComputedStyle(cv).getPropertyValue('--hl').trim() || '#3d7dff'; this.run = 0; this.start(); }
+  constructor(cv) { this.cv = cv; this.hero = cv.closest('.hello'); this.accent = getComputedStyle(cv).getPropertyValue('--hl').trim() || '#3d7dff'; this.run = 0; this.start(); this.follow(); }
   start() {
     this.build();
     this.mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,8 +14,50 @@ class Peak {
     const loop = () => { raf = 0; this.frame(); if (seen && !this.mq.matches) raf = requestAnimationFrame(loop); };
     const go = () => { if (!raf) raf = requestAnimationFrame(loop); };
     // It plays once, and only draws while the hero is on screen
-    new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; this.last = 0; if (seen) go(); }).observe(this.hero);
+    new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; this.last = 0; if (seen) go(); else if (this.run < END) { this.run = END; go(); } }).observe(this.hero);
     addEventListener('resize', go); this.mq.addEventListener('change', go);
+  }
+  // Scrolling on: the point leaves the summit, runs down the far slope and off the right edge, taking its line with it
+  follow() {
+    if (this.mq.matches) return;
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), lim = (v) => Math.max(0, Math.min(1, v));
+    svg.setAttribute('class', 'trail'); svg.setAttribute('aria-hidden', 'true');
+    const line = svg.appendChild(document.createElementNS(NS, 'path')), dot = svg.appendChild(document.createElementNS(NS, 'path'));
+    line.setAttribute('stroke', this.accent); dot.setAttribute('fill', this.accent); svg.style.visibility = 'hidden'; this.cv.after(svg);
+    let P = [], S = [], key = '', head = 0, tail = 0, raf = 0;
+    const build = () => {
+      const W = this.cv.clientWidth, H = this.cv.clientHeight, [tx, ty] = this.tip, k = [W, H, Math.round(tx), Math.round(ty)].join(); if (k === key) return; key = k;
+      const u = Math.min(1, H / 900), D = W - tx;
+      const q = [[tx, ty], [tx + D * 0.2, ty + 34 * u], [tx + D * 0.5, ty + 150 * u], [tx + D * 0.78, ty + 300 * u], [W + 60, ty + 372 * u]];
+      P = [];
+      for (let i = 0; i < q.length - 1; i++) {
+        const a = q[Math.max(0, i - 1)], b = q[i], c = q[i + 1], d = q[Math.min(q.length - 1, i + 2)], n = Math.max(6, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / 6));
+        // spacing-aware curve, so short loop steps next to long ones stay round
+        const t1 = Math.max(1e-3, Math.sqrt(Math.hypot(b[0] - a[0], b[1] - a[1]))), t2 = Math.sqrt(Math.hypot(c[0] - b[0], c[1] - b[1])), t3 = Math.max(1e-3, Math.sqrt(Math.hypot(d[0] - c[0], d[1] - c[1])));
+        const m = (v) => [i ? t2 * ((b[v] - a[v]) / t1 - (c[v] - a[v]) / (t1 + t2) + (c[v] - b[v]) / t2) : c[v] - b[v], i < q.length - 2 ? t2 * ((c[v] - b[v]) / t2 - (d[v] - b[v]) / (t2 + t3) + (d[v] - c[v]) / t3) : c[v] - b[v]], mx = m(0), my = m(1);
+        for (let s = i ? 1 : 0; s <= n; s++) { const t = s / n, t_2 = t * t, t_3 = t_2 * t, h1 = 2 * t_3 - 3 * t_2 + 1, h2 = t_3 - 2 * t_2 + t, h3 = 3 * t_2 - 2 * t_3, h4 = t_3 - t_2, g = this.grain, j = P.length ? 1.9 : 0, z = P.length; P.push([h1 * b[0] + h2 * mx[0] + h3 * c[0] + h4 * mx[1] + g[z % 2048] * j, h1 * b[1] + h2 * my[0] + h3 * c[1] + h4 * my[1] + g[(z + 700) % 2048] * j]); }
+      }
+      S = [0]; for (let i = 1; i < P.length; i++) S.push(S[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+      line.setAttribute('d', 'M' + P.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' '));
+    };
+    const step = () => {
+      raf = 0; const H = this.cv.clientHeight, y = scrollY;
+      this.rush = y > 24 && this.run < END;
+      const ready = this.tip && this.run >= END, a = ready ? 1 - Math.pow(1 - lim((y - 24) / (H * 0.36)), 1.45) : 0, b = ready ? lim((y - H * 0.13) / (H * 0.36)) : 0;
+      if (this.tip) build();
+      const ease = (v, g) => Math.abs(g - v) < 0.0008 ? g : v + (g - v) * 0.16;
+      head = ease(head, a); tail = Math.min(head, ease(tail, b));
+      const on = ready && head > 0; this.away = on; svg.style.visibility = on && tail < 1 ? 'visible' : 'hidden';
+      if (on) {
+        const L = S[S.length - 1], h = L * head, e = L * tail; let i = 0, z = S.length - 1; while (i < z) { const m = (i + z) >> 1; S[m] < h ? i = m + 1 : z = m; }
+        const p = P[i], r = this.tip[2] + (10 - this.tip[2]) * lim(head / 0.14);
+        line.setAttribute('stroke-dasharray', Math.max(0, h - e).toFixed(1) + ' ' + (L * 2).toFixed(0)); line.setAttribute('stroke-dashoffset', (-e).toFixed(1));
+        dot.setAttribute('d', 'M' + this.dotR.map((q, n) => (p[0] + Math.cos(n / 22 * 6.2832) * r * q).toFixed(1) + ' ' + (p[1] + Math.sin(n / 22 * 6.2832) * r * q).toFixed(1)).join('L') + 'Z');
+      }
+      if (head !== a || tail !== b || (!ready && y > 24 && y < H)) ask();
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(step); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
   }
   // World: x to the right, y towards the viewer, h up. Contour data is [height, outline]
   build() {
@@ -59,15 +102,15 @@ class Peak {
     const now = performance.now(), dt = Math.min(0.1, (now - (this.last || now)) / 1000); this.last = now;
     const clamp = (v) => Math.max(0, Math.min(1, v)), io = (v) => { v = clamp(v); return v * v * v * (v * (v * 6 - 15) + 10); }, mix = (a, b, k) => a + (b - a) * k;
     // Timeline: a short drift, then gathering and climbing as one move
-    const still = this.mq.matches, run = this.run += dt; let t = run;
+    const still = this.mq.matches, run = this.run += dt * (this.rush ? 3.5 : 1), calm = 1 - clamp(scrollY / 70); let t = run;
     if (still) t = 99;
     this.kick *= Math.exp(-dt * 1.3); this.kx += (this.kick - this.kx) * (1 - Math.exp(-dt * 7));
-    const k = still ? 0 : this.kx, cam = io((t - 0.3) / 3.6);
+    const k = still ? 0 : this.kx * calm, cam = io((t - 0.3) / 3.6);
     // One clock for both: the point's climb (0 to 1) also decides when each contour locks in
     const C0 = 1.3, C1 = 4, ease = (v) => { v = clamp(v); return v * v * (3 - 2 * v); }, climb = ease((t - C0) / (C1 - C0));
     const when = (a) => { let lo = 0, hi = 1; for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; ease(m) < a ? lo = m : hi = m; } return C0 + (C1 - C0) * lo; };
     const x = cv.getContext('2d'), acc = this.accent, narrow = W < 760, S = narrow ? W / 640 : Math.min(W / 1440, H / 860, 1.25);
-    const idle = still ? 0 : Math.sin(run * 0.3) * 0.045;
+    const idle = still ? 0 : Math.sin(run * 0.3) * 0.045 * calm;
     const az = mix(-0.95 + Math.min(run, 6) * 0.05, idle, cam) + k * 0.35, el = mix(0.5, 0.27, cam) + Math.sin(cam * Math.PI) * 0.3, dist = mix(520, 1700, cam), foc = mix(narrow ? 620 : 800, 1700, cam) * S;
     const floor = narrow ? 330 + 128 * S : 88 + 376 * S, ox = W * 0.5 - (narrow ? 200 * S * cam : 0), oy0 = mix(H * 0.4, floor, cam), th = mix(150, 0, cam);
     const ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
@@ -125,7 +168,8 @@ class Peak {
       chalk(p, this.rj, 9, ink, 9999); } }
     const a = this.route[i0], b = this.route[Math.min(n - 1, i0 + 1)], fr = at - i0, foot = [mix(a[0], b[0], fr), mix(a[1], b[1], fr), mix(a[2], b[2], fr)];
     const bob = still ? 0 : Math.sin(run * 1.6) * 12, s = to(mix(-60, foot[0], land), mix(-160, foot[1], land), mix(215 + bob, foot[2], land)), pop = Math.sin(clamp((t - 4) / 0.5) * Math.PI) * 0.35, rad = (mix(9, 11, land) + 0) * s[2] * (1 + pop);
-    x.fillStyle = acc; x.beginPath(); this.dotR.forEach((q, i) => { const g = i / 22 * 6.2832; x.lineTo(s[0] + Math.cos(g) * rad * q, s[1] + Math.sin(g) * rad * q); }); x.closePath(); x.fill();
+    if (t >= END) this.tip = [s[0], s[1], rad];
+    if (!this.away) { x.fillStyle = acc; x.beginPath(); this.dotR.forEach((q, i) => { const g = i / 22 * 6.2832; x.lineTo(s[0] + Math.cos(g) * rad * q, s[1] + Math.sin(g) * rad * q); }); x.closePath(); x.fill(); }
   }
 }
 const cv = document.querySelector('.peak'); if (cv) new Peak(cv);

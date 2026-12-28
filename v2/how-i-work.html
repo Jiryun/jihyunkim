@@ -144,7 +144,7 @@ svg.hl path{stroke:#4b4a48}svg.hl path+path{stroke:#3d7dff}
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1600" height="1200"><feTurbulence baseFrequency=".12" numOctaves="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/></filter></svg>
 <main id="top">
-  <section class="container ho"><img class="ln ln-how" src="assets/img/hw-line.webp" width="1440" height="1040" alt="">
+  <section class="container ho"><svg class="ln ln-how draw" width="1440" height="1040" viewBox="0 0 1440 1040" aria-hidden="true"><mask id="dr-h" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="1040"><g fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M1433 123 1423 119 1409 114 1395 108 1381 103 1367 98 1353 94 1339 90 1325 86 1311 83 1297 79 1283 76 1269 74 1255 71 1241 68 1227 66 1213 65 1199 62 1185 60 1171 59 1157 59 1143 58 1129 57 1115 57 1101 57 1087 57 1073 58 1059 58 1045 59 1031 60 1017 61 1003 62 989 63 975 65 961 68 947 69 933 72 919 74 905 77 891 80 877 84 863 88 849 92 835 96 821 100 807 105 793 109 779 115 765 121 751 127 737 133 723 139 709 146 695 154 681 162 667 170 653 179 639 191 625 202 611 213 597 226 583 238 571 251 559 265 548 279 537 293 528 307 520 321 512 335 505 349 500 363 496 377 492 391 488 405 486 419 485 433 485 447 486 461 487 475 490 489 494 503 500 517 507 531 515 545 525 559 537 573 551 586 565 597 579 607 593 616 606 623 619 629 633 634 647 639 661 644 675 648 689 651 703 654 717 656 731 659 745 661 759 661 773 661 787 662 801 662 815 661 829 660 843 658 857 656 871 653 885 650 899 646 913 640 927 634 941 626 955 618 969 607 980 595 990 585 1002 573 1012 559 1020 545 1026 531 1030 517 1033 503 1035 489 1036 475 1036 461 1035 447 1034 433 1031 419 1027 405 1021 391 1014 377 1006 363 997 349 985 335 973 321 959 309 945 297 931 288 917 279 903 271 889 264 875 259 861 254 847 250 833 248 819 247 805 247 791 249 777 252 763 258 749 265 735 274 721 285 710 298 701 312 693 326 686 340 680 354 676 368 671 382 669 396 667 410 666 424 665 438 665 452 666 466 667 480 669 494 671 508 674 522 678 536 682 550 687 564 692 578 697 592 704 606 711 620 718 634 726 648 736 662 745 676 755 690 767 704 781 718 795 731 809 742 823 751 836 759 849 769 863 777 877 786 891 795 905 806 917 816 927 828 937 842 944 856 950 870 954 884 957 898 959 910 959 911"/><path pathLength="1" d="M888 847 899 861 910 875 921 889 931 903 940 917 950 931 960 945 971 937 982 923 992 909 1005 896 1019 887 1032 874 1046 866 1053 860"/></g></mask><image href="assets/img/hw-line.webp" width="1440" height="1040" mask="url(#dr-h)"/></svg>
     <h1>How I work</h1>
     <p>I set the goal and make the calls. A team of AI agents does the groundwork.</p>
     <p class="ho-s">Analyzing data, researching and specifying each case used to be mostly PM and data analyst work. Now I cover it with agents, and it has cut the time to launch.</p>
@@ -252,9 +252,9 @@ svg.hl path{stroke:#4b4a48}svg.hl path+path{stroke:#3d7dff}
   function r(v){return Math.round(v*10)/10}
   function arc(p,cx,cy,R,a0,a1){for(var i=0;i<=4;i++){var a=(a0+(a1-a0)*i/4)*Math.PI/180;p.push([cx+R*Math.cos(a),cy+R*Math.sin(a)])}}
     function arrow(w,h){var c=w/2;return [[[[c,3],[c,h-6]]],[[[c-12,h-17],[c,h-4],[c+12,h-17]]]]}
-  function tree(w,h){if(w<700)return [[[[w/2,3],[w/2,h-6]]],[[[w/2-12,h-17],[w/2,h-4],[w/2+12,h-17]]]];var g=parseFloat(getComputedStyle(org.querySelector('.grps')).columnGap),col=(w-2*g)/3,a=col/2,b=w-col/2,y=h/2,R=16,p=[[a,h]];arc(p,a+R,y+R,R,180,270);arc(p,b-R,y+R,R,270,360);p.push([b,h]);return [[[[w/2,3],[w/2,h-6]],p],[]]}
-  function add(el,shape){var s=document.createElementNS(NS,'svg');s.setAttribute('class','hl');s.setAttribute('aria-hidden','true');
-    s.setAttribute('filter','url(#ink)');var p=[0,1].map(function(){return s.appendChild(document.createElementNS(NS,'path'))});el.appendChild(s);items.push({s:s,p:p,f:shape,seed:items.length*1.9+.6})}
+  function tree(w,h){if(w<700)return [[[[w/2,3],[w/2,h-6]]],[[[w/2-12,h-17],[w/2,h-4],[w/2+12,h-17]]]];var g=parseFloat(getComputedStyle(org.querySelector('.grps')).columnGap),col=(w-2*g)/3,a=col/2,b=w-col/2,y=h/2,R=16,p=[[w/2,y]],q=[[w/2,y]];arc(p,a+R,y+R,R,270,180);p.push([a,h]);arc(q,b-R,y+R,R,270,360);q.push([b,h]);return [[[[w/2,3],[w/2,h-6]],p,q],[]]}
+  function add(el,shape){var s=document.createElementNS(NS,'svg');s.setAttribute('class','hl draw');s.setAttribute('aria-hidden','true');
+    s.setAttribute('filter','url(#ink)');var p=[0,1].map(function(){var q=s.appendChild(document.createElementNS(NS,'path'));q.setAttribute('pathLength','1');return q});el.appendChild(s);items.push({s:s,p:p,f:shape,seed:items.length*1.9+.6})}
   function build(){items.forEach(function(t,n){var b=t.s.getBoundingClientRect();if(!b.width||!b.height)return;var q=t.f(b.width,b.height);
     t.p.forEach(function(p,k){p.setAttribute('d',q[k].map(function(l,i){return line(l,t.seed+i*3+k,n%3)}).join(''))})})}
   org.querySelectorAll('.up').forEach(function(e){add(e,arrow)});
@@ -269,5 +269,6 @@ svg.hl path{stroke:#4b4a48}svg.hl path+path{stroke:#3d7dff}
 var io=new IntersectionObserver(function(e){var n=0;e.forEach(function(x){if(!x.isIntersecting)return;x.target.style.setProperty('--w',Math.min(n++,8)*.05+'s');x.target.classList.add('in');io.unobserve(x.target)})},{rootMargin:'0px 0px -8% 0px'});
 [].forEach.call(t.querySelectorAll('.thread li'),function(l){io.observe(l)})})();
 </script>
+<script src="assets/draw.js"></script>
 </body>
 </html>
