@@ -21,6 +21,8 @@ a:hover{color:#5c5c5c}
 .goalbox{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
 .stage2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .stage3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stage4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.proto{display:block;width:100%;height:940px;border:0;border-radius:20px;background:#f2f2f0}
 .stage5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 6%}
@@ -48,6 +50,8 @@ a:hover{color:#5c5c5c}
 .title-h{font-size:40px !important}
 .stage2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stage3{grid-template-columns:minmax(0,1fr)}
+.stage4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proto{height:min(940px,calc(216.4vw - 100px))}
 .stage5{grid-template-columns:repeat(2,minmax(0,1fr))}
 .two{grid-template-columns:minmax(0,1fr)}
 .homeg{grid-template-columns:minmax(0,1fr)}
@@ -281,39 +285,58 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #141414; letter-spacing: -0.01em"><span style="color: #5c5c5c">Goal:</span> a lively map that people browse for longer and come back to.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px; padding-top: 24px">
+      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">How the map home changed</h3>
+      <p style="margin: 0; color: #3d3d3d">Before I joined, the home map had no content at all. It showed only a few places, so people barely tapped or panned.</p>
+    </div>
+    <div class="stage3 stage-pad" style="background: #f2f2f0; border-radius: 20px; padding: 56px 5% 44px; box-sizing: border-box; gap: 36px 4%; justify-items: center; align-items: start">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
+        <img src="assets/img/km-log-mar25.webp" alt="The map home in March 2025: a detailed map with no Karrot content, above a sheet of ten category shortcuts" loading="lazy" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 240px"><span style="color: #141414; font-weight: 500">March 2025.</span> Before I joined. A few places on the map, and no content.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
+        <img src="assets/img/km-log-oct25.webp" alt="The map home in October 2025: a softer map with store news, coupon and review markers" loading="lazy" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 240px"><span style="color: #141414; font-weight: 500">October 2025.</span> The first Karrot content appears on the map, as a service layer.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
+        <img src="assets/img/km-log-jan26.webp" alt="The map home in January 2026: a larger map centred on the user’s home, with store news, posts and coupons around it" loading="lazy" style="width: 100%; max-width: 240px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 240px"><span style="color: #141414; font-weight: 500">January 2026.</span> The third version of the home, after the home experiments below.</p>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px; padding-top: 24px">
+      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">A quieter background map</h3>
+      <p style="margin: 0; color: #3d3d3d">When content went on the map in October 2025, we also redrew what sits behind it. Less detail and softer colours let people focus on the content.</p>
+    </div>
+    <div class="two" style="gap: 28px 20px">
+      <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+        <img src="assets/img/km-log-map-before.webp" alt="The old background map around Sinnonhyeon Station, with dense place labels, station exits and strong colours" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c"><span style="color: #141414; font-weight: 500">Before.</span> Station exits, building outlines and small streets, all in full detail.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px; min-width: 0">
+        <img src="assets/img/km-log-map-after.webp" alt="The new background map of the same area, with fewer labels and toned-down colours" loading="lazy" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 20px; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c"><span style="color: #141414; font-weight: 500">After.</span> The same area with less detail and toned-down colours.</p>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px; padding-top: 24px">
       <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Hypothesis 1: If more Karrot content lives on the map, more people will use it.</h3>
       <p style="margin: 0; color: #3d3d3d">I surfaced Karrot’s strongest location-based content first: business news and coupons, and Neighborhood Life posts with a location. Then content no ordinary map has: food alleys and themed streets that formed on their own, missing person alerts, and photo posts like snowy streets and winter snacks.</p>
     </div>
-    <div class="stage5 stage-pad" style="background: #f2f2f0; border-radius: 20px; padding: 56px 4% 44px; box-sizing: border-box; gap: 36px 3%; justify-items: center; align-items: start">
+    <iframe class="proto" src="map-prototype/index.html" title="Karrot Map interactive prototype" loading="lazy"></iframe>
+    <div class="stage4 stage-pad" style="background: #f2f2f0; border-radius: 20px; padding: 56px 4% 44px; box-sizing: border-box; gap: 36px 3%; justify-items: center; align-items: start">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-        <img src="assets/img/km-ux-store.webp" alt="A store selected on the map, with its news card and a 10% off coupon at the bottom, and a missing neighbour alert nearby" loading="lazy" style="width: 100%; max-width: 190px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 190px"><span style="color: #141414; font-weight: 500">Store news.</span> Tapping a store opens its latest news and offer, right on the map.</p>
+        <img src="assets/img/km-en-aoi-preview.webp" alt="Nonhyeon Food Alley outlined on the map, with a preview of tags, photos and a short description" loading="lazy" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 230px"><span style="color: #141414; font-weight: 500">Areas of interest.</span> Streets that formed on their own appear as areas, with the shops inside.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-        <img src="assets/img/km-ux-posts.webp" alt="Map with neighbours’ photos and short posts pinned where they happened, including winter scenes and a post about a lost cat" loading="lazy" style="width: 100%; max-width: 190px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 190px"><span style="color: #141414; font-weight: 500">Neighbours’ posts.</span> Photos and short posts, pinned where they happened.</p>
+        <img src="assets/img/km-en-aoi-detail.webp" alt="Nonhyeon Food Alley page with photos, a description, and coupons from the shops along it" loading="lazy" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 230px"><span style="color: #141414; font-weight: 500">Its own page.</span> Photos, a short story, and coupons from the shops along it.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-        <img src="assets/img/km-ux-single.webp" alt="A post opened as a card over the map: Waryong Park, with like and comment buttons" loading="lazy" style="width: 100%; max-width: 190px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 190px"><span style="color: #141414; font-weight: 500">One post at a time.</span> Tapping a pin opens the post as a card over the map.</p>
+        <img src="assets/img/km-ux-comments.webp" alt="Neighbours’ reactions sheet with comments and a text field, open over the map" loading="lazy" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 230px"><span style="color: #141414; font-weight: 500">Reactions in place.</span> Comments open in a sheet, so the map stays where it was.</p>
       </div>
       <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-        <img src="assets/img/km-ux-comments.webp" alt="Neighbours’ reactions sheet with comments and a text field, open over the map" loading="lazy" style="width: 100%; max-width: 190px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 190px"><span style="color: #141414; font-weight: 500">Reactions in place.</span> Comments open in a sheet, so the map stays where it was.</p>
-      </div>
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-        <img src="assets/img/km-ux-commented.webp" alt="The reactions sheet after posting, with the new comment highlighted at the top" loading="lazy" style="width: 100%; max-width: 190px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 190px"><span style="color: #141414; font-weight: 500">Posted.</span> A new comment is highlighted at the top, so it’s easy to find.</p>
-      </div>
-    </div>
-    <div class="stage2 stage-pad" style="background: #f2f2f0; border-radius: 20px; padding: 56px 12% 44px; box-sizing: border-box; gap: 36px 8%; justify-items: center; align-items: start">
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-        <img src="assets/img/km-en-aoi-preview.webp" alt="Nonhyeon Food Alley outlined on the map, with a preview of tags, photos and a short description" loading="lazy" style="width: 100%; max-width: 260px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 260px"><span style="color: #141414; font-weight: 500">Areas of interest.</span> Streets that formed on their own appear as areas, with the shops inside.</p>
-      </div>
-      <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
-        <img src="assets/img/km-en-aoi-detail.webp" alt="Nonhyeon Food Alley page with photos, a description, and coupons from the shops along it" loading="lazy" style="width: 100%; max-width: 260px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
-        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 260px"><span style="color: #141414; font-weight: 500">Its own page.</span> Photos, a short story, and coupons from the shops along it.</p>
+        <img src="assets/img/km-ux-commented.webp" alt="The reactions sheet after posting, with the new comment highlighted at the top" loading="lazy" style="width: 100%; max-width: 230px; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; display: block; border-radius: 18px; border: 1px solid rgba(0,0,0,0.06); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 16px 40px rgba(0,0,0,0.08); background: #ffffff">
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #5c5c5c; width: 100%; max-width: 230px"><span style="color: #141414; font-weight: 500">Posted.</span> A new comment is highlighted at the top, so it’s easy to find.</p>
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px">
