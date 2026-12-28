@@ -35,7 +35,7 @@ function make(tag, cls, to) { var e = document.createElementNS(NS, tag); if (cls
 /* a stretch of the line. map() gives its points, plan(y) says how far the point and the tail are */
 function Stretch(host, map, plan, opt) { this.host = host; this.map = map; this.plan = plan; this.opt = opt || {}; this.h = this.t = 0; this.svg = make('svg', 'trail', host); this.svg.setAttribute('aria-hidden', 'true'); this.line = make('path', 'run', this.svg); this.dot = make('path', 'pt', this.svg); }
 Stretch.prototype.build = function () {
-  this.svg.style.display = ''; var a = this.svg.getBoundingClientRect(), b = this.host.getBoundingClientRect(); this.W = a.width; this.x0 = b.left - a.left;
+  this.svg.style.display = ''; var a = this.svg.getBoundingClientRect(), b = this.host.getBoundingClientRect(), z = b.width / this.host.offsetWidth || 1; this.W = a.width / z; this.x0 = (b.left - a.left) / z;
   var self = this, parts = this.map.call(this, function (e) { var q = box(e, self.host); q.x += self.x0; q.r += self.x0; return q; });
   this.on = !!parts; if (!parts) { this.svg.style.display = 'none'; return; }
   this.P = []; this.mark = []; var P = this.P; parts.forEach(function (q) { P.push.apply(P, curve(q)); this.mark.push(P.length - 1); }, this);
@@ -74,8 +74,10 @@ Split.prototype.set = function (u, v, r) {
 /* time to parts: each part has its own length in ms, with a soft start and stop over the whole trip */
 function trip(ms, W) { var T = W.reduce(function (a, b) { return a + b; }), x = soft(lim(ms / T, 0, 1)) * T, i = 0; while (i < W.length && x >= W[i]) { x -= W[i]; i++; } return i < W.length ? i + x / W[i] : i; }
 
-/* a grey drawing already on the page: its stroke order, scaled to where it sits */
-function traced(svg, host) { var r = svg.getBoundingClientRect(), h = host.getBoundingClientRect(), k = r.width / svg.viewBox.baseVal.width, x = r.left - h.left, y = r.top - h.top; var n = $('mask path', svg).getAttribute('d').slice(1).split(' ').map(Number), o = []; for (var i = 0; i < n.length; i += 2) o.push([x + n[i] * k, y + n[i + 1] * k]); return o; }
+/* a grey drawing already on the page: its stroke order, scaled to where it sits. The section may be scaled down by its
+   scroll motion at the moment we measure, so sizes are read back at 100% */
+function innerW() { return parseFloat(getComputedStyle($('.trail', ag)).width); }
+function traced(svg, host) { var r = svg.getBoundingClientRect(), t = $('.trail', host).getBoundingClientRect(), z = t.width / innerW(), k = r.width / z / svg.viewBox.baseVal.width, x = (r.left - t.left) / z, y = (r.top - t.top) / z; var n = $('mask path', svg).getAttribute('d').slice(1).split(' ').map(Number), o = []; for (var i = 0; i < n.length; i += 2) o.push([x + n[i] * k, y + n[i + 1] * k]); return o; }
 function reveal(svg, f) { all('mask path', svg).forEach(function (p) { p.style.strokeDasharray = '1 2'; p.style.strokeDashoffset = f <= 0 ? 1.04 : 1 - Math.min(1, f); }); }
 
 var me = $('.me'), hold = $('.hold'), say = $('.say'), room = $('.room'), pick = $('.pick'), lnW = $('.ln-work'), ag = $('#agents'), steps = all('.step'), job = $('#path'), way = $('.way'), cta = $('.cta'), H = innerHeight, D = {}, line = [];
