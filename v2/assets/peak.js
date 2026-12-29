@@ -140,7 +140,7 @@ class Peak {
     };
     x.globalAlpha = 1;
     for (const r of this.rings) {
-      const hk = r.h / this.top, tone = 105 + 145 * Math.pow(hk, 0.8), lock = r.lock ?? (r.lock = when(r.at)) ;
+      const hk = r.h / this.top, tone = 58 + 192 * Math.pow(hk, 1.1), lock = r.lock ?? (r.lock = when(r.at)) ;
       const solid = io((t - lock + 0.35) / 0.6);
       if (solid > 0.01) { x.fillStyle = '#0b0b0b'; x.globalAlpha = solid; for (let q = 3; q >= 0; q--) { x.beginPath(); r.all.forEach((v, i) => { if (i % 2) return; const a = to(v[0], v[1], r.h - q * 5); i ? x.lineTo(a[0], a[1]) : x.moveTo(a[0], a[1]); }); x.closePath(); x.fill(); } x.globalAlpha = 1; }
       for (const b of r.bits) {
@@ -153,19 +153,19 @@ class Peak {
           pts[i] = to(sx * g + v[0] * e, sy * g + v[1] * e, sh * g + r.h * e);
         }
         const mid = pts[pts.length >> 1], far = Math.round(mix(225, 70, clamp((mid[3] - 500) / 1900))), seen = mix(clamp((mid[3] - 90) / 260), 1, e), c = Math.round(11 + (mix(far, tone, e) - 11) * seen);
-        chalk(pts, b.jit, mix(8.5, 3.2 + hk * 2.6, e), 'rgb(' + c + ',' + c + ',' + c + ')');
+        chalk(pts, b.jit, mix(8.5, 2.4 + hk * 2.4, e), 'rgb(' + c + ',' + c + ',' + c + ')');
       }
     }
     x.globalAlpha = 1;
     // keep the headline readable while pieces drift behind it
     const text = cv.parentElement.querySelector('h1').parentElement.offsetTop;
-    { const g = x.createLinearGradient(0, text - 130, 0, text + 50), a = Math.max(0.72 * (1 - cam), 0.8 * grow); g.addColorStop(0, 'rgba(11,11,11,0)'); g.addColorStop(1, 'rgba(11,11,11,' + a + ')'); x.fillStyle = g; x.fillRect(0, text - 130, W, H); }
+    { const g = x.createLinearGradient(0, text - 130, 0, text + 50), a = Math.max(0.72 * (1 - cam), 0.94 * grow); g.addColorStop(0, 'rgba(11,11,11,0)'); g.addColorStop(1, 'rgba(11,11,11,' + a + ')'); x.fillStyle = g; x.fillRect(0, text - 130, W, H); }
     // The orange point: there from the start, it finds the foot of the mountain, then climbs
     const n = this.route.length, at = climb * (n - 1), i0 = Math.floor(at), land = io((t - 0.2) / 1.2);
     if (climb > 0.004) { const p = this.route.slice(0, i0 + 1).map((v) => to(v[0], v[1], v[2])); if (p.length > 1) {
       // the route fades out just above the headline once the view has moved in
       let ink = acc; if (grow > 0 && /^#[0-9a-f]{6}$/i.test(acc)) { const hex = Math.round(255 * (1 - clamp(grow * 2.5))).toString(16).padStart(2, '0'); ink = x.createLinearGradient(0, text - 95, 0, text + 12); ink.addColorStop(0, acc); ink.addColorStop(1, acc + hex); }
-      chalk(p, this.rj, 9, ink, 9999); } }
+      chalk(p, this.rj, 7.5, ink, 9999); } }
     const a = this.route[i0], b = this.route[Math.min(n - 1, i0 + 1)], fr = at - i0, foot = [mix(a[0], b[0], fr), mix(a[1], b[1], fr), mix(a[2], b[2], fr)];
     const bob = still ? 0 : Math.sin(run * 1.6) * 12, s = to(mix(-60, foot[0], land), mix(-160, foot[1], land), mix(215 + bob, foot[2], land)), pop = Math.sin(clamp((t - 4) / 0.5) * Math.PI) * 0.35, rad = (mix(9, 11, land) + 0) * s[2] * (1 + pop);
     if (t >= END) this.tip = [s[0], s[1], rad];

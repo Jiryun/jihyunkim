@@ -147,6 +147,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .topbar{--nav-side:40px;--nav-max:1120px}
 @media (max-width:860px){.topbar{--nav-side:12px}}
 .hv-g{background:#0b0b0b}
+.role{margin-left:10px;font-weight:400;letter-spacing:0;color:#a6a6a6}@media (max-width:860px){.role{display:none}}
+.topbar .cap nav a,.topbar .cap>.mail{position:relative}.topbar .cap nav a::after,.topbar .cap>.mail::after{content:"";position:absolute;inset:-5px 0}
+/* Same roles as Home: title 40, result 56, heading 20, lead 17, body 15, label 14. One distance between sections */
+:root{--fs-title:clamp(28px,2.8vw,40px);--fs-proof:clamp(40px,3.9vw,56px);--g-sec:clamp(88px,9.6vw,144px)}
+.ho p{font-size:clamp(18px,1.4vw,20px)}
+.ho{gap:16px}
+.nx-title{font-size:20px;line-height:1.3;letter-spacing:-.012em;padding:28px 28px 0}
+.was{color:#85858a}
+@media (max-width:860px){.ho h1,.title-h{font-size:36px!important}.ho p{font-size:18px}.nx-title{padding:24px 24px 0}}
 </style>
 <link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
@@ -179,7 +188,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </nav>
 
-  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim<span class="role">Product designer</span></a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
   <div class="hv hv-map"><img src="assets/m/b15f78929972.webp" alt="Karrot Map around home, with store news, coupons, local posts and food streets pinned on the map" width="3840" height="1280"></div>
 
@@ -206,34 +215,34 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 15px; color: #a6a6a6">Key metric</span>
         <span style="font-size: 17px; font-weight: 500">Daily map active users</span>
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums; padding-top: 6px">+257%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em; padding-top: 6px">+257%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6; font-variant-numeric: tabular-nums">61K → 218K people a day taking an action in the tab</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 15px; color: #a6a6a6">Key metric</span>
         <span style="font-size: 17px; font-weight: 500">Daily search execution users</span>
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums; padding-top: 6px">+69%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em; padding-top: 6px">+69%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6; font-variant-numeric: tabular-nums">25,462 → 43,056 people a day searching in the tab</span>
       </div>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 120px; display: flex; flex-direction: column; gap: 64px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 64px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="context" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Context</h2>
+      <h2 id="context" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Context</h2>
       <p style="margin: 0; color: #d2d2d2">Karrot started as a second-hand marketplace and grew into many local services. In late 2024, its third tab became the Neighborhood Map, built on Karrot’s own map. As a late entrant to maps, it needed a clear identity. So the goal for 2025 was simple: give people a compelling reason to visit the tab.</p>
       <p style="margin: 0; color: #d2d2d2">Every project on this page served that goal, and was judged by the same two key metrics.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="my-role" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">My role</h2>
+      <h2 id="my-role" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">My role</h2>
       <p style="margin: 0; color: #d2d2d2">I was the project lead (DRI) for seven months. I set the UI direction for the map and owned project management, specs and policy, work across teams, commissioning user research, design, data analysis and deciding what came next. I also managed a mid-level designer and a PM intern.</p>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Strategy</span>
-      <h2 id="strategy" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Not another navigation map</h2>
+      <h2 id="strategy" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Not another navigation map</h2>
       <p style="margin: 0; color: #d2d2d2">Map-first apps like Google Maps and Naver Map digitise the paper map. They answer “Where am I?” and “How do I get there?” with routes, distances and real-time transit. A late entrant would never win that game, so I looked at what Karrot Map could digitise instead.</p>
     </div>
     <div class="two" style="gap: 20px">
@@ -270,21 +279,21 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <div class="jobs">
       <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">01</span>
-        <span style="font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Explore</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Explore</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #d2d2d2">Browse what’s happening nearby, with no particular destination.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #d2d2d2; padding-top: 12px; border-top: 1px solid #3a3a3a"><span style="color: #a6a6a6">Goal:</span> longer sessions and repeat visits.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500">Moves daily map active users</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">02</span>
-        <span style="font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Find fast</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Find fast</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #d2d2d2">Look up a place or service and act on it: call, chat, book or visit.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #d2d2d2; padding-top: 12px; border-top: 1px solid #3a3a3a"><span style="color: #a6a6a6">Goal:</span> find what you need quickly and complete the action.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500">Moves daily search execution users</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">03</span>
-        <span style="font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Start from home</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Start from home</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #d2d2d2">Centre the map on where people live, so what they see is truly local.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #d2d2d2; padding-top: 12px; border-top: 1px solid #3a3a3a"><span style="color: #a6a6a6">Goal:</span> get people to register their home.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500">Supports exploring around home</p>
@@ -292,14 +301,14 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">01 · Explore</span>
-      <h2 id="explore" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Give the map something to discover</h2>
+      <h2 id="explore" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Give the map something to discover</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #f5f5f5; letter-spacing: -0.01em"><span style="color: #a6a6a6">Goal:</span> a lively map that people browse for longer and come back to.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">How the map home changed</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">How the map home changed</h3>
       <p style="margin: 0; color: #d2d2d2">Before I joined, the home map had no content at all. It showed only a few places, so people barely tapped or panned.</p>
     </div>
     <div class="stage3 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 44px; box-sizing: border-box; gap: 36px 4%; justify-items: center; align-items: start">
@@ -317,7 +326,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">A quieter background map</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">A quieter background map</h3>
       <p style="margin: 0; color: #d2d2d2">When content went on the map in October 2025, we also redrew what sits behind it. Less detail and softer colours let people focus on the content.</p>
     </div>
     <div class="two" style="gap: 28px 20px">
@@ -331,10 +340,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Hypothesis 1: If more Karrot content lives on the map, more people will use it.</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Hypothesis 1: If more Karrot content lives on the map, more people will use it.</h3>
       <p style="margin: 0; color: #d2d2d2">I surfaced Karrot’s strongest location-based content first: business news and coupons, and Neighborhood Life posts with a location. Then content no ordinary map has: food alleys and themed streets that formed on their own, missing person alerts, and photo posts like snowy streets and winter snacks.</p>
     </div>
-    <h3 style="margin: 0; padding-top: 24px; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Try prototype</h3>
+    <h3 style="margin: 0; padding-top: 24px; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Try prototype</h3>
     <iframe class="proto" src="../map-prototype/index.html#dark" title="Karrot Map interactive prototype" loading="lazy"></iframe>
     <div class="stage4 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 4% 44px; box-sizing: border-box; gap: 36px 3%; justify-items: center; align-items: start">
       <div style="display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0">
@@ -355,14 +364,14 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px">
-      <span class="bignum" style="font-size: 44px; line-height: 1.05; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">1,600 → 180,000</span>
+      <span class="bignum" style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em"><span class="was">1,600 →</span> 180,000</span>
       <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">daily users interacting with the map.</span>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <p style="margin: 0; color: #d2d2d2">But user interviews told a different story. People still didn’t see Karrot Map as a neighbourhood map full of things to explore. So the next test went after the structure of the home screen itself.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Hypothesis 2: If the home puts the map first, people will see it as a content map and explore more.</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Hypothesis 2: If the home puts the map first, people will see it as a content map and explore more.</h3>
       <p style="margin: 0; color: #d2d2d2"><span style="color: #f5f5f5; font-weight: 500">Experiment 1.</span> I gave the map more of the screen and added chips at the top, so people could filter content while browsing. Search moved into the sheet below.</p>
     </div>
     <div class="stage2 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 12% 44px; box-sizing: border-box; gap: 36px 8%; justify-items: center; align-items: start">
@@ -420,15 +429,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">02 · Find fast</span>
-      <h2 id="find" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Previews that answer the question</h2>
+      <h2 id="find" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Previews that answer the question</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #f5f5f5; letter-spacing: -0.01em"><span style="color: #a6a6a6">Goal:</span> help people find what they need quickly, and act on it.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 20px; max-width: 680px; padding-top: 8px">
       <p style="margin: 0; color: #d2d2d2">The place preview, shown when you tap a pin and in search results, was designed when the map had little data. It led with a small image and the owner’s description, and relied on action buttons to convert. By June 2025, almost nobody tapped those buttons, on the map or in search.</p>
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Hypothesis: If previews show richer information like benefits, review counts and photos, more people will open them and visit the business page.</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Hypothesis: If previews show richer information like benefits, review counts and photos, more people will open them and visit the business page.</h3>
     </div>
     <div class="two stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 48px 5% 44px; box-sizing: border-box; gap: 40px 6%; align-items: start">
       <div style="display: flex; flex-direction: column; gap: 20px; min-width: 0; width: 100%">
@@ -534,7 +543,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Search results from the Korean app, shown in English.</p>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 32px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Results</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Results</h3>
     </div>
     <div style="display: flex; flex-direction: column; gap: 36px">
       <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
@@ -552,10 +561,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <div class="mx" style="padding-top: 20px; padding-bottom: 20px; border-top: 1px solid #2e2e2e; border-bottom: 1px solid #2e2e2e; align-items: baseline; margin-top: 8px; max-width: 760px"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -.014em; font-variant-numeric: tabular-nums">+22.7%</span><span style="color: #d2d2d2">Searches went up rather than down. Searches per user rose from 3.3 to 4.0: people found what they needed in the preview faster, and came back to search again. &nbsp;<span style="display: inline-block; font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 999px; border: 1px solid #4a4a4a; color: #d2d2d2; font-weight: 500; white-space: nowrap">Guardrail</span></span></div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">03 · Start from home</span>
-      <h2 id="home" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Getting people to set their home</h2>
+      <h2 id="home" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Getting people to set their home</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #f5f5f5; letter-spacing: -0.01em"><span style="color: #a6a6a6">Goal:</span> get 80% of people shown an estimated location to register their home.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 8px">
@@ -604,66 +613,66 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="results" style="padding-top: 8px">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">10.5%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">10.5%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 1.3%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">of daily users had registered a home, two weeks after the test.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">26%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">26%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 10.5%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">four months after Treatment 3 rolled out.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">847k</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">847k</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">homes registered</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">in total by January 2026.</span>
       </div>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 40px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Results</span>
-      <h2 id="results" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Where the tab landed</h2>
+      <h2 id="results" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Where the tab landed</h2>
       <p style="margin: 0; color: #d2d2d2">The combined result of the work above, as of January 2026.</p>
     </div>
     <div class="results" style="row-gap: 48px">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">218K</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">218K</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 61K · +257%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">daily map active users, people who took an action in the tab. Key metric.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">43,056</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">43,056</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 25,462 · +69%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">daily search execution users. Key metric.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">71.8%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">71.8%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 19.4%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">of the tab’s active users took an action there.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">35.3%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">35.3%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 11.3%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">day-7 retention for people who visit the map tab.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">394.3k</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">394.3k</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 6.49k · +5,975%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">daily clicks on map content.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">59.7%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">59.7%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">click rate</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">among daily users of map content.</span>
       </div>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 28px; padding-bottom: 152px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px; padding-bottom: var(--g-sec)">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="learned" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">What I learned</h2>
+      <h2 id="learned" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">What I learned</h2>
     </div>
     <div class="learn">
       <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 17px; font-weight: 600">Decide what it is before designing it.</span><p style="margin: 0; color: #d2d2d2">Naming what Karrot Map was for, and what it wasn’t, made every later choice easier to judge.</p></div>
@@ -675,7 +684,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 
   <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
-      <h2 id="more-work" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">More work</h2>
+      <h2 id="more-work" style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">More work</h2>
       <a href="index.html#work" style="text-decoration: none; font-size: 15px">All work</a>
     </div>
     <div class="nx-grid">
@@ -694,7 +703,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
+  <footer class="wrap" style="padding-top: 24px; padding-bottom: 28px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 14px">
     <span style="font-weight: 600">Jihyun Kim</span>
     <div style="display: flex; gap: 28px; flex-wrap: wrap">
       <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">lalala9216@gmail.com</a>

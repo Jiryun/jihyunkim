@@ -157,10 +157,10 @@ var tail = add(new Stretch(job, function (at) {
 }));
 /* and comes back for the reader: round the words and into the two buttons */
 var bow = add(new Stretch(cta, function (at) {
-  var W = this.W, c = $('h2', cta), hx = at(c), r = document.createRange(); r.selectNodeContents(c); var tw = Math.min(hx.w, r.getBoundingClientRect().width), cx = W / 2, by = at($('.cta-b')).y, wide = W > 860, rx = Math.min(W - 14, cx + tw / 2 + 76), e = [cx, by - 50], q;
+  var W = this.W, c = $('h2', cta), hx = at(c), r = document.createRange(); r.selectNodeContents(c); var tw = Math.min(hx.w, r.getBoundingClientRect().width), cx = W / 2, by = at($('.cta-b')).y, wide = W > 860, rx = Math.min(W - 14, cx + tw / 2 + 76), e = [cx, by - 36], q;
   /* a wide arc over the title on large screens, down the side on small ones */
   q = wide ? [[-40, hx.y - 30], [cx - tw * .62, hx.y - 92], [cx - tw * .2, hx.y - 74], [cx + tw * .2, hx.y - 82], [rx - 62, hx.y - 52]] : [[W + 40, hx.y - 60], [W - 30, hx.y - 46], [W - 14, hx.y - 10]];
-  q.push([rx, hx.my], [rx - (wide ? 70 : 14), hx.b + 20], [cx + tw * .2, hx.b + 27], [cx + 22, hx.b + 30], [cx, hx.b + 44], e); this.e = e; return [q];
+  q.push([rx, hx.my], [rx - (wide ? 70 : 14), hx.b + 12], [cx + tw * .2, hx.b + 17], [cx + 18, hx.b + 19], [cx, hx.b + 29], e); this.e = e; return [q];
 }, function (y) {
   /* once the buttons are open the line has done its job: they pull it in, and it stays gone */
   if (this.done) { var k = lim((performance.now() - this.done - 1000) / 680, 0, 1); return [this.L, this.from + (this.L - this.from) * k * k * (3 - 2 * k)]; }

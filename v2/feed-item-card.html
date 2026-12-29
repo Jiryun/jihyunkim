@@ -112,6 +112,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
 @media (max-width:860px){.topbar{--nav-side:12px}}
 .hv-g{background:#0b0b0b}
 .hv-fc i{border-radius:clamp(14px,1.4vw,24px)}
+.role{margin-left:10px;font-weight:400;letter-spacing:0;color:#a6a6a6}@media (max-width:860px){.role{display:none}}
+.topbar .cap nav a,.topbar .cap>.mail{position:relative}.topbar .cap nav a::after,.topbar .cap>.mail::after{content:"";position:absolute;inset:-5px 0}
+/* Same roles as Home: title 40, result 56, heading 20, lead 17, body 15, label 14. One distance between sections */
+:root{--fs-title:clamp(28px,2.8vw,40px);--fs-proof:clamp(40px,3.9vw,56px);--g-sec:clamp(88px,9.6vw,144px)}
+.ho p{font-size:clamp(18px,1.4vw,20px)}
+.ho{gap:16px}
+.nx-title{font-size:20px;line-height:1.3;letter-spacing:-.012em;padding:28px 28px 0}
+.was{color:#85858a}
+@media (max-width:860px){.ho h1,.title-h{font-size:36px!important}.ho p{font-size:18px}.nx-title{padding:24px 24px 0}}
 </style>
 <link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
@@ -142,7 +151,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </nav>
 
-  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim<span class="role">Product designer</span></a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
   <div class="hv hv-g hv-fc" role="img" aria-label="Three Feed Item Cards on one layout: second-hand, used cars and jobs"><i style="background-image:url(assets/img/fic-hero-v3.webp);background-position:71.73% 5.02%"></i><i style="background-image:url(assets/img/fic-hero-v3.webp);background-position:71.73% 49.41%"></i><i style="background-image:url(assets/img/fic-hero-v3.webp);background-position:71.73% 93.79%"></i></div>
 
@@ -160,13 +169,13 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 120px; display: flex; flex-direction: column; gap: 64px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 64px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="problem" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Problem</h2>
+      <h2 id="problem" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Problem</h2>
       <p style="margin: 0; color: #d2d2d2">The home feed was run by a backend-focused team, so each product team built its own feed list. The lists looked alike, but there were more than five versions, each fed by a different data provider. Even a small UI change took about three weeks.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="my-role" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">My role</h2>
+      <h2 id="my-role" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">My role</h2>
       <p style="margin: 0; color: #d2d2d2">I led the project, did all of the design, and wrote most of the spec with the engineers.</p>
     </div>
   </section>
@@ -180,10 +189,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </figure>
   </div>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Approach 1</span>
-      <h2 id="layers" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">One card, four layers</h2>
+      <h2 id="layers" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">One card, four layers</h2>
       <p style="margin: 0; color: #d2d2d2">The app ships a set of ready-made layouts, and the server picks which one to show. A card is built from sections, fixed areas that can’t be removed or reordered. Sections hold components, the smallest units. Each component has properties, set with engineers.</p>
     </div>
     <div class="tree-pad" style="background: #1a1a1a; border-radius: 20px; padding: 64px 12%; box-sizing: border-box">
@@ -208,10 +217,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </figure>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Approach 2</span>
-      <h2 id="flexibility" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Locked where it matters, open where it helps</h2>
+      <h2 id="flexibility" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Locked where it matters, open where it helps</h2>
       <p style="margin: 0; color: #d2d2d2">Big layout changes are locked. Small ones, like thumbnail size or whether body text shows, are open, so teams can run controlled tests without breaking the feed. That made the home feed experiments on used cars, property and store news possible.</p>
     </div>
     <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
@@ -220,45 +229,45 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </figure>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Foundation</span>
-      <h2 id="design-system" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">The design system underneath</h2>
+      <h2 id="design-system" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">The design system underneath</h2>
       <p style="margin: 0; color: #d2d2d2">Two years earlier, I joined Karrot’s design system team. With two frontend engineers and two designers, we built the foundations, such as typography and colour tokens, then components and templates such as buttons, navigation and error pages, with guidelines for each. I wrote most of the guidelines and built over half of the components and templates. This work became SEED, Karrot’s design system.</p>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 40px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="results" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Results</h2>
+      <h2 id="results" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Results</h2>
     </div>
     <div class="results" style="padding-top: 28px; border-top: 1px solid #2e2e2e">
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">3 weeks → 3 days</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em"><span class="was">3 weeks →</span> 3 days</span>
         <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">to roll out a feed change, 80% faster.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">100%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">100%</span>
         <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">adoption of design system foundations and icons.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">90%+</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">90%+</span>
         <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">adoption of components, mainly buttons and navigation.</span>
       </div>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; padding-bottom: 152px; display: flex; flex-direction: column; gap: 14px">
+  <section class="wrap" style="padding-top: var(--g-sec); padding-bottom: var(--g-sec); display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Takeaway</span>
-      <h2 id="takeaway" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">The thread</h2>
+      <h2 id="takeaway" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">The thread</h2>
       <p style="margin: 0; color: #d2d2d2">A design system in 2022, then a server-driven feed in 2024. Each one let teams ship faster with fewer design bottlenecks.</p>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
-      <h2 id="more-work" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">More work</h2>
+      <h2 id="more-work" style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">More work</h2>
       <a href="index.html#work" style="text-decoration: none; font-size: 15px">All work</a>
     </div>
     <div class="nx-grid">
@@ -277,7 +286,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
+  <footer class="wrap" style="padding-top: 24px; padding-bottom: 28px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 14px">
     <span style="font-weight: 600">Jihyun Kim</span>
     <div style="display: flex; gap: 28px; flex-wrap: wrap">
       <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">lalala9216@gmail.com</a>

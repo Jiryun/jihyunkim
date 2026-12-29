@@ -127,6 +127,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .topbar{--nav-side:40px;--nav-max:1120px}
 @media (max-width:860px){.topbar{--nav-side:12px}}
 .hv-g{background:#0b0b0b}
+.role{margin-left:10px;font-weight:400;letter-spacing:0;color:#a6a6a6}@media (max-width:860px){.role{display:none}}
+.topbar .cap nav a,.topbar .cap>.mail{position:relative}.topbar .cap nav a::after,.topbar .cap>.mail::after{content:"";position:absolute;inset:-5px 0}
+/* Same roles as Home: title 40, result 56, heading 20, lead 17, body 15, label 14. One distance between sections */
+:root{--fs-title:clamp(28px,2.8vw,40px);--fs-proof:clamp(40px,3.9vw,56px);--g-sec:clamp(88px,9.6vw,144px)}
+.ho p{font-size:clamp(18px,1.4vw,20px)}
+.ho{gap:16px}
+.nx-title{font-size:20px;line-height:1.3;letter-spacing:-.012em;padding:28px 28px 0}
+.was{color:#85858a}
+@media (max-width:860px){.ho h1,.title-h{font-size:36px!important}.ho p{font-size:18px}.nx-title{padding:24px 24px 0}}
 </style>
 <link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
@@ -165,7 +174,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </nav>
 
-  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim<span class="role">Product designer</span></a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
   <div class="hv hv-g hv-ph"><img src="assets/img/bn-fr-home-first.webp" alt="Home feed with a card that tells the seller their item sold"><img src="prototype/screens/b-checkout.webp" alt="Checkout with itemized price details"><img src="prototype/screens/b-listing.webp" alt="Listing page with shipping available"><img src="prototype/screens/b-guide.webp" alt="How Buy now works, step by step"><img src="assets/img/bn-final-size.webp" alt="Choosing a package size"></div>
 
@@ -187,17 +196,17 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <p>As the sole designer, I reframed the product opportunity, defined the MVP strategy and policies, and partnered directly with engineering to launch an end-to-end commerce experience across Canada in six weeks—using AI to extend our small team’s capabilities.</p>
   </section>
 
-  <section class="wrap" style="padding-top: 120px; display: flex; flex-direction: column; gap: 64px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 64px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="context" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Context</h2>
+      <h2 id="context" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Context</h2>
       <p style="margin: 0; color: #d2d2d2">Karrot in Canada was a meetup-only marketplace. Few monthly users traded, most trades were for low-priced items, and every trade was limited to how far people would travel to meet.</p>
       <p style="margin: 0; color: #d2d2d2">Shipping had already worked for Karrot in Korea, where completed Buy now trades grew many times over in under six months. In Canada, no major peer-to-peer app had shipping and payment built in, yet people in Karrot chats were already working out delivery on their own.</p>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 40px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="goal" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Goal</h2>
+      <h2 id="goal" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Goal</h2>
       <p style="margin: 0; color: #d2d2d2">I wrote the MVP PRD around one test: grow listings that can ship, and see whether trades grow with them.</p>
     </div>
     <div style="display: flex; flex-direction: column">
@@ -224,9 +233,9 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 40px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="how-i-worked" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">How I worked</h2>
+      <h2 id="how-i-worked" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">How I worked</h2>
       <p style="margin: 0; color: #d2d2d2">The team was the CEO, a backend engineer and me, with no PM or data analyst. I used Claude to cover much of that ground, before launch and after it. I set the questions and made the calls.</p>
     </div>
     <div class="tl">
@@ -253,10 +262,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Approach</span>
-      <h2 id="approach" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">The journey before the screens</h2>
+      <h2 id="approach" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">The journey before the screens</h2>
       <p style="margin: 0; color: #d2d2d2">Before designing screens, I mapped one order from end to end for both sides: what each person does, where the money sits, and which rule applies at each step.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 6px; max-width: 680px; padding-top: 24px">
@@ -306,9 +315,9 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 40px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="key-decisions" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Key decisions</h2>
+      <h2 id="key-decisions" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Key decisions</h2>
       <p style="margin: 0; color: #d2d2d2">Every v1 choice had to fit four real-world limits: our partners, the business bet, cost and the law. The pattern: take the option that ships fastest and keeps the money safe, and move risky or costly parts to later.</p>
     </div>
     <div style="display: flex; flex-direction: column">
@@ -353,14 +362,14 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-bottom: 12px">
       <span style="font-size: 15px; color: #a6a6a6">Solution</span>
-      <h2 id="solution" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">The first version</h2>
+      <h2 id="solution" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">The first version</h2>
       <p style="margin: 0; color: #d2d2d2">What shipped on September 16, for both sides of an order.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px; padding-top: 0px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Buyers: one tap to buy, 48 hours to check</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Buyers: one tap to buy, 48 hours to check</h3>
       <p style="margin: 0; font-size: 16px; color: #d2d2d2">Buy now sits on the listing with every fee explained before checkout. Checkout shows an itemized total on one page, the order page tracks the item to the door, and the buyer has 48 hours after delivery to confirm it or report a problem.</p>
     </div>
     <div class="stage4 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; gap: 40px 3%; justify-items: center; align-items: start">
@@ -382,7 +391,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Sellers, part 1: shipping setup, with an LLM doing the hard part</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Sellers, part 1: shipping setup, with an LLM doing the hard part</h3>
       <p style="margin: 0; font-size: 16px; color: #d2d2d2">Turning on shipping needs only a package size and a sender address. An LLM reads the listing and recommends the size, so the seller confirms it and adds an address once.</p>
     </div>
     <div class="stage4 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; gap: 40px 3%; justify-items: center; align-items: start">
@@ -404,7 +413,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Sellers, part 2: after the sale, every next step spelled out</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Sellers, part 2: after the sale, every next step spelled out</h3>
       <p style="margin: 0; font-size: 16px; color: #d2d2d2">Once an item is paid, a system message in chat and the order page lead the seller from packing to payout. If the buyer reports a problem, it goes to the seller first, and the payout waits until it’s resolved.</p>
     </div>
     <div class="stage4 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; gap: 40px 3%; justify-items: center; align-items: start">
@@ -427,18 +436,18 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="prototype" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Try the prototype</h2>
+      <h2 id="prototype" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Try the prototype</h2>
       <p style="margin: 0; color: #d2d2d2">Tap through the final screens as a buyer or a seller.</p>
     </div>
     <iframe class="proto" src="prototype/index.html" title="Buy now interactive prototype" loading="lazy"></iframe>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 32px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 32px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Deep dive</span>
-      <h2 id="package-size" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Package size, with less to think about</h2>
+      <h2 id="package-size" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Package size, with less to think about</h2>
       <p style="margin: 0; color: #d2d2d2">Choosing a package size was the step most likely to stop a seller. The buyer’s shipping cost depends on it. And unlike the US Postal Service, Canada Post gives out no free standard boxes, so Canadians reuse delivery boxes or pick one up at a grocery or liquor store.</p>
       <p style="margin: 0; color: #d2d2d2">I studied how retail apps explain fit and how marketplaces describe box sizes, then went through rounds of drafts and tests. Each round asked less of the seller.</p>
     </div>
@@ -471,36 +480,36 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 40px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 40px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Results</span>
-      <h2 id="results" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Six weeks after launch</h2>
+      <h2 id="results" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Six weeks after launch</h2>
       <p style="margin: 0; color: #d2d2d2">Orders grew, but three other things said more about where Buy now stood: how many listings could ship, what people bought, and how many orders were cancelled.</p>
     </div>
     <div class="results" style="padding-top: 28px; border-top: 1px solid #2e2e2e">
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 15px; color: #a6a6a6">Supply</span>
-          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em">4 in 5</span>
+          <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">4 in 5</span>
           <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">shipping setups were finished once a seller opened them. But sellers had to turn shipping on listing by listing, and most didn’t.</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 15px; color: #a6a6a6">What sells</span>
-          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em">2×</span>
+          <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">2×</span>
           <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">the median item price, compared with a single-item meetup sale. Most orders were electronics, women’s fashion, and games and hobbies.</span>
         </div>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <span style="font-size: 15px; color: #a6a6a6">Cancellations</span>
-          <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em">~1 in 3</span>
+          <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">~1 in 3</span>
           <span style="font-size: 16px; line-height: 1.5; color: #a6a6a6">orders were cancelled. Most cancellations came from the seller side, not the buyer.</span>
         </div>
     </div>
     <p style="margin: 0; max-width: 680px; color: #d2d2d2">The three pointed to the same place: the steps around a sale. Sellers needed help turning shipping on, and the orders that came in still had to be completed. The next round started there.</p>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 14px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Iteration</span>
-      <h2 id="iteration" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Finding the friction</h2>
+      <h2 id="iteration" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Finding the friction</h2>
       <p style="margin: 0; color: #d2d2d2">Shipping opt-in had levelled off, but more listings wouldn’t help while about a third of orders fell through. So I started with the hours after a sale, using two sources: support conversations and orders from the first weeks.</p>
     </div>
   </section>
@@ -532,11 +541,11 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="two">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #2e2e2e">
-        <h4 style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600">Sellers weren’t ready for a real order</h4>
+        <h4 style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500">Sellers weren’t ready for a real order</h4>
         <p style="margin: 0; font-size: 16px; color: #d2d2d2">Nearly every rejection was the seller’s first Buy now order, and most came within a day of payment. Some items had already sold elsewhere.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px; border-top: 1px solid #2e2e2e">
-        <h4 style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600">Sellers saw the order and still didn’t ship</h4>
+        <h4 style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500">Sellers saw the order and still didn’t ship</h4>
         <p style="margin: 0; font-size: 16px; color: #d2d2d2">Nearly all of them opened the app during the five days, and most wrote to the buyer. Some had no printer, or wanted to meet up instead. Their buyers waited the full five days for a refund.</p>
       </div>
     </div>
@@ -550,7 +559,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <div style="display: flex; flex-direction: column; gap: 20px">
       <div style="display: flex; flex-direction: column; gap: 28px">
       <div style="display: flex; flex-direction: column; gap: 6px; max-width: 680px">
-        <h4 style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600">Put the next step where sellers already look</h4>
+        <h4 style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 500">Put the next step where sellers already look</h4>
         <p style="margin: 0; font-size: 16px; color: #d2d2d2">For the sellers who saw the order and didn’t ship, and the ones with no printer.</p>
       </div>
       <div class="stage3 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 44px; box-sizing: border-box; gap: 36px 4%; justify-items: center; align-items: start">
@@ -570,16 +579,16 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; padding-bottom: 152px; display: flex; flex-direction: column; gap: 14px">
+  <section class="wrap" style="padding-top: var(--g-sec); padding-bottom: var(--g-sec); display: flex; flex-direction: column; gap: 14px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="whats-next" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">What’s next</h2>
+      <h2 id="whats-next" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">What’s next</h2>
       <p style="margin: 0; color: #d2d2d2">See whether seller-side cancellations fall, starting with first orders. Then whether shipping listings can sell as well as local ones. The question hasn’t changed: can Buy now grow Karrot in Canada? Now we have a product to answer it with.</p>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
-      <h2 id="more-work" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">More work</h2>
+      <h2 id="more-work" style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">More work</h2>
       <a href="index.html#work" style="text-decoration: none; font-size: 15px">All work</a>
     </div>
     <div class="nx-grid">
@@ -598,7 +607,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
+  <footer class="wrap" style="padding-top: 24px; padding-bottom: 28px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 14px">
     <span style="font-weight: 600">Jihyun Kim</span>
     <div style="display: flex; gap: 28px; flex-wrap: wrap">
       <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">lalala9216@gmail.com</a>

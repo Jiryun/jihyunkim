@@ -178,6 +178,15 @@ h1[id],h2[id]{scroll-margin-top:132px}
 .topbar{--nav-side:40px;--nav-max:1120px}
 @media (max-width:860px){.topbar{--nav-side:12px}}
 .hv-g{background:#0b0b0b}
+.role{margin-left:10px;font-weight:400;letter-spacing:0;color:#a6a6a6}@media (max-width:860px){.role{display:none}}
+.topbar .cap nav a,.topbar .cap>.mail{position:relative}.topbar .cap nav a::after,.topbar .cap>.mail::after{content:"";position:absolute;inset:-5px 0}
+/* Same roles as Home: title 40, result 56, heading 20, lead 17, body 15, label 14. One distance between sections */
+:root{--fs-title:clamp(28px,2.8vw,40px);--fs-proof:clamp(40px,3.9vw,56px);--g-sec:clamp(88px,9.6vw,144px)}
+.ho p{font-size:clamp(18px,1.4vw,20px)}
+.ho{gap:16px}
+.nx-title{font-size:20px;line-height:1.3;letter-spacing:-.012em;padding:28px 28px 0}
+.was{color:#85858a}
+@media (max-width:860px){.ho h1,.title-h{font-size:36px!important}.ho p{font-size:18px}.nx-title{padding:24px 24px 0}}
 </style>
 <link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
@@ -204,7 +213,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </nav>
 
-  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+  <div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim<span class="role">Product designer</span></a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
   <div class="hv mq" role="img" aria-label="Labels for the many kinds of local posts on Karrot, from a real local’s recommendation and local sharing to weekday shifts, lost dogs and road closures">
     <div class="mq-row"><div class="mq-track mq-rev" style="animation-duration: 137s; animation-delay: -97s"><img src="assets/img/bsh-mqt1.webp" alt=""><img src="assets/img/bsh-mqt1.webp" alt=""></div></div>
@@ -235,13 +244,13 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 15px; color: #a6a6a6">Outcome</span>
         <span style="font-size: 17px; font-weight: 500">People who used Karrot only to trade second-hand</span>
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums; padding-top: 6px">85% → 24%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em; padding-top: 6px"><span class="was">85% →</span> 24%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6; font-variant-numeric: tabular-nums">Feb 2023 to Mar 2025, Karrot user surveys</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px">
         <span style="font-size: 15px; color: #a6a6a6">Key metric</span>
         <span style="font-size: 17px; font-weight: 500">Service entries through My Karrot</span>
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums; padding-top: 6px">+52.6%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em; padding-top: 6px">+52.6%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6; font-variant-numeric: tabular-nums">281k → 429k, one to six months after the redesign</span>
       </div>
     </div>
@@ -253,7 +262,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
         <img src="assets/img/bsh-cover-p1-v2.webp" alt="Karrot home in 2022, a feed of second-hand listings" loading="lazy">
         <div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 28px 28px; flex: 1">
           <span style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums"><span>Part 1 · Nov 2022 to Mar 2023</span><span class="pgo" aria-hidden="true">↓</span></span>
-          <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">A task force to rethink the whole app</span>
+          <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">A task force to rethink the whole app</span>
           <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">I analysed the app’s structure and flows, and defined problems and proposals for Home, Neighborhood Life and My Karrot.</p>
           <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500; padding-top: 12px; border-top: 1px solid #3a3a3a; margin-top: auto">Proposals for Home, Search and All Services were all built.</p>
         </div>
@@ -262,7 +271,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
         <img src="assets/img/bsh-cover-p2-v2.webp" alt="Three home feed cards stacked: a used car, an apartment and a store news post, each styled like a second-hand listing" loading="lazy">
         <div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 28px 28px; flex: 1">
           <span style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums"><span>Part 2 · Feb to Dec 2024</span><span class="pgo" aria-hidden="true">↓</span></span>
-          <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Home feed experiments</span>
+          <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Home feed experiments</span>
           <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">As the feed’s only designer, I changed how used cars, property and store news appear, so they read like the listings people came for.</p>
           <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500; padding-top: 12px; border-top: 1px solid #3a3a3a; margin-top: auto">Used-car clicks +23.3% and store news conversion +7%, against control.</p>
         </div>
@@ -271,7 +280,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
         <img src="assets/img/bsh-cover-p3.webp" alt="The redesigned My Karrot, with profile, Karrot Pay and a Services card" loading="lazy">
         <div style="display: flex; flex-direction: column; gap: 10px; padding: 24px 28px 28px; flex: 1">
           <span style="display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums"><span>Part 3 · 3 months in 2024</span><span class="pgo" aria-hidden="true">↓</span></span>
-          <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">My Karrot and All Services</span>
+          <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">My Karrot and All Services</span>
           <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">I set the direction, planned and ran the experiments, and took part in every decision from start to finish.</p>
           <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500; padding-top: 12px; border-top: 1px solid #3a3a3a; margin-top: auto">My Karrot page views +50.4%. Karrot Pay sign-ups +253%.</p>
         </div>
@@ -279,17 +288,17 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Part 1 · Task force, Nov 2022 to Mar 2023</span>
-      <h2 id="tf" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Step back and look at the whole app</h2>
+      <h2 id="tf" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Step back and look at the whole app</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #f5f5f5; letter-spacing: -0.01em"><span style="color: #a6a6a6">Goal:</span> look at Karrot as a whole forest, not tree by tree, and propose UX and UI that make it feel like a local super app.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <p style="margin: 0; color: #d2d2d2">Four product designers, a user researcher, a PM, the CPO and the CEO. I analysed the app’s overall structure and flows, and defined problems and proposals for Home, Neighborhood Life and My Karrot.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">The problem</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">The problem</h3>
       <p style="margin: 0; color: #d2d2d2">As of 2022, most people saw Karrot, and used it, as a place to trade second-hand goods. The main reason: finding and getting to anything else wasn’t easy. Even when people found another service, they often couldn’t find it again, and gradually dropped off.</p>
     </div>
     <div style="display: flex; flex-direction: column; border-top: 1px solid #2e2e2e; max-width: 760px">
@@ -315,7 +324,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">Karrot in 2022.</p>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 40px">
       <span style="font-size: 15px; color: #a6a6a6">Approach</span>
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">1. Research the app’s structure the way people see it</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">1. Research the app’s structure the way people see it</h3>
       <p style="margin: 0; color: #d2d2d2">Through user research and an analysis of the app’s information architecture, we regrouped every service by how people actually perceive it, not by how Karrot had organised it.</p>
     </div>
     <div class="scroll" style="background: #1a1a1a; border-radius: 20px; padding: 32px 4% 28px; box-sizing: border-box">
@@ -340,7 +349,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <div class="mx num" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -.014em; font-variant-numeric: tabular-nums">4</span><span style="color: #d2d2d2">Karrot Jobs felt unrelated to everything else, and employers and job seekers saw it differently.</span></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">2. Redefine each tab’s role around how people see it</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">2. Redefine each tab’s role around how people see it</h3>
     </div>
     <div class="tabs5">
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; background: #1a1a1a; border: 1px solid #1a1a1a"><span style="font-size: 14px; color: #a6a6a6">Tab 1</span><span style="font-size: 17px; line-height: 1.3; font-weight: 600">Home</span><span><span style="display: inline-block; font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 999px; background: #f5f5f5; color: #0b0b0b; font-weight: 500; letter-spacing: 0; vertical-align: 2px">My part</span></span></div>
@@ -350,21 +359,21 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 16px; background: #1a1a1a; border: 1px solid #1a1a1a"><span style="font-size: 14px; color: #a6a6a6">Tab 5</span><span style="font-size: 17px; line-height: 1.3; font-weight: 600">All, or My Karrot</span><span><span style="display: inline-block; font-size: 12px; line-height: 1; padding: 5px 9px; border-radius: 999px; background: #f5f5f5; color: #0b0b0b; font-weight: 500; letter-spacing: 0; vertical-align: 2px">My part</span></span></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">3. Test with users, and align with the company</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">3. Test with users, and align with the company</h3>
     </div>
     <div class="two">
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #0b0b0b; border: 1px solid #2e2e2e; border-radius: 20px">
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">What testing showed</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">What testing showed</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">People didn’t notice big changes to the tab structure, and kept using the app the way they knew. To reach a service, they used entry points or search that took them there straight from the content in front of them.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #0b0b0b; border: 1px solid #2e2e2e; border-radius: 20px">
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">What Karrot needed</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">What Karrot needed</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Karrot’s identity isn’t a utility app. It’s about discovering what’s happening in the neighbourhood. So the home screen itself had to work as a feed.</p>
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 56px">
       <span style="font-size: 15px; color: #a6a6a6">Final proposal</span>
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Let people find other services inside the content they already came for</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Let people find other services inside the content they already came for</h3>
       <p style="margin: 0; color: #d2d2d2">Within second-hand trading, let people discover other services naturally and seamlessly. Let them explore through content, not through a hierarchy of services.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px; padding-top: 8px">
@@ -390,16 +399,16 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <p style="margin: 0; color: #d2d2d2"><span style="color: #f5f5f5; font-weight: 500">Solution 3. Search as a way in.</span> Most people who couldn’t find a service’s entry point were reaching service homes, like Jobs and Real Estate, through search. So we proposed helping people discover and understand services through content before, during and after a search.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Outcome</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Outcome</h3>
       <p style="margin: 0; color: #d2d2d2">The proposals for Home, Search and All Services, the key surfaces for being seen as a local super app, were all built into the product.</p>
       <p style="margin: 0; color: #d2d2d2">The task force didn’t reach solutions for My Karrot, the notification box or profiles, but I raised them as problems and they stayed on the list. After the task force ended, I took on a dual role and led the reorganisation myself. That’s Part 3.</p>
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Part 2 · Home feed, Feb to Dec 2024</span>
-      <h2 id="feed" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Make other services feel at home in the feed</h2>
+      <h2 id="feed" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Make other services feel at home in the feed</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #f5f5f5; letter-spacing: -0.01em"><span style="color: #a6a6a6">Goal:</span> help people who come to trade second-hand notice, and open, the other services in their feed, without it feeling like ads.</p>
     </div>
     <div class="two" style="gap: 20px 40px; padding-top: 4px">
@@ -408,21 +417,21 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div class="two" style="padding-top: 24px">
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #0b0b0b; border: 1px solid #2e2e2e; border-radius: 20px">
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">The problem</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">The problem</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">As Karrot grew, the feed began to carry used cars, property and store products, plus article-style posts like store news, reviews and meet-ups. People read anything that didn’t look like a second-hand listing as an ad, and scrolled past it.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #0b0b0b; border: 1px solid #2e2e2e; border-radius: 20px">
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">What people expected</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">What people expected</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Their picture of a feed item was the second-hand listing: a short product name, the neighbourhood and time, then a price. Anything formatted differently stood out, in the wrong way.</p>
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Approach</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Approach</h3>
       <p style="margin: 0; color: #d2d2d2">Keep the listing structure people already trust, and fit each service’s information into it. People who came to trade could then find other services on their own, without being pushed. Every change went through an A/B test.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 48px">
       <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">Experiment 1</span>
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Used cars</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Used cars</h3>
       <p style="margin: 0; color: #d2d2d2"><span style="color: #f5f5f5; font-weight: 500">Hypothesis.</span> Showing car details the way people scan listings will raise clicks.</p>
     </div>
     <div class="fx">
@@ -448,7 +457,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 48px">
       <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">Experiment 2</span>
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Property</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Property</h3>
       <p style="margin: 0; color: #d2d2d2"><span style="color: #f5f5f5; font-weight: 500">Hypothesis.</span> Showing property details the way people scan listings will raise clicks.</p>
     </div>
     <div class="fx">
@@ -474,7 +483,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 48px">
       <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">Experiment 3</span>
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Store news, in three rounds</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Store news, in three rounds</h3>
       <p style="margin: 0; color: #d2d2d2">The feed card was built for products: a short title and a price, opening a product page. Store news is a longer post by a shop owner, and it opens an article. In two lines, people couldn’t tell who posted it, what it was about, or where it led.</p>
       <p style="margin: 0; color: #d2d2d2"><span style="color: #f5f5f5; font-weight: 500">Hypothesis.</span> Making store news read like an article, not a product, will raise conversion.</p>
     </div>
@@ -514,27 +523,27 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <div style="display: flex; flex-direction: column; gap: 8px; padding: 24px; border: 1px solid #2e2e2e; border-radius: 20px"><span style="font-size: 15px; color: #a6a6a6">What we learned</span><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">In research, people decided whether something was an ad by who posted it, so posts by shop owners looked promotional even when they weren’t. The answer was balance: enough to show what the post is, not so much that it reads like an ad.</p></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 56px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Results</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Results</h3>
       <p style="margin: 0; color: #d2d2d2">Each number is the lift over that test’s control group, which kept the original card.</p>
     </div>
     <div class="results4">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+23.3%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+23.3%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">vs control · saves +17.9%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">clicks on used cars in the home feed.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+18.5%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+18.5%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">vs control, same test</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">visits to the used-car service home.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+6.7%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+6.7%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">vs control · clicks +5.9%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">visits to the property service home. Saves +11.8%.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+7%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+7%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">vs control · ad misclicks −1%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">conversion on store news, with impressions and clicks flat.</span>
       </div>
@@ -544,10 +553,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 152px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Part 3 · My Karrot and All Services, 3 months in 2024</span>
-      <h2 id="mk" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Make My Karrot the way into every service</h2>
+      <h2 id="mk" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Make My Karrot the way into every service</h2>
       <p style="margin: 0; font-size: 19px; line-height: 1.45; color: #f5f5f5; letter-spacing: -0.01em"><span style="color: #a6a6a6">Goal:</span> help people learn fixed entry points to every service, and visit My Karrot to reach them. Reorganise the menus across all services.</p>
     </div>
     <div class="two" style="gap: 20px 40px; padding-top: 4px">
@@ -555,7 +564,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 15px; color: #a6a6a6">Team and my part</span><span>A PM, me, four native engineers, a backend engineer and a data analyst. I set the direction and proposed the strategy, planned and ran the experiments, and took part in decisions from start to finish.</span></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Background</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Background</h3>
     </div>
     <div style="display: flex; flex-direction: column; border-top: 1px solid #2e2e2e; max-width: 760px">
       <div class="mx" style="padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid #2e2e2e; align-items: baseline"><span style="font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -.014em; font-variant-numeric: tabular-nums">3rd</span><span style="color: #d2d2d2">My Karrot had the third-highest page views of all Karrot tabs.</span></div>
@@ -580,18 +589,18 @@ h1[id],h2[id]{scroll-margin-top:132px}
       <p style="margin: 0; color: #d2d2d2">Becoming a local super app meant reworking the whole journey, not just the home feed. We redesigned the structure of My Karrot as the core touchpoint.</p>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Two experiments on the name</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Two experiments on the name</h3>
     </div>
     <div class="two">
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">Experiment 1</span>
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Rename My Karrot to “All”</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Rename My Karrot to “All”</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">To widen its role beyond trading history, we made the tab the main way into every service, and called it All. Page views dropped 6%, and feedback said many people couldn’t find My Karrot anymore. Interviews showed why: people expected a tab called All to be a sitemap, not a place for their own activity. Those who got used to the name, though, found it natural for the old My Karrot menus to live there. After two weeks, we concluded people couldn’t adapt to a new name that quickly.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500; padding-top: 12px; border-top: 1px solid #3a3a3a">−6% tab page views</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">Experiment 2</span>
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Keep the name, protect the traffic</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Keep the name, protect the traffic</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">The third tab affects how the whole app gets used, so we made tab page views a guardrail and ran a second experiment, keeping the original name, My Karrot. This time page views held, and we decided to roll it out.</p>
         <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #f5f5f5; font-weight: 500; padding-top: 12px; border-top: 1px solid #3a3a3a">No drop in page views. Rolled out.</p>
       </div>
@@ -612,22 +621,22 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 56px">
       <span style="font-size: 15px; color: #a6a6a6">Final decision</span>
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Group by what people do, and make services stand out</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Group by what people do, and make services stand out</h3>
     </div>
     <div class="three">
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">01</span>
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Cards for clear groups</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Cards for clear groups</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Features with very different purposes share one surface, so clear grouping matters. Cards make each section’s boundary easy to see at a glance.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">02</span>
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Services with more weight</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Services with more weight</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Service entry points get more visual weight, with colour icons and a larger share of the screen.</p>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; padding: 28px; background: #1a1a1a; border-radius: 20px">
         <span style="font-size: 14px; color: #a6a6a6; font-variant-numeric: tabular-nums">03</span>
-        <span style="font-size: 19px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em">Menus regrouped for people</span>
+        <span style="font-size: 20px; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em">Menus regrouped for people</span>
         <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #d2d2d2">Instead of mirroring the internal org structure, every menu was regrouped from the user’s point of view.</p>
       </div>
     </div>
@@ -649,7 +658,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
     <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #a6a6a6">CTR by section, before and after the redesign.</p>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Service discovery across the app</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Service discovery across the app</h3>
       <p style="margin: 0; color: #d2d2d2">Every service now has fixed ways in: the menu on Home opens All Services, and My Karrot shows the main services with a See All link to the rest.</p>
     </div>
     <div class="flow stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; row-gap: 20px">
@@ -669,7 +678,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 40px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">All Services</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">All Services</h3>
       <p style="margin: 0; color: #d2d2d2">The second-hand categories had been surfaced in a way that didn’t match the service hierarchy. We moved Marketplace into the first level, next to the other services, to set a clearer hierarchy. Its categories now sit one tap deeper.</p>
     </div>
     <div class="stage3 stage-pad" style="background: #1a1a1a; border-radius: 20px; padding: 56px 5% 48px; box-sizing: border-box; gap: 40px 3%; justify-items: center; align-items: start">
@@ -687,26 +696,26 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 56px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">Results</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">Results</h3>
     </div>
     <div class="results4">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">429k</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">429k</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 281k · +52.6%</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">service entries through My Karrot, six months after the redesign, against one month after.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+50.4%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+50.4%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">7.38M → 11.1M</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">My Karrot page views four months after the redesign. No change right after it.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+49.5%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+49.5%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">1.23M → 1.84M</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">My Karrot unique visitors over the same four months.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+253%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+253%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">6.7k → 23.9k</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">Karrot Pay sign-ups through My Karrot.</span>
       </div>
@@ -716,10 +725,10 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 28px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
       <span style="font-size: 15px; color: #a6a6a6">Outcome · 2023 to 2025</span>
-      <h2 id="outcome" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">Did people’s view of Karrot change?</h2>
+      <h2 id="outcome" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">Did people’s view of Karrot change?</h2>
       <p style="margin: 0; color: #d2d2d2">Karrot tracked this with user surveys, run yearly inside the home feed since 2024, alongside the feed’s own metrics. These are company-wide numbers, shaped by many teams, including the ML work that personalised the feed. They’re the outcome my work fed into, not mine alone.</p>
     </div>
     <div class="two">
@@ -745,21 +754,21 @@ h1[id],h2[id]{scroll-margin-top:132px}
       </div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px; padding-top: 24px">
-      <h3 style="margin: 0; font-size: 19px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">The home feed in 2024</h3>
+      <h3 style="margin: 0; font-size: 20px; line-height: 1.35; font-weight: 500; letter-spacing: -0.012em">The home feed in 2024</h3>
     </div>
     <div class="results">
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">59.1%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">59.1%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">from 38% in Jan 2024</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">click rate on content other than second-hand, Dec 2024.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+23.3%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+23.3%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">4.16M → 5.13M, Jan to Dec 2024</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">daily active viewers of the home feed.</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 1px solid #2e2e2e">
-        <span style="font-size: 44px; line-height: 1; font-weight: 500; letter-spacing: -.021em; font-variant-numeric: tabular-nums">+56.1%</span>
+        <span style="font-size: var(--fs-proof); line-height: 1.05; font-weight: 500; letter-spacing: -.036em">+56.1%</span>
         <span style="font-size: 15px; line-height: 1.4; color: #f5f5f5; font-variant-numeric: tabular-nums">1.46M → 2.28M, Jan to Dec 2024</span>
         <span style="font-size: 15px; line-height: 1.5; color: #a6a6a6">conversions through the home feed.</span>
       </div>
@@ -769,9 +778,9 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <section class="wrap" style="padding-top: 136px; display: flex; flex-direction: column; gap: 28px; padding-bottom: 152px">
+  <section class="wrap" style="padding-top: var(--g-sec); display: flex; flex-direction: column; gap: 28px; padding-bottom: var(--g-sec)">
     <div style="display: flex; flex-direction: column; gap: 14px; max-width: 680px">
-      <h2 id="learned" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">What I learned</h2>
+      <h2 id="learned" style="margin: 0; font-size: var(--fs-title); line-height: 1.15; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">What I learned</h2>
     </div>
     <div class="learn">
       <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 17px; font-weight: 600">People find services inside content.</span><p style="margin: 0; color: #d2d2d2">Testing showed people didn’t notice a new tab structure. They reached services through entry points and search in the content in front of them.</p></div>
@@ -785,7 +794,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
 
   <section class="wrap" aria-labelledby="more-work" style="padding-top: 56px; padding-bottom: 120px; border-top: 1px solid #2e2e2e; display: flex; flex-direction: column; gap: 28px">
     <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
-      <h2 id="more-work" style="margin: 0; font-size: 24px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em">More work</h2>
+      <h2 id="more-work" style="margin: 0; font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.024em; text-wrap: balance">More work</h2>
       <a href="index.html#work" style="text-decoration: none; font-size: 15px">All work</a>
     </div>
     <div class="nx-grid">
@@ -804,7 +813,7 @@ h1[id],h2[id]{scroll-margin-top:132px}
     </div>
   </section>
 
-  <footer class="wrap" style="padding-top: 40px; padding-bottom: 56px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 15px">
+  <footer class="wrap" style="padding-top: 24px; padding-bottom: 28px; border-top: 1px solid #2e2e2e; display: flex; justify-content: space-between; align-items: baseline; gap: 16px 32px; flex-wrap: wrap; font-size: 14px">
     <span style="font-weight: 600">Jihyun Kim</span>
     <div style="display: flex; gap: 28px; flex-wrap: wrap">
       <a href="mailto:lalala9216@gmail.com" style="text-decoration: none">lalala9216@gmail.com</a>

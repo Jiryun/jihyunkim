@@ -136,11 +136,34 @@ svg.hl path{stroke:#4b4a48}svg.hl path+path{stroke:#3d7dff}
 .cta{min-height:500px}.pk{right:50%;top:206px;transform:translateX(50%);width:270px}
 }
 @media (prefers-reduced-motion:reduce){.wait .thread li{opacity:1;transform:none;transition:none!important}.cta{transition:none}}
+.role{margin-left:10px;font-weight:400;letter-spacing:0;color:#a6a6a6}@media (max-width:860px){.role{display:none}}
+.topbar .cap nav a,.topbar .cap>.mail{position:relative}.topbar .cap nav a::after,.topbar .cap>.mail::after{content:"";position:absolute;inset:-5px 0}
+/* Home's roles: display, title, call, heading, lead, body, label */
+:root{--fs-display:clamp(40px,min(5.9vw,11.5svh),85px);--fs-h2:clamp(28px,3.05vw,46px);--fs-call:clamp(22px,2vw,29px);--fs-lead:clamp(16px,1.18vw,18px);--g-sec:clamp(88px,9.6vw,144px)}
+.sec{padding-block:var(--g-sec) 0}.sec h2{line-height:1.12;letter-spacing:-.026em}
+.ho{padding-block:clamp(96px,17svh,170px) 0}.ho h1{font-size:var(--fs-display);line-height:1.05;letter-spacing:-.04em}
+.ho p{margin-top:24px;font-size:clamp(20px,1.7vw,24px);line-height:1.35;letter-spacing:-.014em}.ho p.ho-s{margin-top:12px;max-width:34em;line-height:1.5;letter-spacing:-.005em}
+.ho+.moves,.ho+*{margin-top:clamp(48px,5vw,72px)}
+/* the steps and the agents support; white, with a blue verb, is where I decide */
+.moves li,.ag{border-radius:20px;background:#131315}.moves li{padding:24px}
+.moves span{font-size:14px}.moves h3{margin-top:8px;font-size:20px;line-height:1.3;letter-spacing:-.012em}.moves p{margin-top:4px;font-size:15px;line-height:1.45;letter-spacing:0;color:var(--color-ink-2)}
+.step-i{width:min(48%,136px);padding-top:32px}
+.head p{margin-top:16px;line-height:1.5}
+.org{margin-top:48px}.lead-me{padding:16px 32px 16px 20px;border-radius:20px;gap:16px}.lead-me img{width:72px}.lead-me h3{font-size:24px;letter-spacing:-.018em}.lead-me p{margin-top:2px;letter-spacing:-.005em}
+.trees{height:72px}.tree,.up{--w:4}.grp-in h3{padding:6px 14px;font-size:15px;letter-spacing:0;background:#1f1f22;color:var(--color-ink-2)}.grp-in ul{gap:12px;margin-top:16px}
+.ag{grid-template-columns:minmax(0,1fr) 72px;min-height:112px;padding:16px 20px 16px 24px}h4{font-size:var(--fs-lead);line-height:1.3;letter-spacing:-.005em}.ag p{margin-top:4px;font-size:15px;line-height:1.4;letter-spacing:0;color:var(--color-ink-2);text-wrap:balance}
+.up:not(.hand *)::before{background:#3a3a3d}svg.hl{stroke-width:4}svg.hl path{stroke:#3a3a3d}svg.hl path+path{stroke:#3d7dff}.tree{stroke:#3a3a3d}
+.call{padding:24px;border-radius:20px}.call span{font-size:14px}.call p{margin-top:4px;font-size:var(--fs-call);line-height:1.22;letter-spacing:-.022em}.call b{font-weight:inherit;color:#1f5fe6}
+.talk{padding-top:var(--g-sec)}.talk .head{margin-bottom:32px}.chat{border-radius:20px;background:#131315}.chat h3{padding-top:24px;font-size:20px;letter-spacing:-.012em}
+.thread{gap:16px}.thread li{padding-left:52px}.thread li.r,.thread li.sys{padding-left:0}.thread li.sys{font-size:14px}.av{width:40px;height:40px;padding:4px;background:#1f1f22}.who,.seen{font-size:13px}.b{padding:10px 16px;border-radius:20px;background:#232326;font-size:16px;letter-spacing:0}.r .b{background:#f5f5f5}
+.next{padding-block:var(--g-sec)}.cta{min-height:clamp(260px,24vw,340px);padding:clamp(24px,2.8vw,40px);border-radius:24px;background:#131315}.cta-t{line-height:1.12;letter-spacing:-.026em}.cta>span:first-child{gap:20px}.pk{width:clamp(220px,21vw,300px);top:40px}.open{min-height:40px;padding:0 16px;font-size:14px}
+.foot{align-items:center;padding-block:16px;font-size:14px;letter-spacing:0}.foot a{padding-block:12px}
+@media (max-width:860px){.ho{padding-block:236px 0}.moves li{padding:16px 16px 16px 20px;grid-template-columns:minmax(0,1fr) 88px}.moves li>.step-i{width:88px;padding:0}.moves h3{font-size:18px}.moves p{font-size:15px}.ag{grid-template-columns:minmax(0,1fr) 72px;min-height:96px}h4{font-size:17px}.ag p{font-size:15px}.lead-me img{width:64px}.trees{height:56px}.cta{min-height:440px}.pk{top:170px;width:240px}.chat h3{font-size:18px}.thread li{padding-left:50px}.thread li.r,.thread li.sys{padding-left:0}}
 </style>
 <link rel="stylesheet" href="assets/motion.css"><script src="assets/motion.js"></script>
 </head>
 <body>
-<div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html" aria-current="page">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
+<div class="topbar"><header class="cap"><a href="index.html">Jihyun Kim<span class="role">Product designer</span></a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="how-i-work.html" aria-current="page">How I work</a><a href="index.html#about">About</a></nav><a class="mail" href="mailto:lalala9216@gmail.com">Email</a></header></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1600" height="1200"><feTurbulence baseFrequency=".12" numOctaves="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3"/></filter></svg>
 <main id="top">
@@ -170,7 +193,7 @@ svg.hl path{stroke:#4b4a48}svg.hl path+path{stroke:#3d7dff}
           <li class="ag"><img class="sy" src="assets/img/hm-ag-researcher.webp" width="480" height="480" alt=""><div><h4>Researcher</h4><p>Runs market research and digs into the problem.</p></div></li>
         </ul></div>
         <div class="up" aria-hidden="true"></div>
-        <div class="call"><span>My call</span><p>I decide which problem is worth solving.</p></div>
+        <div class="call"><span>My call</span><p><b>I decide</b> which problem is worth solving.</p></div>
       </li>
       <li class="grp">
         <div class="grp-in"><h3>Compare solutions</h3><ul>
@@ -178,7 +201,7 @@ svg.hl path{stroke:#4b4a48}svg.hl path+path{stroke:#3d7dff}
           <li class="ag"><img class="sy" src="assets/img/hm-ag-pm.svg" width="480" height="480" alt=""><div><h4>PM</h4><p>Breaks the spec down by impact, timeline and resources.</p></div></li>
         </ul></div>
         <div class="up" aria-hidden="true"></div>
-        <div class="call"><span>My call</span><p>I choose the solution with the highest impact.</p></div>
+        <div class="call"><span>My call</span><p><b>I choose</b> the solution with the highest impact.</p></div>
       </li>
       <li class="grp">
         <div class="grp-in"><h3>Work out the details</h3><ul>
@@ -187,7 +210,7 @@ svg.hl path{stroke:#4b4a48}svg.hl path+path{stroke:#3d7dff}
           <li class="ag"><img class="sy" src="assets/img/hm-ag-developer.webp" width="480" height="480" alt=""><div><h4>Developer</h4><p>Helps me ship what I can deploy myself, like web views.</p></div></li>
         </ul></div>
         <div class="up" aria-hidden="true"></div>
-        <div class="call"><span>My call</span><p>I finalize the spec, metrics and guardrails.</p></div>
+        <div class="call"><span>My call</span><p><b>I finalize</b> the spec, metrics and guardrails.</p></div>
       </li>
       </ol>
     </div>
